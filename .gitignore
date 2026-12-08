@@ -7,3 +7,11 @@ project.properties
 .settings/
 .classpath
 .project
+
+# Android Studio and Gradle local files
+.idea/
+*.iml
+.gradle/
+build/
+app/build/
+local.properties
