@@ -1,0 +1,25 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'net.micode.notes'
+    compileSdk 36
+    buildToolsVersion '36.0.0'
+    defaultConfig {
+        applicationId 'net.micode.notes'
+        minSdk 14
+        targetSdk 28
+        versionCode 1
+        versionName '0.1'
+    }
+    sourceSets {
+        main {
+            manifest.srcFile '../AndroidManifest.xml'
+            java.srcDirs = ['../src']
+            res.srcDirs = ['../res']
+        }
+    }
+    useLibrary 'org.apache.http.legacy'
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
