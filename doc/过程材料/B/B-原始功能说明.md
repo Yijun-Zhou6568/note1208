@@ -60,9 +60,9 @@
 |---|---|---|
 | 便签列表 | `assets/01-启动列表页.png` | 条目显示摘要与相对时间，底部「写便笺」入口 |
 | 编辑页（含本次新增工具栏） | `assets/02-新建编辑页.png` | 页头时间与颜色按钮，正文上方为本次新增的四按钮 |
-| 背景色面板 | `assets/14-原版背景色面板.png` | 五种底色 + 当前色勾选，浮层出现在右上 |
-| 编辑页菜单 | `assets/15-原版编辑页菜单.png` | Add note / Delete / Font size / Enter check list / Share / Send to home / Remind me |
-| 字号面板 | `assets/16-原版字号面板.png` | Small / Medium / Large / Super 四档，当前档带勾选 |
-| 提醒选择器 | `assets/17-原版提醒选择器.png` | 日期与时、分、上下午三列滚动，cancel / set |
+| 背景色面板 | `assets/13-原版背景色面板.png` | 五种底色 + 当前色勾选，浮层出现在右上 |
+| 编辑页菜单 | `assets/14-原版编辑页菜单.png` | Add note / Delete / Font size / Enter check list / Share / Send to home / Remind me |
+| 字号面板 | `assets/15-原版字号面板.png` | Small / Medium / Large / Super 四档，当前档带勾选 |
+| 提醒选择器 | `assets/16-原版提醒选择器.png` | 日期与时、分、上下午三列滚动，cancel / set |
 
 原版菜单文案与界面一致，未发现第 3 节描述与实际不符之处。未取证界面四类：文件夹操作、批量移动/删除、搜索命中高亮、桌面快捷方式与组件；均需额外构造数据，本次未截图，对应功能仅据源码与界面入口描述。

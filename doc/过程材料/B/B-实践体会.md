@@ -6,7 +6,7 @@
 
 我负责的是编辑页的富文本功能，以及原始功能说明、用例图、界面操作说明这几份材料。
 
-落到代码上：新增 `RichTextUtils.java`（149 行）负责格式区间的增删与序列化，改了 `NoteEditActivity`、`NoteEditText`、`WorkingNote`、`Note`、`Notes` 等 10 个 Java 文件，配套两个 `rich_text.xml` 存按钮文案，另写了 102 行单元测试，10 项全过。文档侧产出 14 份 markdown、2 张用例图、差异统计与测试结果 XML，另加设备截图 17 张（压缩后合计 3.34 MB）；代码与文档合计 9 个提交，前 8 个已推送至 `member-b-richtext` 分支。
+落到代码上：新增 `RichTextUtils.java`（149 行）负责格式区间的增删与序列化，改了 `NoteEditActivity`、`NoteEditText`、`WorkingNote`、`Note`、`Notes` 等 10 个 Java 文件，配套两个 `rich_text.xml` 存按钮文案，另写了 102 行单元测试，10 项全过。文档侧产出 14 份 markdown、2 张用例图、差异统计与测试结果 XML，另加设备截图 16 张（压缩后合计 3.21 MB）；代码与文档合计 9 个提交，前 8 个已推送至 `member-b-richtext` 分支。
 
 ## 2. 技术上的三个收获
 
