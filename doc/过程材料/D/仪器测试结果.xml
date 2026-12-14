@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="net.micode.notes.data.DGestureDataTest" tests="6" failures="0" errors="0" skipped="0" time="23.874" timestamp="2026-12-14T10:26:28" hostname="localhost">
+  <properties>
+    <property name="device" value="SM-S9260 - 14" />
+    <property name="flavor" value="" />
+    <property name="project" value=":app" />
+  </properties>
+  <testcase name="test1_setCompletedWritesAndReadsBack" classname="net.micode.notes.data.DGestureDataTest" time="0.151" />
+  <testcase name="test2_setCompletedOnlyChangesTargetNote" classname="net.micode.notes.data.DGestureDataTest" time="0.078" />
+  <testcase name="test3_setCompletedRejectsInvalidId" classname="net.micode.notes.data.DGestureDataTest" time="0.007" />
+  <testcase name="test9_upgradeFromV4KeepsOldNotes" classname="net.micode.notes.data.DGestureDataTest" time="0.002" />
+  <testcase name="isCompleted_readsTrueFromCursor" classname="net.micode.notes.ui.NoteItemDataCompletedTest" time="0.007" />
+  <testcase name="isCompleted_readsFalseFromCursor" classname="net.micode.notes.ui.NoteItemDataCompletedTest" time="0.004" />
+</testsuite>
