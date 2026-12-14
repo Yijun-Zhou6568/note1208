@@ -30,6 +30,13 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 
 
+/**
+ * 一个便签"文件夹"在远端同步模型里的表示（Google Tasks 的 tasklist）。
+ * <p>
+ * 维护子任务列表 {@code mChildren} 和顺序索引 {@code mIndex}，并负责把本地文件夹
+ * 映射成远端列表名（前缀 + 文件夹名）。同一个列表下的 task 通过
+ * {@link #addChildTask}/{@link #removeChildTask}/{@link #getChildTaskIndex} 维护顺序。
+ */
 public class TaskList extends Node {
     private static final String TAG = TaskList.class.getSimpleName();
 

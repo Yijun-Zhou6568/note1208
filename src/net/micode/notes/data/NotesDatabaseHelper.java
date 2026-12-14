@@ -36,7 +36,7 @@ public class NotesDatabaseHelper extends SQLiteOpenHelper {
     private static final String DB_NAME = "note.db";
 
     // 数据库结构版本，与应用版本号及单条便签的 version 字段分别管理。
-    private static final int DB_VERSION = 5;
+    private static final int DB_VERSION = 6;
 
     /** 建表和数据读写共用的表名。 */
     public interface TABLE {
@@ -71,7 +71,8 @@ public class NotesDatabaseHelper extends SQLiteOpenHelper {
             NoteColumns.ORIGIN_PARENT_ID + " INTEGER NOT NULL DEFAULT 0," +
             NoteColumns.GTASK_ID + " TEXT NOT NULL DEFAULT ''," +
             NoteColumns.VERSION + " INTEGER NOT NULL DEFAULT 0," +
-            NoteColumns.TAG_ID + " INTEGER NOT NULL DEFAULT 0 CHECK (tag_id >= 0)" +
+            NoteColumns.TAG_ID + " INTEGER NOT NULL DEFAULT 0 CHECK (tag_id >= 0)," +
+            NoteColumns.IS_COMPLETED + " INTEGER NOT NULL DEFAULT 0" +
         ")";
 
     // note_id 对应 note._id；mime_type 区分文本和通话等数据。
@@ -353,6 +354,11 @@ public class NotesDatabaseHelper extends SQLiteOpenHelper {
             oldVersion++;
         }
 
+        if (oldVersion == 5) {
+            upgradeToV6(db);
+            oldVersion++;
+        }
+
         // 从版本 2 增量升级后，使用当前定义替换旧触发器。
         if (reCreateTriggers) {
             reCreateNoteTableTriggers(db);
@@ -414,6 +420,16 @@ public class NotesDatabaseHelper extends SQLiteOpenHelper {
     // 在原表增加记录版本字段，旧记录取默认值 0。
     private void upgradeToV4(SQLiteDatabase db) {
         db.execSQL("ALTER TABLE " + TABLE.NOTE + " ADD COLUMN " + NoteColumns.VERSION
+                + " INTEGER NOT NULL DEFAULT 0");
+    }
+
+    /**
+     * V6：给便签增加完成状态列（D 的快捷手势功能）。
+     * 用 ALTER TABLE 只加列，不重建表，保证旧便签内容和数量都不丢失；
+     * 旧数据默认 0（未完成）。
+     */
+    private void upgradeToV6(SQLiteDatabase db) {
+        db.execSQL("ALTER TABLE " + TABLE.NOTE + " ADD COLUMN " + NoteColumns.IS_COMPLETED
                 + " INTEGER NOT NULL DEFAULT 0");
     }
 }

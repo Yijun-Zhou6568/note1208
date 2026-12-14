@@ -31,6 +31,13 @@ import net.micode.notes.ui.NotesListActivity;
 import net.micode.notes.ui.NotesPreferenceActivity;
 
 
+/**
+ * 真正执行同步的 AsyncTask。
+ * <p>
+ * doInBackground 调 {@link GTaskManager#sync} 做同步，期间通过 publishProgress
+ * 把进度文字交给 onProgressUpdate；onProgressUpdate 既弹通知，也在 Service 场景下
+ * 发广播给界面。onPostExecute 按结果状态更新最后一条通知。
+ */
 public class GTaskASyncTask extends AsyncTask<Void, String, Integer> {
 
     private static int GTASK_SYNC_NOTIFICATION_ID = 5234235;
@@ -65,6 +72,13 @@ public class GTaskASyncTask extends AsyncTask<Void, String, Integer> {
         });
     }
 
+    /**
+     * 更新同步进度通知。tickerId 决定提示文字（同步中/成功/失败），
+     * 点击通知的去向也不同：未成功时去设置页（可取消同步），成功后去便签列表。
+     * <p>
+     * 原实现使用已从 SDK 中删除的 {@code Notification.setLatestEventInfo}，
+     * 这里改为 Notification.Builder 构建，行为保持一致。
+     */
     private void showNotification(int tickerId, String content) {
         PendingIntent pendingIntent;
         if (tickerId != R.string.ticker_success) {

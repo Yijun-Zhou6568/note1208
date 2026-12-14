@@ -81,7 +81,7 @@
             android:ellipsize="end"
             android:text="@string/tag_filter_all" />
 
-        <ListView
+        <net.micode.notes.ui.SwipeListView
             android:id="@+id/notes_list"
             android:layout_width="fill_parent"
             android:layout_height="0dip"

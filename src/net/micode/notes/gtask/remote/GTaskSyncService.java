@@ -23,6 +23,15 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.os.IBinder;
 
+/**
+ * 同步用的后台 Service，只做三件事：
+ * <ol>
+ * <li>接收 startService 带来的 ACTION_START_SYNC / ACTION_CANCEL_SYNC；</li>
+ * <li>启动或取消 {@link GTaskASyncTask}（真正的同步跑在 AsyncTask 里）；</li>
+ * <li>用广播把进度和"是否正在同步"发给界面。</li>
+ * </ol>
+ * 同步结束后通过 OnCompleteListener 停掉自己。
+ */
 public class GTaskSyncService extends Service {
     public final static String ACTION_STRING_NAME = "sync_action_type";
 
@@ -42,6 +51,10 @@ public class GTaskSyncService extends Service {
 
     private static String mSyncProgress = "";
 
+    /**
+     * 发起一次同步。用静态字段 mSyncTask 防止重复启动；
+     * 完成回调里把 mSyncTask 置空、广播空进度并停止 Service。
+     */
     private void startSync() {
         if (mSyncTask == null) {
             mSyncTask = new GTaskASyncTask(this, new GTaskASyncTask.OnCompleteListener() {
@@ -67,6 +80,11 @@ public class GTaskSyncService extends Service {
         mSyncTask = null;
     }
 
+    /**
+     * Service 每次被启动都会走到这里：解析 intent 里的动作。
+     * 注意：这里直接用 {@code intent.getExtras()}，没有判空；
+     * 如果系统重建 Service 时传入 null intent，会抛 NPE（当前只在应用内显式启动，暂未触发）。
+     */
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
         Bundle bundle = intent.getExtras();
