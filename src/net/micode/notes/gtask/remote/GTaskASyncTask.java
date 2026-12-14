@@ -73,7 +73,7 @@ public class GTaskASyncTask extends AsyncTask<Void, String, Integer> {
             pendingIntent = PendingIntent.getActivity(mContext, 0, new Intent(mContext,
                     NotesListActivity.class), 0);
         }
-        // setLatestEventInfo was removed from modern SDKs; Builder is available on API 14.
+        // 新版 SDK 已移除 setLatestEventInfo，改用 API 14 可用的 Notification.Builder。
         Notification notification = new Notification.Builder(mContext)
                 .setSmallIcon(R.drawable.notification)
                 .setTicker(mContext.getString(tickerId))

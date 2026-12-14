@@ -4,8 +4,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 
 /**
- * Builds the list query without depending on the Activity or a tag storage schema.
- * The caller supplies trusted tag SQL; all user text is passed as bound arguments.
+ * 构建列表查询条件，不依赖界面或具体的标签存储结构。
+ * 标签条件由应用提供，用户输入一律通过参数绑定传入。
  */
 public final class NoteSearchQuery {
     public final String selection;
@@ -16,23 +16,23 @@ public final class NoteSearchQuery {
         this.args = args.toArray(new String[args.size()]);
     }
 
-    /** Removes surrounding whitespace; an empty keyword disables text filtering. */
+    /** 去掉关键词首尾空白；关键词为空时不筛选正文。 */
     public static String normalize(String keyword) {
         return keyword == null ? "" : keyword.trim();
     }
 
-    /** Quotes LIKE metacharacters so %, _ and backslash are ordinary characters. */
+    /** 转义 LIKE 的特殊字符，按字面匹配百分号、下划线和反斜杠。 */
     public static String literalPattern(String keyword) {
         return "%" + normalize(keyword).replace("\\", "\\\\")
                 .replace("%", "\\%").replace("_", "\\_") + "%";
     }
 
     /**
-     * With no filter, preserve the original folder list. With a keyword or tag,
-     * show notes only; root searches across folders, subfolders keep their scope.
-     * snippet contains the full body, maintained by the original data triggers.
-     * SQLite LIKE ignores ASCII case by default; other Unicode uses literal case.
-     * Rich text must keep snippet as visible plain text (format metadata separate).
+     * 没有筛选条件时保留原有的文件夹列表；有关键词或标签时只显示便签。
+     * 在根目录跨文件夹查找，在子文件夹内只查找当前目录。
+     * 原有数据库触发器会将完整正文同步到 snippet 字段。
+     * SQLite 的 LIKE 默认忽略 ASCII 字母大小写，其他字符按原样匹配。
+     * 富文本样式单独保存，snippet 字段保留可见的纯文本。
      */
     public static NoteSearchQuery build(long folderId, String keyword,
             String tagSelection, String[] tagArgs) {
@@ -52,13 +52,13 @@ public final class NoteSearchQuery {
                 args.add(String.valueOf(folderId));
             }
             if (hasKeyword) {
-                // Strip the same checklist markers as NoteItemData before matching.
+                // 匹配前移除清单标记，与 NoteItemData 的显示方式一致。
                 selection += " AND REPLACE(REPLACE(snippet, '\u221a', ''), '\u25a1', '')"
                         + " LIKE ? ESCAPE '\\'";
                 args.add(literalPattern(keyword));
             }
             if (hasTag) {
-                // Parentheses prevent OR inside a tag predicate escaping the scope.
+                // 用括号包住标签条件，避免其中的 OR 扩大查询范围。
                 selection += " AND (" + tagSelection + ")";
                 if (tagArgs != null) {
                     args.addAll(Arrays.asList(tagArgs));

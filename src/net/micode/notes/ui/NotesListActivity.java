@@ -81,7 +81,7 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.util.HashSet;
 
-/** Coordinates folder navigation, asynchronous list queries and note actions. */
+/** 管理文件夹导航、列表异步查询和便签操作。 */
 public class NotesListActivity extends Activity implements OnClickListener, OnItemLongClickListener {
     private static final int FOLDER_NOTE_LIST_QUERY_TOKEN = 0;
 
@@ -140,7 +140,7 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
             if (mStarted) startAsyncNotesListQuery();
         }
     };
-    // Observe descendants as note edits notify individual note URIs.
+    // 编辑便签会通知其独立 URI，因此也监听便签目录 URI 的子路径。
     private final ContentObserver mNotesObserver = new ContentObserver(mSearchHandler) {
         @Override
         public void onChange(boolean selfChange) {
@@ -395,7 +395,7 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
 
             switch (item.getItemId()) {
                 case R.id.delete:
-                    // Freeze the selection before a refresh can replace the list cursor.
+                    // 在列表刷新可能替换游标前，保存当前选中的便签和组件信息。
                     final HashSet<Long> deleteIds = mNotesListAdapter.getSelectedItemIds();
                     final HashSet<AppWidgetAttribute> widgets = mNotesListAdapter.getSelectedWidget();
                     AlertDialog.Builder builder = new AlertDialog.Builder(NotesListActivity.this);
@@ -485,7 +485,7 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
 
     };
 
-    /** Invalidate running results immediately, then debounce typing by 180 ms. */
+    /** 立即使旧查询结果失效，等待输入停顿 180 毫秒后再查询。 */
     private void scheduleSearch() {
         mQueryGeneration++;
         mBackgroundQueryHandler.cancelOperation(FOLDER_NOTE_LIST_QUERY_TOKEN);
@@ -494,8 +494,8 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
     }
 
     /**
-     * Integration point for A's tag selector. SQL must be app-owned, parameterized
-     * and refer to the note table; pass null/null to cancel the tag condition.
+     * 接收标签选择器的筛选条件。条件须由应用提供，使用参数占位符并针对便签表。
+     * 两个参数均传入 null 时清除标签筛选。
      */
     public void setTagFilter(String selection, String[] args) {
         mTagSelection = selection;
@@ -503,7 +503,7 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
         scheduleSearch();
     }
 
-    /** Query real note rows so clicks and D's gestures keep the original note ID. */
+    /** 查询原始便签行，让点击和手势操作始终使用原便签 ID。 */
     private void startAsyncNotesListQuery() {
         mSearchHandler.removeCallbacks(mRefreshList);
         mBackgroundQueryHandler.cancelOperation(FOLDER_NOTE_LIST_QUERY_TOKEN);
@@ -524,7 +524,7 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
         protected void onQueryComplete(int token, Object cookie, Cursor cursor) {
             switch (token) {
                 case FOLDER_NOTE_LIST_QUERY_TOKEN:
-                    // A slow old query must never replace a newer keyword's result.
+                    // 丢弃延迟返回的旧结果，避免覆盖最新关键词的查询结果。
                     if (!mStarted || !Integer.valueOf(mQueryGeneration).equals(cookie)) {
                         if (cursor != null) cursor.close();
                         return;
