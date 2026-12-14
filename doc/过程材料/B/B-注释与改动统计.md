@@ -1,6 +1,7 @@
 # B 注释与改动统计口径
 
 统计范围：`28650ba..90915d0`（分支 member-b-richtext），仅 `src/`、`res/`、`app/`，不含 `doc/` 与本机配置（`gradle.properties`、`settings.gradle`、`gradle/gradle-daemon-jvm.properties`）。
+`90915d0` 之后的提交只改 `doc/`，下表代码数字不随后续提交变化；若合并 develop 或 rebase，需按 `28650ba..HEAD` 重算。
 阅读阶段的分析基线：`81a6602`，与本次统计用途不同。
 
 ## 1. 数字来源
