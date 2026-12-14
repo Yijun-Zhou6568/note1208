@@ -32,6 +32,13 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 
+/**
+ * 一条便签在远端同步模型里的表示（Google Tasks 的 task）。
+ * <p>
+ * 字段对应远端：{@code mCompleted} 完成状态、{@code mNotes} 正文（便签的完整 JSON）、
+ * {@code mPriorSibling} 前一个兄弟节点（远端用链表顺序表示排列）、{@code mParent} 所属列表。
+ * 新增/更新时分别生成 create、update 两种 action JSON，由 {@code GTaskClient} 批量提交。
+ */
 public class Task extends Node {
     private static final String TAG = Task.class.getSimpleName();
 

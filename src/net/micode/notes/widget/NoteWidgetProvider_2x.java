@@ -24,6 +24,10 @@ import net.micode.notes.data.Notes;
 import net.micode.notes.tool.ResourceParser;
 
 
+/**
+ * 2x 尺寸的桌面便签组件：只提供布局、背景资源映射和组件类型，
+ * 刷新流程全部复用 {@link NoteWidgetProvider}。
+ */
 public class NoteWidgetProvider_2x extends NoteWidgetProvider {
     @Override
     public void onUpdate(Context context, AppWidgetManager appWidgetManager, int[] appWidgetIds) {

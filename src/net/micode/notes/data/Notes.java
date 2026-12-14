@@ -186,6 +186,12 @@ public class Notes {
          * <P> 类型：INTEGER（Java 中可用 long 读取） </P>
          */
         public static final String VERSION = "version";
+
+        /**
+         * 便签是否已完成（D 的快捷手势功能新增字段）
+         * <P> Type: INTEGER (0 = 未完成, 1 = 已完成) </P>
+         */
+        public static final String IS_COMPLETED = "is_completed";
     }
 
     /** data 表字段；note_id 指向所属便签，扩展字段按 MIME 类型解释。 */

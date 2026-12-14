@@ -38,6 +38,17 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 
 
+/**
+ * 一条便签在本地数据库里的表示，是同步模块与 ContentProvider 之间的桥梁。
+ * <p>
+ * 三个用途：
+ * <ul>
+ * <li>从 Cursor 或 _id 读出一条便签（同时按 note_id 读出它的 data 行）；</li>
+ * <li>把远端 JSON 转成本地字段，只把**变化过**的列放进 {@code mDiffNoteValues}；</li>
+ * <li>{@link #commit} 时一次性写回 notes 表和 data 表，减少数据库操作次数。</li>
+ * </ul>
+ * 注意 {@code mIsCreate} 决定 id 是"新增"还是"更新"。
+ */
 public class SqlNote {
     private static final String TAG = SqlNote.class.getSimpleName();
 
@@ -122,6 +133,13 @@ public class SqlNote {
 
     private ArrayList<SqlData> mDataList;
 
+    /**
+     * 两种用法共三个构造函数：
+     * {@link #SqlNote(Context)} 新建一条空便签（isCreate=true）；
+     * {@link #SqlNote(Context, Cursor)} 用查询结果填充；
+     * {@link #SqlNote(Context, long)} 按 id 再查一次数据库填充。
+     * 后两种只对 TYPE_NOTE 加载 data 内容。
+     */
     public SqlNote(Context context) {
         mContext = context;
         mContentResolver = context.getContentResolver();
@@ -359,6 +377,10 @@ public class SqlNote {
         return true;
     }
 
+    /**
+     * 把当前便签转成同步用的 JSON。便签带 note 头和 data 数组；文件夹/系统目录只有 note 头
+     * （id、type、snippet）。若对象还没入库（mIsCreate）直接返回 null，避免把半成品推到远端。
+     */
     public JSONObject getContent() {
         try {
             JSONObject js = new JSONObject();
@@ -440,6 +462,18 @@ public class SqlNote {
         return mType == Notes.TYPE_NOTE;
     }
 
+    /**
+     * 把内存改动写回数据库，是整个同步模块唯一真正落盘的地方。
+     * <p>
+     * 新增：insert 到 notes 表，从返回 Uri 取新 id，再逐条提交 data 行；
+     * 更新：只提交 {@code mDiffNoteValues} 里"确实变化过"的列，data 行同理。
+     * <p>
+     * 参数 {@code validateVersion} 为 true 时，update 语句额外带
+     * {@code VERSION <= 当前版本} 条件，做一次乐观并发检查 ——
+     * 同步期间用户又改了这条便签时，更新会影响 0 行，这里只打日志，不抛异常。
+     * <p>
+     * 结束后重新 load 一次并把 diff 清空，对象转为"已存在"状态。
+     */
     public void commit(boolean validateVersion) {
         if (mIsCreate) {
             if (mId == INVALID_ID && mDiffNoteValues.containsKey(NoteColumns.ID)) {

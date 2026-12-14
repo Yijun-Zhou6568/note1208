@@ -32,6 +32,16 @@ import net.micode.notes.tool.ResourceParser;
 import net.micode.notes.ui.NoteEditActivity;
 import net.micode.notes.ui.NotesListActivity;
 
+/**
+ * 桌面便签组件的抽象基类，用模板方法把 2x/4x 的差异收敛到三个抽象方法：
+ * 布局 id、背景资源、组件类型。
+ * <p>
+ * {@link #update} 负责：按 widgetId 查出绑定的便签 → 组 RemoteViews（背景图 + 文本）
+ * → 设置点击打开的 PendingIntent。没有绑定便签时显示"暂无内容"并改为新建便签；
+ * 访客模式下只显示提示文字，不暴露便签内容。
+ * <p>
+ * {@link #onDeleted} 在组件被移除时把便签的 WIDGET_ID 清成无效值。
+ */
 public abstract class NoteWidgetProvider extends AppWidgetProvider {
     public static final String [] PROJECTION = new String [] {
         NoteColumns.ID,
@@ -65,6 +75,13 @@ public abstract class NoteWidgetProvider extends AppWidgetProvider {
                 null);
     }
 
+    /**
+     * 刷新一批桌面组件。每个 widgetId 查一次便签记录：
+     * 查到就把 snippet/背景色画上去并带上"打开该便签"的 Intent；
+     * 查不到就显示"暂无内容"，点击变成新建便签。
+     * <p>
+     * 注意：同一 widgetId 查出多条记录时这里直接 return，会跳过同批其它组件的刷新。
+     */
     protected void update(Context context, AppWidgetManager appWidgetManager, int[] appWidgetIds) {
         update(context, appWidgetManager, appWidgetIds, false);
     }
