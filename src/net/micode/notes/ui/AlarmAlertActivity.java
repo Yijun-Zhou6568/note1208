@@ -40,6 +40,10 @@ import net.micode.notes.tool.DataUtils;
 import java.io.IOException;
 
 
+/**
+ * 提醒响铃弹窗。锁屏时也能弹出，按便签 id 取摘要展示，循环播放闹钟铃声；
+ * 点“进入”跳转回该便签的编辑页，关闭弹窗时停止并释放铃声。
+ */
 public class AlarmAlertActivity extends Activity implements OnClickListener, OnDismissListener {
     private long mNoteId;
     private String mSnippet;

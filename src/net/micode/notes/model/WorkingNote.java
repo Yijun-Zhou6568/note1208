@@ -33,8 +33,10 @@ import net.micode.notes.tool.ResourceParser.NoteBgResources;
 
 
 /**
- * 保存正在编辑的便签状态，协调加载、修改和保存。
- * Note 记录待保存的数据，监听器通知界面、提醒和桌面组件处理状态变化。
+ * 正在编辑的便签在内存中的模型。
+ * 持有便签正文、模式、背景色、提醒时间、桌面组件等运行时数据，
+ * 对外提供加载、保存和各属性的读写；界面变化通过
+ * {@link NoteSettingChangedListener} 回调给 {@link net.micode.notes.ui.NoteEditActivity}。
  */
 public class WorkingNote {
     // 记录待写入数据库的属性和正文变化。
@@ -43,6 +45,7 @@ public class WorkingNote {
     private long mNoteId;
     // 编辑中的正文，对应文本记录的 content。
     private String mContent;
+    private String mRichText = "";
     // 文本模式：普通文本或清单。
     private int mMode;
 
@@ -75,6 +78,7 @@ public class WorkingNote {
             DataColumns.DATA2,
             DataColumns.DATA3,
             DataColumns.DATA4,
+            TextNote.RICH_TEXT,
     };
 
     // note 表中的属性字段；正文由 loadNoteData() 单独读取。
@@ -94,6 +98,7 @@ public class WorkingNote {
     private static final int DATA_MIME_TYPE_COLUMN = 2;
 
     private static final int DATA_MODE_COLUMN = 3;
+    private static final int DATA_RICH_TEXT_COLUMN = 7;
 
     private static final int NOTE_PARENT_ID_COLUMN = 0;
 
@@ -130,7 +135,7 @@ public class WorkingNote {
         loadNote();
     }
 
-    /** 按便签 ID 读取基本属性，再加载正文和附加数据。 */
+    /** 从 notes 表加载当前便签的元数据（文件夹、背景色、组件、提醒时间、修改时间） */
     private void loadNote() {
         Cursor cursor = mContext.getContentResolver().query(
                 ContentUris.withAppendedId(Notes.CONTENT_NOTE_URI, mNoteId), NOTE_PROJECTION, null,
@@ -153,7 +158,7 @@ public class WorkingNote {
         loadNoteData();
     }
 
-    // 一个便签可能关联多条 data 记录，用 mime_type 区分文本和通话数据。
+    /** 从 data 表加载正文内容与编辑模式（普通/清单），区分文本便签和通话便签 */
     private void loadNoteData() {
         Cursor cursor = mContext.getContentResolver().query(Notes.CONTENT_DATA_URI, DATA_PROJECTION,
                 DataColumns.NOTE_ID + "=?", new String[] {
@@ -166,6 +171,7 @@ public class WorkingNote {
                     String type = cursor.getString(DATA_MIME_TYPE_COLUMN);
                     if (DataConstants.NOTE.equals(type)) {
                         mContent = cursor.getString(DATA_CONTENT_COLUMN);
+                        mRichText = cursor.getString(DATA_RICH_TEXT_COLUMN);
                         mMode = cursor.getInt(DATA_MODE_COLUMN);
                         // 保存 data 记录自身的 ID，后续更新正文时使用。
                         mNote.setTextDataId(cursor.getLong(DATA_ID_COLUMN));
@@ -183,7 +189,7 @@ public class WorkingNote {
         }
     }
 
-    /** 创建带默认背景和组件设置的新便签，实际插入推迟到保存时。 */
+    /** 创建一条全新的空便签，写入默认背景色和桌面组件信息 */
     public static WorkingNote createEmptyNote(Context context, long folderId, int widgetId,
             int widgetType, int defaultBgColorId) {
         WorkingNote note = new WorkingNote(context, folderId);
@@ -193,15 +199,17 @@ public class WorkingNote {
         return note;
     }
 
-    /** 加载已有便签；所属文件夹以数据库读取结果为准。 */
+    /** 按 id 从数据库加载一条已有便签 */
     public static WorkingNote load(Context context, long id) {
         return new WorkingNote(context, id, 0);
     }
 
     /**
-     * 保存当前修改，同一对象上的保存调用串行执行。
-     * 无需保存或新建记录返回 0 时返回 false。
-     * 当前实现未检查 Note.syncNote() 的结果，true 不代表全部写入均已成功。
+     * 保存当前便签。仅在“值得保存”时入库：未入库的先分配新 id，
+     * 再把改动字段和正文通过 {@link Note#syncNote} 写入 Provider；
+     * 绑定了桌面组件时回调刷新组件。加 synchronized 防止并发保存。
+     * syncNote 返回 false 时只记日志，不据此判定失败，
+     * 因此返回 true 不代表全部写入均已成功。
      */
     public synchronized boolean saveNote() {
         if (isWorthSaving()) {
@@ -212,8 +220,11 @@ public class WorkingNote {
                 }
             }
 
-            // 先取得有效便签 ID，再写入待保存属性和正文。
-            mNote.syncNote(mContext, mNoteId);
+            // syncNote 在“首次插入 data 行”的分支会返回 false（原版实现如此，
+            // 但数据其实已经写入），所以这里只记日志，不能据此判定保存失败。
+            if (!mNote.syncNote(mContext, mNoteId)) {
+                Log.w(TAG, "syncNote returned false, noteId:" + mNoteId);
+            }
 
             /**
              * 便签关联了有效桌面组件时，通知监听器刷新显示。
@@ -234,7 +245,9 @@ public class WorkingNote {
         return mNoteId > 0;
     }
 
-    // 跳过已删除、无正文的新便签，以及没有记录到变化的已有便签。
+    /**
+     * 判断是否需要落库：已删除、空的新便签、已有便签且本地无改动，都不保存，避免产生空数据。
+     */
     private boolean isWorthSaving() {
         if (mIsDeleted || (!existInDatabase() && TextUtils.isEmpty(mContent))
                 || (existInDatabase() && !mNote.isLocalModified())) {
@@ -249,7 +262,7 @@ public class WorkingNote {
         mNoteSettingStatusListener = l;
     }
 
-    // 时间发生变化才记录待保存值；无论是否变化，均向监听器传递提醒操作。
+    /** 设置/取消提醒时间，并通过回调通知 Activity 注册或取消闹钟 */
     public void setAlertDate(long date, boolean set) {
         if (date != mAlertDate) {
             mAlertDate = date;
@@ -307,7 +320,7 @@ public class WorkingNote {
         }
     }
 
-    // TextUtils.equals 可比较空值；正文变化时才记录写入，避免重复更新。
+    /** 更新正文内容；与原内容不同时才写入待同步的数据 */
     public void setWorkingText(String text) {
         if (!TextUtils.equals(mContent, text)) {
             mContent = text;
@@ -320,6 +333,18 @@ public class WorkingNote {
         mNote.setCallData(CallNote.CALL_DATE, String.valueOf(callDate));
         mNote.setCallData(CallNote.PHONE_NUMBER, phoneNumber);
         mNote.setNoteValue(NoteColumns.PARENT_ID, String.valueOf(Notes.ID_CALL_RECORD_FOLDER));
+    }
+
+    /** 样式变化也标记为待保存，即使正文没有变化。 */
+    public void setRichText(String richText) {
+        if (!TextUtils.equals(mRichText, richText)) {
+            mRichText = richText;
+            mNote.setTextData(TextNote.RICH_TEXT, richText);
+        }
+    }
+
+    public String getRichText() {
+        return mRichText;
     }
 
     /** 提醒时间大于 0 时视为已设置提醒。 */
@@ -373,7 +398,7 @@ public class WorkingNote {
         return mWidgetType;
     }
 
-    /** 编辑状态变化的回调约定，具体界面和组件操作由实现方完成。 */
+    /** 便签设置发生变化时回调给界面的监听接口，由编辑页实现 */
     public interface NoteSettingChangedListener {
         /**
          * 背景颜色变化时通知界面更新。

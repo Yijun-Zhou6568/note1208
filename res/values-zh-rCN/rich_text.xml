@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="format_bold">加粗</string>
+    <string name="format_italic">斜体</string>
+    <string name="format_underline">下划线</string>
+    <string name="format_strike">删除线</string>
+    <string name="format_select_text">请先选中文字</string>
+    <string name="format_clear_for_list">切换清单会清除文字格式，是否继续？</string>
+</resources>

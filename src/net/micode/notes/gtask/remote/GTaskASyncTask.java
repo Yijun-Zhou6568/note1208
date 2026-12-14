@@ -68,13 +68,12 @@ public class GTaskASyncTask extends AsyncTask<Void, String, Integer> {
         if (tickerId != R.string.ticker_success) {
             pendingIntent = PendingIntent.getActivity(mContext, 0, new Intent(mContext,
                     NotesPreferenceActivity.class), 0);
-
         } else {
             pendingIntent = PendingIntent.getActivity(mContext, 0, new Intent(mContext,
                     NotesListActivity.class), 0);
         }
-        // 新版 SDK 已移除 setLatestEventInfo，改用 API 14 可用的 Notification.Builder。
-        Notification notification = new Notification.Builder(mContext)
+        // 旧版 Notification.setLatestEventInfo 在新 SDK 中已被移除，改用 Builder 构建
+        Notification.Builder builder = new Notification.Builder(mContext)
                 .setSmallIcon(R.drawable.notification)
                 .setTicker(mContext.getString(tickerId))
                 .setWhen(System.currentTimeMillis())
@@ -82,9 +81,8 @@ public class GTaskASyncTask extends AsyncTask<Void, String, Integer> {
                 .setContentText(content)
                 .setContentIntent(pendingIntent)
                 .setDefaults(Notification.DEFAULT_LIGHTS)
-                .setAutoCancel(true)
-                .getNotification();
-        mNotifiManager.notify(GTASK_SYNC_NOTIFICATION_ID, notification);
+                .setAutoCancel(true);
+        mNotifiManager.notify(GTASK_SYNC_NOTIFICATION_ID, builder.getNotification());
     }
 
     @Override

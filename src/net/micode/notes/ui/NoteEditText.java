@@ -37,9 +37,17 @@ import net.micode.notes.R;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * 编辑页使用的自定义输入框。
+ * 既用于普通模式的整段正文输入，也用于清单模式下的每一行。
+ * 通过 {@link OnTextViewChangeListener} 把“插入新行、删除本行、内容有无变化”
+ * 等事件回调给 {@link NoteEditActivity}，由 Activity 统一维护行列表。
+ */
 public class NoteEditText extends EditText {
     private static final String TAG = "NoteEditText";
+    /** 当前输入框在清单行列表中的下标，普通模式下恒为 0 */
     private int mIndex;
+    /** 按退格前的光标位置，用于判断是否需要合并到上一行 */
     private int mSelectionStartBeforeDelete;
 
     private static final String SCHEME_TEL = "tel:" ;
@@ -54,23 +62,27 @@ public class NoteEditText extends EditText {
     }
 
     /**
-     * Call by the {@link NoteEditActivity} to delete or add edit text
+     * 输入框与 Activity 之间的回调接口，由 {@link NoteEditActivity} 实现。
      */
     public interface OnTextViewChangeListener {
         /**
-         * Delete current edit text when {@link KeyEvent#KEYCODE_DEL} happens
-         * and the text is null
+         * 本行已为空且按下退格时回调：把本行文本并入上一行并删除本行。
+         * @param index 当前行下标
+         * @param text  当前行剩余文本（并入上一行）
          */
         void onEditTextDelete(int index, String text);
 
         /**
-         * Add edit text after current edit text when {@link KeyEvent#KEYCODE_ENTER}
-         * happen
+         * 按下回车时回调：在当前行后插入新行，光标后的文本移到新行。
+         * @param index 新行下标
+         * @param text  光标之后需要带到新行的文本
          */
         void onEditTextEnter(int index, String text);
 
         /**
-         * Hide or show item option when text change
+         * 内容有无变化时回调，用于显隐该行的复选框。
+         * @param index 行下标
+         * @param hasText true 表示有内容，显示复选框；false 表示为空，隐藏复选框
          */
         void onTextChange(int index, boolean hasText);
     }
@@ -99,6 +111,10 @@ public class NoteEditText extends EditText {
         // TODO Auto-generated constructor stub
     }
 
+    /**
+     * 按下时根据触摸坐标换算出对应的字符偏移量并定位光标，
+     * 避免默认光标落点与手指位置有偏差。
+     */
     @Override
     public boolean onTouchEvent(MotionEvent event) {
         switch (event.getAction()) {
@@ -112,6 +128,7 @@ public class NoteEditText extends EditText {
                 y += getScrollY();
 
                 Layout layout = getLayout();
+                if (layout == null) break;
                 int line = layout.getLineForVertical(y);
                 int off = layout.getOffsetForHorizontal(line, x);
                 Selection.setSelection(getText(), off);
@@ -121,6 +138,10 @@ public class NoteEditText extends EditText {
         return super.onTouchEvent(event);
     }
 
+    /**
+     * 按键按下阶段：回车交给回调处理（不走默认换行）；退格先记录按下前的光标位置，
+     * 供 {@link #onKeyUp} 判断是否在行首删除。
+     */
     @Override
     public boolean onKeyDown(int keyCode, KeyEvent event) {
         switch (keyCode) {
@@ -138,6 +159,10 @@ public class NoteEditText extends EditText {
         return super.onKeyDown(keyCode, event);
     }
 
+    /**
+     * 按键抬起阶段处理清单行拆分与合并：
+     * 行首退格且非首行 → 删除本行并并入上一行；回车 → 截断后半段文本并插入新行。
+     */
     @Override
     public boolean onKeyUp(int keyCode, KeyEvent event) {
         switch(keyCode) {
@@ -167,6 +192,9 @@ public class NoteEditText extends EditText {
         return super.onKeyUp(keyCode, event);
     }
 
+    /**
+     * 焦点变化时按内容是否为空通知 Activity 显隐复选框；失焦且为空时隐藏。
+     */
     @Override
     protected void onFocusChanged(boolean focused, int direction, Rect previouslyFocusedRect) {
         if (mOnTextViewChangeListener != null) {
@@ -179,6 +207,10 @@ public class NoteEditText extends EditText {
         super.onFocusChanged(focused, direction, previouslyFocusedRect);
     }
 
+    /**
+     * 长按弹出上下文菜单：若选中区间内含电话/网址/邮件链接，
+     * 提供对应的跳转入口；否则走默认菜单。
+     */
     @Override
     protected void onCreateContextMenu(ContextMenu menu) {
         if (getText() instanceof Spanned) {
