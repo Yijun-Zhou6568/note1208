@@ -9,6 +9,7 @@ android {
         targetSdk 28
         versionCode 1
         versionName '0.1'
+        testInstrumentationRunner 'net.micode.notes.SearchInstrumentation'
     }
     sourceSets {
         main {

@@ -1,0 +1,14 @@
+﻿文件,类别,新增行,删除行
+app/build.gradle,构建配置,1,0
+app/src/androidTest/AndroidManifest.xml,测试,4,0
+app/src/androidTest/java/net/micode/notes/SearchInstrumentation.java,测试,278,0
+res/layout/note_list.xml,界面资源,35,0
+res/values-zh-rCN/search_strings.xml,界面资源,8,0
+res/values-zh-rTW/search_strings.xml,界面资源,8,0
+res/values/search_strings.xml,界面资源,8,0
+src/net/micode/notes/gtask/remote/GTaskASyncTask.java,业务Java,11,6
+src/net/micode/notes/tool/DataUtils.java,业务Java,2,0
+src/net/micode/notes/tool/NoteSearchQuery.java,业务Java,70,0
+src/net/micode/notes/ui/NoteItemData.java,业务Java,2,0
+src/net/micode/notes/ui/NotesListActivity.java,业务Java,160,41
+src/net/micode/notes/ui/NotesListAdapter.java,业务Java,7,1
