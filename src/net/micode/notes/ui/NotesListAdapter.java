@@ -31,6 +31,7 @@ import java.util.HashSet;
 import java.util.Iterator;
 
 
+/** 将游标中的每行绑定到便签视图，并把选中位置转换为数据库中的便签 ID。 */
 public class NotesListAdapter extends CursorAdapter {
     private static final String TAG = "NotesListAdapter";
     private Context mContext;
@@ -44,7 +45,8 @@ public class NotesListAdapter extends CursorAdapter {
     };
 
     public NotesListAdapter(Context context) {
-        super(context, null);
+        // 列表页面监听数据变化并异步重新查询。
+        super(context, null, 0);
         mSelectedIndex = new HashMap<Integer, Boolean>();
         mContext = context;
         mNotesCount = 0;
@@ -89,6 +91,7 @@ public class NotesListAdapter extends CursorAdapter {
         }
     }
 
+    /** 从当前游标取得选中项的便签 ID，调用方不应保存列表位置。 */
     public HashSet<Long> getSelectedItemIds() {
         HashSet<Long> itemSet = new HashSet<Long>();
         for (Integer position : mSelectedIndex.keySet()) {
@@ -163,10 +166,13 @@ public class NotesListAdapter extends CursorAdapter {
 
     @Override
     public void changeCursor(Cursor cursor) {
+        // 更换查询结果时清除旧位置上的选择，避免操作错便签。
+        mSelectedIndex.clear();
         super.changeCursor(cursor);
         calcNotesCount();
     }
 
+    /** 统计可全选的便签数，文件夹不计入。 */
     private void calcNotesCount() {
         mNotesCount = 0;
         for (int i = 0; i < getCount(); i++) {

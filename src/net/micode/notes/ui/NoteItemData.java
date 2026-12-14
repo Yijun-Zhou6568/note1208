@@ -26,6 +26,7 @@ import net.micode.notes.data.Notes.NoteColumns;
 import net.micode.notes.tool.DataUtils;
 
 
+/** 保存一个列表项的数据；查询列的顺序须与下方列索引一致。 */
 public class NoteItemData {
     static final String [] PROJECTION = new String [] {
         NoteColumns.ID,
@@ -109,6 +110,7 @@ public class NoteItemData {
         checkPostion(cursor);
     }
 
+    /** 检查相邻行的类型以确定圆角背景，检查后恢复游标位置。 */
     private void checkPostion(Cursor cursor) {
         mIsLastItem = cursor.isLast() ? true : false;
         mIsFirstItem = cursor.isFirst() ? true : false;
