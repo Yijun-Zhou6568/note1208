@@ -21,7 +21,7 @@
 | B-09 | 旧正文，空/损坏/未知版本元数据 | 正文原样显示 | 符合，通过 | legacyAndMalformedMetadataKeepBody |
 | B-10 | 多项非法区间与一项合法区间 | 忽略非法项保留合法项 | 符合，通过 | invalidRangesIgnoredWithoutDroppingValidOnes |
 
-## 设备端验证（2026-12-14，emulator-5554 / Pixel_2 / Android 12）
+## 设备端验证（emulator-5554 / Pixel_2 / Android 12）
 
 环境：Pixel_2 AVD，1080x1920，系统语言英文（按钮显示 Bold/Italic/Underline/Strike）；APK 为 assembleDebug 产物，adb 驱动操作，截图存 `assets/` 目录。每步都导出 `/data/data/net.micode.notes/databases/note.db` 核对落库内容，不只凭画面判断。
 

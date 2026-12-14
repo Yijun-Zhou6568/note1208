@@ -1,6 +1,6 @@
 # B 界面操作与演示材料（主报告 3.4 分节）
 
-2026-12-14，Pixel_2 AVD（Android 12，1080x1920，系统语言英文），分支 member-b-richtext，代码基线 90915d0。以下操作与截图均取自本地构建的 app-debug.apk，非设计图。develop 合并后需用合并包再复核一次。
+Pixel_2 AVD（Android 12，1080x1920，系统语言英文），分支 member-b-richtext，代码基线 90915d0。以下操作与截图均取自本地构建的 app-debug.apk，非设计图。develop 合并后需用合并包再复核一次。
 
 ## 一、演示步骤与当前实测状态
 

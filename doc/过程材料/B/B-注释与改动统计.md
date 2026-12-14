@@ -19,7 +19,7 @@
 
 删除的 34 行不是删功能：`NoteEditActivity`（+97/−13）、`NoteEditText`（+38/−6）主要是中文注释替换原英文 Javadoc 与注释化改写；`GTaskASyncTask`（+11/−8）是 `setLatestEventInfo` 旧通知写法换成 `Notification.Builder` 链式写法。
 
-分文件明细见 `B-工作区差异统计.txt`（12-10 工作区口径，已剔除本机配置两行；与本节 git 口径一致）。
+分文件明细见 `B-工作区差异统计.txt`（按提交前工作区口径，已剔除本机配置两行；与本节 git 口径一致）。
 
 ## 3. 注释统计
 
