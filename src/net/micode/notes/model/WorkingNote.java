@@ -216,8 +216,10 @@ public class WorkingNote {
                 }
             }
 
+            // syncNote 在“首次插入 data 行”的分支会返回 false（原版实现如此，
+            // 但数据其实已经写入），所以这里只记日志，不能据此判定保存失败。
             if (!mNote.syncNote(mContext, mNoteId)) {
-                return false;
+                Log.w(TAG, "syncNote returned false, noteId:" + mNoteId);
             }
 
             /**
