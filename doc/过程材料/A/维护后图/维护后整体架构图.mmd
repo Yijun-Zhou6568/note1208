@@ -1,0 +1,25 @@
+flowchart TB
+ USER[用户] --> EDIT[NoteEditActivity 编辑与标签]
+ USER --> LIST[NotesListActivity 列表与筛选]
+ EDIT --> RICH[RichTextUtils 格式切换和序列化]
+ EDIT --> MODEL[WorkingNote → Note]
+ MODEL --> CR[ContentResolver]
+ LIST --> SEARCH[NoteSearchQuery.build]
+ SEARCH --> QUERY[AsyncQueryHandler]
+ QUERY --> CR
+ CR --> PROVIDER[NotesProvider]
+ PROVIDER --> HELPER[NotesDatabaseHelper V6]
+ HELPER --> DB[(note.db：note / data / tag)]
+ PROVIDER --> ADAPTER[NotesListAdapter → NoteItemData → NotesListItem]
+ ADAPTER --> LIST
+ SWIPE[SwipeListView] -->|方向和位置| LIST
+ LIST -->|右滑按ID| DU[DataUtils.setNoteCompleted]
+ LIST -->|左滑确认按ID| DEL[DeleteNoteTask]
+ DU --> CR
+ DEL --> CR
+ PROVIDER -.->|notifyChange触发重新查询| LIST
+ ORIGINAL[原有提醒、桌面组件及同步读写] --> CR
+ classDef fresh fill:#d9ead3,stroke:#38761d,color:#222
+ classDef changed fill:#fff2cc,stroke:#9c6500,color:#222
+ class RICH,SEARCH,SWIPE,DEL fresh
+ class EDIT,LIST,MODEL,PROVIDER,HELPER,ADAPTER,DU changed

@@ -1,0 +1,9 @@
+﻿包,Java文件数,当前物理行,非空代码行,增加改写注释文字行,删除替换注释文字行,相邻中文注释解释代码行
+net.micode.notes.data,4,1221,727,176,99,599
+net.micode.notes.gtask.data,6,1640,1143,51,0,126
+net.micode.notes.gtask.exception,2,66,26,0,0,0
+net.micode.notes.gtask.remote,4,1751,1280,73,0,448
+net.micode.notes.model,2,725,486,78,20,293
+net.micode.notes.tool,6,1181,866,33,0,169
+net.micode.notes.ui,15,4726,3571,181,7,756
+net.micode.notes.widget,3,250,145,17,0,3

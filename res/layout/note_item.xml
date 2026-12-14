@@ -48,10 +48,11 @@
 
                 <ImageView
                     android:id="@+id/iv_completed_icon"
+                    android:contentDescription="@string/note_completed"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_vertical"
-                    android:paddingRight="4dip"
+                    android:padding="4dip"
                     android:src="@drawable/selected"
                     android:visibility="gone" />
 
