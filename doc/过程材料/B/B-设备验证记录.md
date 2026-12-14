@@ -1,6 +1,6 @@
 # B 设备验证记录（富文本编辑）
 
-2026-12-14，emulator-5554（AVD Pixel_2，Android 12，1080x1920，系统语言英文）。APK 为 `gradlew assembleDebug` 产物，全部操作由 adb 驱动，截图在 `截图/`。
+2026-12-14，emulator-5554（AVD Pixel_2，Android 12，1080x1920，系统语言英文）。APK 为 `gradlew assembleDebug` 产物，全部操作由 adb 驱动，截图在 `assets/`。
 
 ## 一、验证路径
 

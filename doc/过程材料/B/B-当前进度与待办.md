@@ -17,7 +17,7 @@
 | `c79c02f` | 实践体会事实更新 |
 | `90915d0` | 实践体会改为中性陈述 |
 
-以下三项始终未提交，属本机构建配置：`gradle.properties`（aapt2 本机路径）、`settings.gradle`（阿里云镜像）、`gradle/gradle-daemon-jvm.properties`。`截图/` 17 张、3.34MB，随材料入库；原 20 张中删除 3 张冗余（输入文字、文字就绪隐藏键盘、退出菜单后选区），其余按 01–17 连续重编号。两张整屏图已压缩（1.94MB→1.09MB、1.82MB→0.99MB）。
+以下三项始终未提交，属本机构建配置：`gradle.properties`（aapt2 本机路径）、`settings.gradle`（阿里云镜像）、`gradle/gradle-daemon-jvm.properties`。`assets/` 17 张、3.34MB，随材料入库；原 20 张中删除 3 张冗余（输入文字、文字就绪隐藏键盘、退出菜单后选区），其余按 01–17 连续重编号。两张整屏图已压缩（1.94MB→1.09MB、1.82MB→0.99MB）。
 
 ## 2. 已完成
 

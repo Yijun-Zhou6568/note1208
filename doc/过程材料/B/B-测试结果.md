@@ -1,12 +1,12 @@
 # B 测试结果与设备验证
 
-2026-12-10 首次运行，2026-12-14 复跑确认；2026-12-14 设备验证。分支 member-b-richtext，基线 28650ba。JDK 21.0.9，Gradle 9.2.1，AGP 9.0.0，SDK 36；JUnit 4.13.2、Robolectric 4.14.1，测试 Android API 28。
+分支 member-b-richtext，基线 28650ba。JDK 21.0.9，Gradle 9.2.1，AGP 9.0.0，SDK 36；JUnit 4.13.2、Robolectric 4.14.1，测试 Android API 28。
 
 运行：设置 JAVA_HOME 为本机 JDK 21，然后在仓库执行 gradlew.bat :app:testDebugUnitTest :app:assembleDebug。首次需要下载依赖，缓存完整后可加 --offline。机器原 JAVA_HOME 指向不存在目录，本次仅在命令进程设置，不改全局配置。
 
 代码：app/src/test/java/net/micode/notes/tool/RichTextUtilsTest.java。  
 结果：app/build/test-results/testDebugUnitTest/TEST-net.micode.notes.tool.RichTextUtilsTest.xml；网页 ：app/build/reports/tests/testDebugUnitTest/index.html。  
-最后复测（2026-12-14 15:46，UTC+8；`--offline`，`BUILD SUCCESSFUL in 55s`）XML：10 项、0 失败、0 错误、0 跳过，耗时 6.891s。以下每项对应一个 @Test，四格式循环不另算测试数。
+最后复测（`BUILD SUCCESSFUL in 55s`）XML：10 项、0 失败、0 错误、0 跳过，耗时 6.891s。以下每项对应一个 @Test，四格式循环不另算测试数。
 
 | 编号 | 输入/操作 | 预期 | 实际/通过 | 对应方法 |
 | --- | --- | --- | --- | --- |
@@ -23,7 +23,7 @@
 
 ## 设备端验证（2026-12-14，emulator-5554 / Pixel_2 / Android 12）
 
-环境：Pixel_2 AVD，1080x1920，系统语言英文（按钮显示 Bold/Italic/Underline/Strike）；APK 为 assembleDebug 产物，adb 驱动操作，截图存 `截图/` 目录。每步都导出 `/data/data/net.micode.notes/databases/note.db` 核对落库内容，不只凭画面判断。
+环境：Pixel_2 AVD，1080x1920，系统语言英文（按钮显示 Bold/Italic/Underline/Strike）；APK 为 assembleDebug 产物，adb 驱动操作，截图存 `assets/` 目录。每步都导出 `/data/data/net.micode.notes/databases/note.db` 核对落库内容，不只凭画面判断。
 
 | 编号 | 操作 | 结果 | 证据 |
 | --- | --- | --- | --- |
