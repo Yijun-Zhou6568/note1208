@@ -1,0 +1,22 @@
+﻿8	0	app/build.gradle
+1	1	gradle.properties
+20	1	res/layout/note_edit.xml
+11	2	settings.gradle
+3	0	src/net/micode/notes/data/Notes.java
+11	8	src/net/micode/notes/gtask/remote/GTaskASyncTask.java
+11	3	src/net/micode/notes/model/Note.java
+41	1	src/net/micode/notes/model/WorkingNote.java
+4	0	src/net/micode/notes/ui/AlarmAlertActivity.java
+1	0	src/net/micode/notes/ui/AlarmReceiver.java
+4	0	src/net/micode/notes/ui/DateTimePicker.java
+6	2	src/net/micode/notes/ui/DateTimePickerDialog.java
+97	13	src/net/micode/notes/ui/NoteEditActivity.java
+38	6	src/net/micode/notes/ui/NoteEditText.java
+
+新增文件物理行（包含注释，不含生成文件）：
+src/net/micode/notes/tool/RichTextUtils.java: 149
+app/src/test/java/net/micode/notes/tool/RichTextUtilsTest.java: 102
+res/values/rich_text.xml: 9
+res/values-zh-rCN/rich_text.xml: 9
+
+统计时间：2026-12-10 15:16　基线：28650ba　分支：member-b-richtext

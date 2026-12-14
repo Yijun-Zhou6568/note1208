@@ -1,0 +1,65 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Microsoft YaHei
+skinparam dpi 150
+skinparam shadowing false
+left to right direction
+actor 用户 as User
+actor Android闹钟系统 as Alarm
+actor 桌面启动器 as Launcher
+rectangle 原始小米便签 {
+usecase 新建与编辑便签 as Edit
+usecase 调整字号与背景色 as Appearance
+usecase 清单与勾选 as List
+usecase 文件夹管理与移动 as Folder
+usecase 删除与批量操作 as Delete
+usecase 系统搜索 as Search
+usecase 设置与接收提醒 as Reminder
+usecase 分享与文本导出 as Export
+usecase 快捷方式与桌面组件 as Widget
+usecase "账号同步与设置（可用性待验证）" as Sync
+}
+User --> Edit
+User --> Appearance
+User --> List
+User --> Folder
+User --> Delete
+User --> Search
+User --> Reminder
+User --> Export
+User --> Widget
+User --> Sync
+Alarm --> Reminder
+Launcher --> Widget
+Appearance ..> Edit : <<extend>>
+@enduml
+
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Microsoft YaHei
+skinparam dpi 150
+skinparam shadowing false
+left to right direction
+actor 用户 as User
+rectangle "维护后目标（待 develop 联调）" {
+usecase 原有便签功能 as Original
+usecase "标签与筛选（A）" as Tags #LightGreen
+usecase "选区四格式与保存恢复（B）" as Rich #LightGreen
+usecase "实时搜索与组合筛选（C）" as Search #LightYellow
+usecase "左右滑动与完成状态（D）" as Gesture #LightGreen
+}
+User --> Original
+User --> Tags
+User --> Rich
+User --> Search
+User --> Gesture
+legend right
+绿色：新增用例
+黄色：增强用例
+endlegend
+@enduml
+
+' 渲染命令（本机）：java -jar plantuml.jar -tpng -charset UTF-8 B-用例图.puml
+' 一个文件含两个 @startuml 块，PlantUML 会输出多张图（文件名带序号）；
+' 本目录的成品图为分别单独渲染后改名为 B-用例图-原始.png / B-用例图-维护后目标.png。
+' 依赖：PlantUML 1.2024.7；无需 GraphViz（!pragma layout smetana 为纯 Java 布局）。
