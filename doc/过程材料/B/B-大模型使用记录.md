@@ -2,7 +2,7 @@
 
 > 分支：member-b-richtext，origin 已推送至 `90915d0`，后续整理提交留在本地。
 >
-> 范围：只记录**涉及代码**的提问与结论，按富文本功能的实现顺序排列；结论均以当前代码为准（`RichTextUtils.java`、`NoteEditActivity.java`、`Notes.java`、`WorkingNote.java` 等），运行效果以模拟器与单测结果为据。
+> 范围：按富文本功能的实现顺序排列；结论均以当前代码为准（`RichTextUtils.java`、`NoteEditActivity.java`、`Notes.java`、`WorkingNote.java` 等），运行效果以模拟器与单测结果为据。
 
 ## 1. 工具与环境
 
