@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_body_hint">搜尋便箋正文</string>
+    <string name="search_clear">清空</string>
+    <string name="search_no_results">沒有符合條件的便箋</string>
+    <string name="search_empty_notes">暫無便箋</string>
+    <string name="search_failed">便箋載入失敗，請重試</string>
+</resources>

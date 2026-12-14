@@ -31,6 +31,7 @@ import java.util.HashSet;
 import java.util.Iterator;
 
 
+/** Binds cursor rows to note views and translates chosen positions to database IDs. */
 public class NotesListAdapter extends CursorAdapter {
     private static final String TAG = "NotesListAdapter";
     private Context mContext;
@@ -44,7 +45,8 @@ public class NotesListAdapter extends CursorAdapter {
     };
 
     public NotesListAdapter(Context context) {
-        super(context, null);
+        // Activity observes provider changes and re-queries asynchronously.
+        super(context, null, 0);
         mSelectedIndex = new HashMap<Integer, Boolean>();
         mContext = context;
         mNotesCount = 0;
@@ -89,6 +91,7 @@ public class NotesListAdapter extends CursorAdapter {
         }
     }
 
+    /** Resolve IDs from the current cursor; callers must not persist list positions. */
     public HashSet<Long> getSelectedItemIds() {
         HashSet<Long> itemSet = new HashSet<Long>();
         for (Integer position : mSelectedIndex.keySet()) {
@@ -163,10 +166,13 @@ public class NotesListAdapter extends CursorAdapter {
 
     @Override
     public void changeCursor(Cursor cursor) {
+        // Selection positions refer to the old result set and cannot survive filtering.
+        mSelectedIndex.clear();
         super.changeCursor(cursor);
         calcNotesCount();
     }
 
+    /** Folder rows do not count as selectable notes in the select-all menu. */
     private void calcNotesCount() {
         mNotesCount = 0;
         for (int i = 0; i < getCount(); i++) {

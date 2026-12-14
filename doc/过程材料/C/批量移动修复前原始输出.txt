@@ -1,0 +1,8 @@
+PASS batch search returns the two intended notes
+FAIL java.lang.AssertionError: move after refresh preserves both original IDs and excludes the new match
+java.lang.AssertionError: move after refresh preserves both original IDs and excludes the new match
+	at net.micode.notes.SearchInstrumentation.check(SearchInstrumentation.java:33)
+	at net.micode.notes.SearchInstrumentation.batchRefresh(SearchInstrumentation.java:192)
+	at net.micode.notes.SearchInstrumentation.onStart(SearchInstrumentation.java:340)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2597)
+Passed: 1

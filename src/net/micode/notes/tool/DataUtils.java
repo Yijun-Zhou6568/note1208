@@ -35,8 +35,10 @@ import java.util.ArrayList;
 import java.util.HashSet;
 
 
+/** Shared provider operations for note IDs, folder moves and list display data. */
 public class DataUtils {
     public static final String TAG = "DataUtils";
+    /** Build one provider batch using stable note IDs rather than visible row positions. */
     public static boolean batchDeleteNotes(ContentResolver resolver, HashSet<Long> ids) {
         if (ids == null) {
             Log.d(TAG, "the ids is null");

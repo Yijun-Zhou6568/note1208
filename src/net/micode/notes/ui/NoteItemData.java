@@ -26,6 +26,7 @@ import net.micode.notes.data.Notes.NoteColumns;
 import net.micode.notes.tool.DataUtils;
 
 
+/** Snapshot of one list row; projection order must match the column indexes below. */
 public class NoteItemData {
     static final String [] PROJECTION = new String [] {
         NoteColumns.ID,
@@ -109,6 +110,7 @@ public class NoteItemData {
         checkPostion(cursor);
     }
 
+    /** Inspect adjacent row types for rounded list backgrounds, restoring position. */
     private void checkPostion(Cursor cursor) {
         mIsLastItem = cursor.isLast() ? true : false;
         mIsFirstItem = cursor.isFirst() ? true : false;
