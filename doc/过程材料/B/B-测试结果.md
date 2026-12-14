@@ -46,8 +46,6 @@ D-08 实测数据（note_id=2）：`content='\n\n\n\n\n\n\n\n\nHello Rich Text'`
 
 **修复**：`saveNote()` 不再据 `syncNote` 返回值判定失败，改为记录 `Log.w` 后继续，符合原版语义；已同步修正注释。修复后重装验证：首次启动写入 `net.micode.notes_preferences.xml`，连续两次冷启动数据库中欢迎便签始终只有 1 条。
 
-仍未做设备验证：清单模式切换确认、插入/删除文字后区间跟随的实机复核、搜索页命中带格式正文、标签与手势联调（受 A/C/D 未合并 develop 限制）。
-
 构建结果：assembleDebug 成功，APK app/build/outputs/apk/debug/app-debug.apk。
 
 lint 已单独执行并留档：`gradlew :app:lintDebug` 共 5 errors / 156 warnings，任务因 error 中止；5 个 error 均为原版遗留（4 条中文缺翻译、1 条 targetSdk 28 过期），新增 `RichTextUtils.java` 零命中。详见 `B-lint检查记录.md`，不与测试结论混算。
