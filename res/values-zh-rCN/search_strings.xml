@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_body_hint">搜索便签正文</string>
+    <string name="search_clear">清空</string>
+    <string name="search_no_results">没有符合条件的便签</string>
+    <string name="search_empty_notes">暂无便签</string>
+    <string name="search_failed">便签加载失败，请重试</string>
+</resources>

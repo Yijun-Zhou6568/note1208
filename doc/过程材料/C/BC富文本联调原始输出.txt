@@ -1,0 +1,9 @@
+PASS BC pre-edit note found
+PASS BC editor opened from original text
+PASS BC saved plain body and separate bold range
+PASS BC snippet matches saved plain body
+PASS BC old text stops matching after save
+PASS BC search matches new text and note ID
+PASS BC search result reopened
+PASS BC reopened note retains exact bold span and body
+Passed: 8

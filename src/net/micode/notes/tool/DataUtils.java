@@ -35,8 +35,10 @@ import java.util.ArrayList;
 import java.util.HashSet;
 
 
+/** 提供便签批量操作、文件夹移动及列表数据处理的共用方法。 */
 public class DataUtils {
     public static final String TAG = "DataUtils";
+    /** 按稳定的便签 ID 构建一批删除操作，避免依赖列表中的行位置。 */
     public static boolean batchDeleteNotes(ContentResolver resolver, HashSet<Long> ids) {
         if (ids == null) {
             Log.d(TAG, "the ids is null");

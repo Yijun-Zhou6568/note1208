@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_body_hint">Search note contents</string>
+    <string name="search_clear">Clear</string>
+    <string name="search_no_results">No matching notes</string>
+    <string name="search_empty_notes">No notes yet</string>
+    <string name="search_failed">Unable to load notes. Please try again.</string>
+</resources>
