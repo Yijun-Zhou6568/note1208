@@ -88,6 +88,24 @@
                 android:layout_height="7dip"
                 android:background="@drawable/bg_color_btn_mask" />
 
+            <LinearLayout android:id="@+id/rich_text_toolbar"
+                style="?android:attr/buttonBarStyle"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <Button android:id="@+id/format_bold" android:layout_width="0dp" style="?android:attr/buttonBarButtonStyle"
+                    android:layout_height="48dp" android:layout_weight="1" android:focusable="false"
+                    android:text="@string/format_bold" />
+                <Button android:id="@+id/format_italic" android:layout_width="0dp" style="?android:attr/buttonBarButtonStyle"
+                    android:layout_height="48dp" android:layout_weight="1" android:focusable="false"
+                    android:text="@string/format_italic" />
+                <Button android:id="@+id/format_underline" android:layout_width="0dp" style="?android:attr/buttonBarButtonStyle"
+                    android:layout_height="48dp" android:layout_weight="1" android:focusable="false"
+                    android:text="@string/format_underline" />
+                <Button android:id="@+id/format_strike" android:layout_width="0dp" style="?android:attr/buttonBarButtonStyle"
+                    android:layout_height="48dp" android:layout_weight="1" android:focusable="false"
+                    android:text="@string/format_strike" />
+            </LinearLayout>
+
             <ScrollView
                 android:layout_width="fill_parent"
                 android:layout_height="0dip"
@@ -99,7 +117,8 @@
 
                 <LinearLayout
                     android:layout_width="fill_parent"
-                    android:layout_height="fill_parent">
+                    android:layout_height="fill_parent"
+                    android:orientation="vertical">
 
                     <net.micode.notes.ui.NoteEditText
                         android:id="@+id/note_edit_view"

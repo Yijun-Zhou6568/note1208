@@ -62,6 +62,7 @@ import net.micode.notes.data.Notes.TextNote;
 import net.micode.notes.model.WorkingNote;
 import net.micode.notes.model.WorkingNote.NoteSettingChangedListener;
 import net.micode.notes.tool.DataUtils;
+import net.micode.notes.tool.RichTextUtils;
 import net.micode.notes.tool.ResourceParser;
 import net.micode.notes.tool.ResourceParser.TextAppearanceResources;
 import net.micode.notes.ui.DateTimePickerDialog.OnDateTimeSetListener;
@@ -77,8 +78,15 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 
+/**
+ * 便签编辑页。负责正文输入、背景色与字号选择、普通/清单两种模式切换、
+ * 提醒设置、分享、桌面快捷方式和删除等交互。
+ * 实现三个回调接口：按钮点击、便签设置变化、输入框增删行；
+ * 具体数据读写委托给 {@link WorkingNote}。
+ */
 public class NoteEditActivity extends Activity implements OnClickListener,
         NoteSettingChangedListener, OnTextViewChangeListener {
+    /** 页头控件缓存：修改时间、提醒图标、提醒时间、背景色按钮 */
     private class HeadViewHolder {
         public TextView tvModified;
 
@@ -184,6 +192,11 @@ public class NoteEditActivity extends Activity implements OnClickListener,
         }
     }
 
+    /**
+     * 根据启动 Intent 初始化编辑状态：
+     * ACTION_VIEW 加载已有便签（兼容从搜索结果进入）；ACTION_INSERT_OR_EDIT 新建便签，
+     * 并区分通话记录便签。校验不通过时结束页面并返回 false。
+     */
     private boolean initActivityState(Intent intent) {
         /**
          * If the user specified the {@link Intent#ACTION_VIEW} but not provided with id,
@@ -273,13 +286,19 @@ public class NoteEditActivity extends Activity implements OnClickListener,
         initNoteScreen();
     }
 
+    /** 刷新编辑页界面：字号样式、正文（清单模式拆行/普通模式高亮搜索词）、背景色、修改时间和提醒头 */
     private void initNoteScreen() {
+        if (mWorkingNote == null || mNoteEditor == null) return;
+        findViewById(R.id.rich_text_toolbar).setVisibility(
+                mWorkingNote.getCheckListMode() == TextNote.MODE_CHECK_LIST ? View.GONE : View.VISIBLE);
         mNoteEditor.setTextAppearance(this, TextAppearanceResources
                 .getTexAppearanceResource(mFontSizeId));
         if (mWorkingNote.getCheckListMode() == TextNote.MODE_CHECK_LIST) {
             switchToListMode(mWorkingNote.getContent());
         } else {
-            mNoteEditor.setText(getHighlightQueryResult(mWorkingNote.getContent(), mUserQuery));
+            restoreRichText();
+            mEditTextList.setVisibility(View.GONE);
+            mNoteEditor.setVisibility(View.VISIBLE);
             mNoteEditor.setSelection(mNoteEditor.getText().length());
         }
         for (Integer id : sBgSelectorSelectionMap.keySet()) {
@@ -301,6 +320,7 @@ public class NoteEditActivity extends Activity implements OnClickListener,
         updateTagHeader();
     }
 
+    /** 按是否设置提醒、提醒是否已过期，刷新页头提醒图标与时间显示 */
     private void showAlertHeader() {
         if (mWorkingNote.hasClockAlert()) {
             long time = System.currentTimeMillis();
@@ -321,7 +341,13 @@ public class NoteEditActivity extends Activity implements OnClickListener,
     @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
-        initActivityState(intent);
+        saveNote();
+        setIntent(intent);
+        if (initActivityState(intent)) {
+            initNoteScreen();
+        } else {
+            finish();
+        }
     }
 
     @Override
@@ -332,9 +358,8 @@ public class NoteEditActivity extends Activity implements OnClickListener,
          * generate a id. If the editing note is not worth saving, there
          * is no id which is equivalent to create new note
          */
-        if (!mWorkingNote.existInDatabase()) {
-            saveNote();
-        }
+        if (mWorkingNote == null) return;
+        saveNote();
         outState.putLong(Intent.EXTRA_UID, mWorkingNote.getNoteId());
         Log.d(TAG, "Save working note id: " + mWorkingNote.getNoteId() + " onSaveInstanceState");
     }
@@ -369,6 +394,7 @@ public class NoteEditActivity extends Activity implements OnClickListener,
         return true;
     }
 
+    /** 绑定页头、编辑器、背景色面板、字号面板等控件，并读取本地保存的字号偏好 */
     private void initResources() {
         mHeadViewPanel = findViewById(R.id.note_title);
         mNoteHeaderHolder = new HeadViewHolder();
@@ -378,6 +404,21 @@ public class NoteEditActivity extends Activity implements OnClickListener,
         mNoteHeaderHolder.ibSetBgColor = (ImageView) findViewById(R.id.btn_set_bg_color);
         mNoteHeaderHolder.ibSetBgColor.setOnClickListener(this);
         mNoteEditor = (EditText) findViewById(R.id.note_edit_view);
+        int[] formatButtons = {R.id.format_bold, R.id.format_italic,
+                R.id.format_underline, R.id.format_strike};
+        for (int i = 0; i < formatButtons.length; i++) {
+            final int format = i;
+            findViewById(formatButtons[i]).setOnClickListener(new OnClickListener() {
+                public void onClick(View view) {
+                    if (!RichTextUtils.toggle(mNoteEditor.getText(),
+                            Math.min(mNoteEditor.getSelectionStart(), mNoteEditor.getSelectionEnd()),
+                            Math.max(mNoteEditor.getSelectionStart(), mNoteEditor.getSelectionEnd()),
+                            format)) {
+                        showToast(R.string.format_select_text);
+                    }
+                }
+            });
+        }
         mNoteEditorPanel = findViewById(R.id.sv_note_edit);
         mNoteBgColorSelector = findViewById(R.id.note_bg_color_selector);
         for (int id : sBgSelectorBtnsMap.keySet()) {
@@ -403,6 +444,7 @@ public class NoteEditActivity extends Activity implements OnClickListener,
         mEditTextList = (LinearLayout) findViewById(R.id.note_edit_list);
     }
 
+    /** 页面不可见时保存便签，并收起背景色/字号弹出面板 */
     @Override
     protected void onPause() {
         super.onPause();
@@ -419,7 +461,7 @@ public class NoteEditActivity extends Activity implements OnClickListener,
         } else if (mWorkingNote.getWidgetType() == Notes.TYPE_WIDGET_4X) {
             intent.setClass(this, NoteWidgetProvider_4x.class);
         } else {
-            Log.e(TAG, "Unspported widget type");
+            Log.e(TAG, "Unsupported widget type");
             return;
         }
 
@@ -436,7 +478,7 @@ public class NoteEditActivity extends Activity implements OnClickListener,
         if (id == R.id.btn_set_bg_color) {
             mNoteBgColorSelector.setVisibility(View.VISIBLE);
             findViewById(sBgSelectorSelectionMap.get(mWorkingNote.getBgColorId())).setVisibility(
-                    -                    View.VISIBLE);
+                    View.VISIBLE);
         } else if (sBgSelectorBtnsMap.containsKey(id)) {
             findViewById(sBgSelectorSelectionMap.get(mWorkingNote.getBgColorId())).setVisibility(
                     View.GONE);
@@ -540,6 +582,16 @@ public class NoteEditActivity extends Activity implements OnClickListener,
                 findViewById(sFontSelectorSelectionMap.get(mFontSizeId)).setVisibility(View.VISIBLE);
                 break;
             case R.id.menu_list_mode:
+                if (mWorkingNote.getCheckListMode() == 0
+                        && !TextUtils.isEmpty(RichTextUtils.serialize(mNoteEditor.getText()))) {
+                    new AlertDialog.Builder(this).setMessage(R.string.format_clear_for_list)
+                            .setPositiveButton(android.R.string.ok, new DialogInterface.OnClickListener() {
+                                public void onClick(DialogInterface dialog, int which) {
+                                    mWorkingNote.setCheckListMode(TextNote.MODE_CHECK_LIST);
+                                }
+                            }).setNegativeButton(android.R.string.cancel, null).show();
+                    break;
+                }
                 mWorkingNote.setCheckListMode(mWorkingNote.getCheckListMode() == 0 ?
                         TextNote.MODE_CHECK_LIST : 0);
                 break;
@@ -681,6 +733,7 @@ public class NoteEditActivity extends Activity implements OnClickListener,
         dialog.show();
     }
 
+    /** 弹出日期时间选择对话框，确定后把选中时间交给 WorkingNote 设置提醒 */
     private void setReminder() {
         DateTimePickerDialog d = new DateTimePickerDialog(this, System.currentTimeMillis());
         d.setOnDateTimeSetListener(new OnDateTimeSetListener() {
@@ -740,6 +793,10 @@ public class NoteEditActivity extends Activity implements OnClickListener,
         return NotesPreferenceActivity.getSyncAccountName(this).trim().length() > 0;
     }
 
+    /**
+     * 提醒时间变化回调：未入库便签先保存；按便签 id 构造 PendingIntent，
+     * 通过 AlarmManager 注册或取消闹钟。
+     */
     public void onClockAlertChanged(long date, boolean set) {
         /**
          * User could set clock to an unsaved note, so before setting the
@@ -774,6 +831,7 @@ public class NoteEditActivity extends Activity implements OnClickListener,
         updateWidget();
     }
 
+    /** 清单模式：删除指定行，把其文本并入相邻行，并修正后续行号 */
     public void onEditTextDelete(int index, String text) {
         int childCount = mEditTextList.getChildCount();
         if (childCount == 1) {
@@ -800,12 +858,13 @@ public class NoteEditActivity extends Activity implements OnClickListener,
         edit.setSelection(length);
     }
 
+    /** 清单模式：在指定位置插入新行，承载回车后拆分出的文本，并修正后续行号 */
     public void onEditTextEnter(int index, String text) {
         /**
          * Should not happen, check for debug
          */
         if(index > mEditTextList.getChildCount()) {
-            Log.e(TAG, "Index out of mEditTextList boundrary, should not happen");
+            Log.e(TAG, "Index out of mEditTextList boundary, should not happen");
         }
 
         View view = getListItem(text, index);
@@ -819,6 +878,7 @@ public class NoteEditActivity extends Activity implements OnClickListener,
         }
     }
 
+    /** 把普通正文按换行拆成清单行，动态加载条目，并隐藏普通编辑器 */
     private void switchToListMode(String text) {
         mEditTextList.removeAllViews();
         String[] items = text.split("\n");
@@ -836,23 +896,34 @@ public class NoteEditActivity extends Activity implements OnClickListener,
         mEditTextList.setVisibility(View.VISIBLE);
     }
 
+    /** 把正文中与搜索关键词匹配的片段加上背景高亮，返回可设置样式的 Spannable */
     private Spannable getHighlightQueryResult(String fullText, String userQuery) {
         SpannableString spannable = new SpannableString(fullText == null ? "" : fullText);
         if (!TextUtils.isEmpty(userQuery)) {
-            mPattern = Pattern.compile(userQuery);
-            Matcher m = mPattern.matcher(fullText);
-            int start = 0;
-            while (m.find(start)) {
+            mPattern = Pattern.compile(Pattern.quote(userQuery), Pattern.CASE_INSENSITIVE);
+            Matcher m = mPattern.matcher(spannable);
+            while (m.find()) {
                 spannable.setSpan(
                         new BackgroundColorSpan(this.getResources().getColor(
                                 R.color.user_query_highlight)), m.start(), m.end(),
                         Spannable.SPAN_INCLUSIVE_EXCLUSIVE);
-                start = m.end();
             }
         }
         return spannable;
     }
 
+    private void restoreRichText() {
+        android.text.SpannableStringBuilder text = RichTextUtils.restore(
+                mWorkingNote.getContent(), mWorkingNote.getRichText());
+        Spannable highlights = getHighlightQueryResult(text.toString(), mUserQuery);
+        for (BackgroundColorSpan span : highlights.getSpans(0, highlights.length(), BackgroundColorSpan.class)) {
+            text.setSpan(span, highlights.getSpanStart(span), highlights.getSpanEnd(span),
+                    Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
+        mNoteEditor.setText(text);
+    }
+
+    /** 构建清单模式的单行视图：复选框 + 输入框，按 √/□ 前缀还原勾选状态并设置删除线 */
     private View getListItem(String item, int index) {
         View view = LayoutInflater.from(this).inflate(R.layout.note_edit_list_item, null);
         final NoteEditText edit = (NoteEditText) view.findViewById(R.id.et_edit_text);
@@ -896,7 +967,10 @@ public class NoteEditActivity extends Activity implements OnClickListener,
         }
     }
 
+    /** 普通模式与清单模式互相切换：进入清单模式拆行，退回普通模式还原为整段正文 */
     public void onCheckListModeChanged(int oldMode, int newMode) {
+        // 清单会重写正文前缀和区间，本期转换前明确提示并清除区段格式。
+        mWorkingNote.setRichText("");
         if (newMode == TextNote.MODE_CHECK_LIST) {
             switchToListMode(mNoteEditor.getText().toString());
         } else {
@@ -908,8 +982,15 @@ public class NoteEditActivity extends Activity implements OnClickListener,
             mEditTextList.setVisibility(View.GONE);
             mNoteEditor.setVisibility(View.VISIBLE);
         }
+        findViewById(R.id.rich_text_toolbar).setVisibility(
+                newMode == TextNote.MODE_CHECK_LIST ? View.GONE : View.VISIBLE);
     }
 
+    /**
+     * 从界面取回当前正文写入 WorkingNote。
+     * 清单模式逐行按勾选状态拼接 √/□ 前缀和换行；普通模式直接取编辑器文本。
+     * @return 是否存在已勾选的条目
+     */
     private boolean getWorkingText() {
         boolean hasChecked = false;
         if (mWorkingNote.getCheckListMode() == TextNote.MODE_CHECK_LIST) {
@@ -929,11 +1010,14 @@ public class NoteEditActivity extends Activity implements OnClickListener,
             mWorkingNote.setWorkingText(sb.toString());
         } else {
             mWorkingNote.setWorkingText(mNoteEditor.getText().toString());
+            mWorkingNote.setRichText(RichTextUtils.serialize(mNoteEditor.getText()));
         }
         return hasChecked;
     }
 
+    /** 先取回界面正文再保存；保存成功后设置返回结果，通知列表刷新 */
     private boolean saveNote() {
+        if (mWorkingNote == null || mNoteEditor == null) return false;
         getWorkingText();
         boolean saved = mWorkingNote.saveNote();
         if (saved) {

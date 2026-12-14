@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="format_bold">Bold</string>
+    <string name="format_italic">Italic</string>
+    <string name="format_underline">Underline</string>
+    <string name="format_strike">Strike</string>
+    <string name="format_select_text">Select some text first</string>
+    <string name="format_clear_for_list">Switching to a checklist clears text formatting. Continue?</string>
+</resources>

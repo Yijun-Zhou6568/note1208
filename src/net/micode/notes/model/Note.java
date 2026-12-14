@@ -35,17 +35,15 @@ import java.util.ArrayList;
 
 
 /**
- * 收集便签属性、正文和通话数据的修改，通过 ContentResolver 写入数据库。
- * WorkingNote 管理编辑状态，本类负责组织待保存字段及写入操作。
+ * 单条便签的数据封装。分别记录 notes 表的元数据改动（diff）和 data 表的
+ * 文本/通话数据改动，保存时统一批量同步到 ContentProvider。
  */
 public class Note {
     // 仅保存本次修改的 note 表字段，不是便签的完整快照。
     private ContentValues mNoteDiffValues;
     private NoteData mNoteData;
     private static final String TAG = "Note";
-    /**
-     * 插入便签基本信息，并从返回的 URI 取得新便签 ID。
-     */
+    /** 在 notes 表插入一条新便签并返回其 id；插入失败返回 0 */
     public static synchronized long getNewNoteId(Context context, long folderId) {
         // 先建立 note 记录，正文由后续的数据写入流程保存。
         ContentValues values = new ContentValues();
@@ -76,7 +74,7 @@ public class Note {
         mNoteData = new NoteData();
     }
 
-    // 记录属性变化，同时标记便签已修改并更新修改时间。
+    /** 记录 notes 表元数据的改动，同时标记本地已修改并刷新修改时间 */
     public void setNoteValue(String key, String value) {
         mNoteDiffValues.put(key, value);
         mNoteDiffValues.put(NoteColumns.LOCAL_MODIFIED, 1);
@@ -107,14 +105,15 @@ public class Note {
         mNoteData.setCallData(key, value);
     }
 
-    // 便签属性、文本或通话数据任一容器非空，都表示有待保存的修改。
+    /** 是否有尚未入库的本地改动（元数据或文本/通话数据任一被修改） */
     public boolean isLocalModified() {
         return mNoteDiffValues.size() > 0 || mNoteData.isLocalModified();
     }
 
     /**
-     * 写入指定便签的修改；无修改时直接返回 true。
-     * data 写入返回 null 时返回 false，note 表更新失败则仅记录日志。
+     * 把本地改动批量写入数据库：先更新 notes 表元数据，再把文本/通话数据
+     * 按是否已有 id 执行插入或更新。无改动时直接返回 true；
+     * data 写入返回 null 时返回 false，note 表更新失败只记日志。
      */
     public boolean syncNote(Context context, long noteId) {
         if (noteId <= 0) {

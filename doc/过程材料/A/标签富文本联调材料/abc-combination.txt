@@ -1,0 +1,7 @@
+PASS tag selection preserves unsaved body and bold
+PASS body and real tag saved
+PASS plain body and rich metadata stored separately
+PASS reopen restores bold and underline
+PASS reopen restores study label
+PASS real tag AND plain-text search finds rich note
+Passed: 6
