@@ -1,7 +1,7 @@
 # B 注释与改动统计口径
 
 统计范围：`28650ba..90915d0`（分支 member-b-richtext），仅 `src/`、`res/`、`app/`，不含 `doc/` 与本机配置（`gradle.properties`、`settings.gradle`、`gradle/gradle-daemon-jvm.properties`）。
-原始质量分析基线：`81a6602`，与本次统计用途不同。
+阅读阶段的分析基线：`81a6602`，与本次统计用途不同。
 
 ## 1. 数字来源
 
@@ -19,7 +19,25 @@
 
 删除的 34 行不是删功能：`NoteEditActivity`（+97/−13）、`NoteEditText`（+38/−6）主要是中文注释替换原英文 Javadoc 与注释化改写；`GTaskASyncTask`（+11/−8）是 `setLatestEventInfo` 旧通知写法换成 `Notification.Builder` 链式写法。
 
-分文件明细见 `B-工作区差异统计.txt`（按提交前工作区口径，已剔除本机配置两行；与本节 git 口径一致）。
+分文件明细（`git diff --numstat 28650ba HEAD -- src res app`）：
+
+| 文件 | 新增 | 删除 |
+|---|---|---|
+| ui/NoteEditActivity.java | 97 | 13 |
+| model/WorkingNote.java | 43 | 1 |
+| ui/NoteEditText.java | 38 | 6 |
+| res/layout/note_edit.xml | 20 | 1 |
+| model/Note.java | 11 | 3 |
+| gtask/remote/GTaskASyncTask.java | 11 | 8 |
+| app/build.gradle | 8 | 0 |
+| ui/DateTimePickerDialog.java | 6 | 2 |
+| ui/AlarmAlertActivity.java | 4 | 0 |
+| ui/DateTimePicker.java | 4 | 0 |
+| data/Notes.java | 3 | 0 |
+| ui/AlarmReceiver.java | 1 | 0 |
+| 小计（12 个已跟踪文件） | 246 | 34 |
+
+新增文件按物理行计（含注释，不含生成文件）：`tool/RichTextUtils.java` 149 行、`RichTextUtilsTest.java` 102 行、`res/values/rich_text.xml` 9 行、`res/values-zh-rCN/rich_text.xml` 9 行，合计 269 行。全部 16 个文件合计 +515/−34。
 
 ## 3. 注释统计
 

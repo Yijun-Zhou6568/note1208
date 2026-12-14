@@ -48,4 +48,4 @@ D-08 实测数据（note_id=2）：`content='\n\n\n\n\n\n\n\n\nHello Rich Text'`
 
 构建结果：assembleDebug 成功，APK app/build/outputs/apk/debug/app-debug.apk。
 
-lint 已单独执行并留档：`gradlew :app:lintDebug` 共 5 errors / 156 warnings，任务因 error 中止；5 个 error 均为原版遗留（4 条中文缺翻译、1 条 targetSdk 28 过期），新增 `RichTextUtils.java` 零命中。详见 `B-lint检查记录.md`，不与测试结论混算。
+lint 已单独执行并留档：`gradlew :app:lintDebug` 共 5 errors / 156 warnings，任务因 error 中止；5 个 error 均为原版遗留（4 条中文缺翻译、1 条 targetSdk 28 过期），新增 `RichTextUtils.java` 零命中；lint 结论不与测试结论混算。

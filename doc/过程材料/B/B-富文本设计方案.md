@@ -1,6 +1,6 @@
 # B 富文本实现与数据接口
 
-基线 28650ba；补入与 A 的数据层核对结论，并完成设备实测。提交在 member-b-richtext（本地 9 个提交，origin 同步至 90915d0），develop 未合并。
+基线 28650ba；补入与 A 的数据层核对结论，并完成设备实测。提交在 member-b-richtext（本地 14 个提交，其中 9 个已推送，origin 停在 90915d0），develop 未合并。
 
 ## 实现
 
