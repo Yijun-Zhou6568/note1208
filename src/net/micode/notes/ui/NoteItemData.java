@@ -40,6 +40,8 @@ public class NoteItemData {
         NoteColumns.TYPE,
         NoteColumns.WIDGET_ID,
         NoteColumns.WIDGET_TYPE,
+        // 一次查询同时取得标签名称，避免列表绑定时逐条查询数据库。
+        "(SELECT name FROM tag WHERE tag._id=note.tag_id) AS tag_name",
     };
 
     private static final int ID_COLUMN                    = 0;
@@ -54,6 +56,10 @@ public class NoteItemData {
     private static final int TYPE_COLUMN                  = 9;
     private static final int WIDGET_ID_COLUMN             = 10;
     private static final int WIDGET_TYPE_COLUMN           = 11;
+
+    private String mTagName;
+
+    public String getTagName() { return mTagName; }
 
     private long mId;
     private long mAlertDate;
@@ -77,6 +83,7 @@ public class NoteItemData {
     private boolean mIsMultiNotesFollowingFolder;
 
     public NoteItemData(Context context, Cursor cursor) {
+        mTagName = cursor.getString(cursor.getColumnIndexOrThrow("tag_name"));
         mId = cursor.getLong(ID_COLUMN);
         mAlertDate = cursor.getLong(ALERTED_DATE_COLUMN);
         mBgColorId = cursor.getInt(BG_COLOR_ID_COLUMN);

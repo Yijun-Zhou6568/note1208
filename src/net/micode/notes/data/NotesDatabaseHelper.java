@@ -36,13 +36,14 @@ public class NotesDatabaseHelper extends SQLiteOpenHelper {
     private static final String DB_NAME = "note.db";
 
     // 数据库结构版本，与应用版本号及单条便签的 version 字段分别管理。
-    private static final int DB_VERSION = 4;
+    private static final int DB_VERSION = 5;
 
     /** 建表和数据读写共用的表名。 */
     public interface TABLE {
         public static final String NOTE = "note";
 
         public static final String DATA = "data";
+        public static final String TAG = "tag";
     }
 
     private static final String TAG = "NotesDatabaseHelper";
@@ -69,7 +70,8 @@ public class NotesDatabaseHelper extends SQLiteOpenHelper {
             NoteColumns.LOCAL_MODIFIED + " INTEGER NOT NULL DEFAULT 0," +
             NoteColumns.ORIGIN_PARENT_ID + " INTEGER NOT NULL DEFAULT 0," +
             NoteColumns.GTASK_ID + " TEXT NOT NULL DEFAULT ''," +
-            NoteColumns.VERSION + " INTEGER NOT NULL DEFAULT 0" +
+            NoteColumns.VERSION + " INTEGER NOT NULL DEFAULT 0," +
+            NoteColumns.TAG_ID + " INTEGER NOT NULL DEFAULT 0 CHECK (tag_id >= 0)" +
         ")";
 
     // note_id 对应 note._id；mime_type 区分文本和通话等数据。
@@ -319,6 +321,7 @@ public class NotesDatabaseHelper extends SQLiteOpenHelper {
     public void onCreate(SQLiteDatabase db) {
         createNoteTable(db);
         createDataTable(db);
+        createTagTable(db);
     }
 
     // 按旧版本执行迁移，最后检查是否到达目标版本。
@@ -342,6 +345,11 @@ public class NotesDatabaseHelper extends SQLiteOpenHelper {
 
         if (oldVersion == 3) {
             upgradeToV4(db);
+            oldVersion++;
+        }
+
+        if (oldVersion == 4) {
+            upgradeToV5(db);
             oldVersion++;
         }
 
@@ -380,6 +388,27 @@ public class NotesDatabaseHelper extends SQLiteOpenHelper {
         values.put(NoteColumns.ID, Notes.ID_TRASH_FOLER);
         values.put(NoteColumns.TYPE, Notes.TYPE_SYSTEM);
         db.insert(TABLE.NOTE, null, values);
+    }
+
+    /** 标签名称唯一，便签标签索引用于后续筛选。 */
+    private void createTagTable(SQLiteDatabase db) {
+        db.execSQL("CREATE TABLE " + TABLE.TAG + " ("
+                + Notes.TagColumns.ID + " INTEGER PRIMARY KEY AUTOINCREMENT,"
+                + Notes.TagColumns.NAME + " TEXT NOT NULL UNIQUE CHECK (length(trim(name)) > 0))");
+        for (String name : new String[] {"生活", "学习", "工作"}) {
+            ContentValues values = new ContentValues();
+            values.put(Notes.TagColumns.NAME, name);
+            db.insertOrThrow(TABLE.TAG, null, values);
+        }
+        db.execSQL("CREATE INDEX IF NOT EXISTS note_tag_id_index ON " + TABLE.NOTE
+                + "(" + NoteColumns.TAG_ID + ")");
+    }
+
+    // 只增加字段和标签表，保留原有便签和正文。
+    private void upgradeToV5(SQLiteDatabase db) {
+        db.execSQL("ALTER TABLE " + TABLE.NOTE + " ADD COLUMN " + NoteColumns.TAG_ID
+                + " INTEGER NOT NULL DEFAULT 0 CHECK (tag_id >= 0)");
+        createTagTable(db);
     }
 
     // 在原表增加记录版本字段，旧记录取默认值 0。

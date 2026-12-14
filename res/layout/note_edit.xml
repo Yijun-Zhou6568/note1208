@@ -63,6 +63,20 @@
                 android:background="@drawable/bg_btn_set_color" />
         </LinearLayout>
 
+        <TextView
+            android:id="@+id/note_tag"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:gravity="center_vertical"
+            android:paddingLeft="16dp"
+            android:paddingRight="16dp"
+            android:textColor="#444444"
+            android:textSize="14sp"
+            android:background="#FFF9E6"
+            android:clickable="true"
+            android:focusable="true" />
+
         <LinearLayout
             android:id="@+id/sv_note_edit"
             android:layout_width="fill_parent"

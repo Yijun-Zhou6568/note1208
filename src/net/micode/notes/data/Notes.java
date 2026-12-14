@@ -70,8 +70,20 @@ public class Notes {
      */
     public static final Uri CONTENT_DATA_URI = Uri.parse("content://" + AUTHORITY + "/data");
 
+    /** 标签列表地址，单条标签在末尾追加编号。 */
+    public static final Uri CONTENT_TAG_URI = Uri.parse("content://" + AUTHORITY + "/tag");
+    public static final long TAG_NONE = 0;
+
+    public interface TagColumns {
+        String ID = "_id";
+        String NAME = "name";
+    }
+
     /** note 表字段；便签、文件夹和系统目录共用。 */
     public interface NoteColumns {
+        /** 标签编号，0 表示无标签。 */
+        String TAG_ID = "tag_id";
+
         /**
          * 本表记录的唯一 ID；note 表和 data 表的 ID 分别管理。
          * <P> 类型：INTEGER（Java 中可用 long 读取） </P>

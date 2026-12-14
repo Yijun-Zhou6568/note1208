@@ -58,6 +58,8 @@ public class WorkingNote {
 
     private long mFolderId;
 
+    private long mTagId = Notes.TAG_NONE;
+
     private Context mContext;
 
     private static final String TAG = "WorkingNote";
@@ -84,7 +86,8 @@ public class WorkingNote {
             NoteColumns.BG_COLOR_ID,
             NoteColumns.WIDGET_ID,
             NoteColumns.WIDGET_TYPE,
-            NoteColumns.MODIFIED_DATE
+            NoteColumns.MODIFIED_DATE,
+            NoteColumns.TAG_ID
     };
 
     private static final int DATA_ID_COLUMN = 0;
@@ -106,6 +109,7 @@ public class WorkingNote {
     private static final int NOTE_WIDGET_TYPE_COLUMN = 4;
 
     private static final int NOTE_MODIFIED_DATE_COLUMN = 5;
+    private static final int NOTE_TAG_ID_COLUMN = 6;
 
     // 初始化新便签的内存状态，此时尚未向数据库插入记录。
     private WorkingNote(Context context, long folderId) {
@@ -144,6 +148,7 @@ public class WorkingNote {
                 mWidgetType = cursor.getInt(NOTE_WIDGET_TYPE_COLUMN);
                 mAlertDate = cursor.getLong(NOTE_ALERTED_DATE_COLUMN);
                 mModifiedDate = cursor.getLong(NOTE_MODIFIED_DATE_COLUMN);
+                mTagId = cursor.getLong(NOTE_TAG_ID_COLUMN);
             }
             cursor.close();
         } else {
@@ -359,6 +364,21 @@ public class WorkingNote {
 
     public long getNoteId() {
         return mNoteId;
+    }
+
+    public long getTagId() {
+        return mTagId;
+    }
+
+    /** 标签变化计入属性修改，只改标签也会触发原有保存流程。 */
+    public void setTagId(long tagId) {
+        if (tagId < 0) {
+            throw new IllegalArgumentException("Invalid tag id: " + tagId);
+        }
+        if (mTagId != tagId) {
+            mTagId = tagId;
+            mNote.setNoteValue(NoteColumns.TAG_ID, String.valueOf(tagId));
+        }
     }
 
     public long getFolderId() {
