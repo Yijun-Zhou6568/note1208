@@ -23,9 +23,8 @@ emulator-5554（AVD Pixel_2，Android 12，1080x1920，系统语言英文）。A
 
 1. **PowerShell 重定向会破坏二进制**：`adb exec-out screencap -p > x.png` 得到的是 UTF-16 文本。正确做法是 `adb shell screencap -p /sdcard/x.png` 再 `adb pull`。
 2. **导出数据库**：设备内没有 sqlite3，`run-as cat > /sdcard` 与 `cp` 都得到 0 字节。可用 `cmd /c "adb exec-out run-as net.micode.notes cat databases/note.db > 本地路径"`，用 cmd 保证按字节写出。
-3. **`input keycombination` 不支持修饰键**，Ctrl+A 全选无效，改用长按选词：`input swipe X Y X Y 900`。
+3. `input keycombination` **不支持修饰键**，Ctrl+A 全选无效，改用长按选词：`input swipe X Y X Y 900`。
 4. **停用输入法后才能稳定注入文本**：`ime disable com.google.android.inputmethod.latin/...` 之后 `input text` 才能逐字落到 EditText；带空格的字符串在输入法启用时会丢尾部。验证结束后已重新启用该输入法，`settings get secure enabled_input_methods` 中可见 LatinIME，系统默认输入法未改动。
-5. **截图放大**：用 Windows PowerShell 5.1 + System.Drawing 裁剪放大（脚本写成 .ps1，用 `powershell.exe -NoProfile -File` 执行）。截图压缩阶段改用本机 python Pillow 13.0.0，早前「本机无 PIL」的判断已不成立。
 
 ## 四、发现并修复的缺陷
 
