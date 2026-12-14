@@ -32,14 +32,18 @@ import net.micode.notes.data.Notes.TextNote;
 import net.micode.notes.tool.ResourceParser.NoteBgResources;
 
 
+/**
+ * 保存正在编辑的便签状态，协调加载、修改和保存。
+ * Note 记录待保存的数据，监听器通知界面、提醒和桌面组件处理状态变化。
+ */
 public class WorkingNote {
-    // Note for the working note
+    // 记录待写入数据库的属性和正文变化。
     private Note mNote;
-    // Note Id
+    // 便签在 note 表中的 ID；新建但未保存时为 0。
     private long mNoteId;
-    // Note content
+    // 编辑中的正文，对应文本记录的 content。
     private String mContent;
-    // Note mode
+    // 文本模式：普通文本或清单。
     private int mMode;
 
     private long mAlertDate;
@@ -62,6 +66,7 @@ public class WorkingNote {
 
     private NoteSettingChangedListener mNoteSettingStatusListener;
 
+    // 查询字段的顺序必须与下面的 DATA_*_COLUMN 下标保持一致。
     public static final String[] DATA_PROJECTION = new String[] {
             DataColumns.ID,
             DataColumns.CONTENT,
@@ -72,6 +77,7 @@ public class WorkingNote {
             DataColumns.DATA4,
     };
 
+    // note 表中的属性字段；正文由 loadNoteData() 单独读取。
     public static final String[] NOTE_PROJECTION = new String[] {
             NoteColumns.PARENT_ID,
             NoteColumns.ALERTED_DATE,
@@ -101,7 +107,7 @@ public class WorkingNote {
 
     private static final int NOTE_MODIFIED_DATE_COLUMN = 5;
 
-    // New note construct
+    // 初始化新便签的内存状态，此时尚未向数据库插入记录。
     private WorkingNote(Context context, long folderId) {
         mContext = context;
         mAlertDate = 0;
@@ -114,7 +120,7 @@ public class WorkingNote {
         mWidgetType = Notes.TYPE_WIDGET_INVALIDE;
     }
 
-    // Existing note construct
+    // 根据已有 ID 加载便签属性及内容。
     private WorkingNote(Context context, long noteId, long folderId) {
         mContext = context;
         mNoteId = noteId;
@@ -124,6 +130,7 @@ public class WorkingNote {
         loadNote();
     }
 
+    /** 按便签 ID 读取基本属性，再加载正文和附加数据。 */
     private void loadNote() {
         Cursor cursor = mContext.getContentResolver().query(
                 ContentUris.withAppendedId(Notes.CONTENT_NOTE_URI, mNoteId), NOTE_PROJECTION, null,
@@ -146,6 +153,7 @@ public class WorkingNote {
         loadNoteData();
     }
 
+    // 一个便签可能关联多条 data 记录，用 mime_type 区分文本和通话数据。
     private void loadNoteData() {
         Cursor cursor = mContext.getContentResolver().query(Notes.CONTENT_DATA_URI, DATA_PROJECTION,
                 DataColumns.NOTE_ID + "=?", new String[] {
@@ -159,6 +167,7 @@ public class WorkingNote {
                     if (DataConstants.NOTE.equals(type)) {
                         mContent = cursor.getString(DATA_CONTENT_COLUMN);
                         mMode = cursor.getInt(DATA_MODE_COLUMN);
+                        // 保存 data 记录自身的 ID，后续更新正文时使用。
                         mNote.setTextDataId(cursor.getLong(DATA_ID_COLUMN));
                     } else if (DataConstants.CALL_NOTE.equals(type)) {
                         mNote.setCallDataId(cursor.getLong(DATA_ID_COLUMN));
@@ -174,6 +183,7 @@ public class WorkingNote {
         }
     }
 
+    /** 创建带默认背景和组件设置的新便签，实际插入推迟到保存时。 */
     public static WorkingNote createEmptyNote(Context context, long folderId, int widgetId,
             int widgetType, int defaultBgColorId) {
         WorkingNote note = new WorkingNote(context, folderId);
@@ -183,10 +193,16 @@ public class WorkingNote {
         return note;
     }
 
+    /** 加载已有便签；所属文件夹以数据库读取结果为准。 */
     public static WorkingNote load(Context context, long id) {
         return new WorkingNote(context, id, 0);
     }
 
+    /**
+     * 保存当前修改，同一对象上的保存调用串行执行。
+     * 无需保存或新建记录返回 0 时返回 false。
+     * 当前实现未检查 Note.syncNote() 的结果，true 不代表全部写入均已成功。
+     */
     public synchronized boolean saveNote() {
         if (isWorthSaving()) {
             if (!existInDatabase()) {
@@ -196,10 +212,11 @@ public class WorkingNote {
                 }
             }
 
+            // 先取得有效便签 ID，再写入待保存属性和正文。
             mNote.syncNote(mContext, mNoteId);
 
             /**
-             * Update widget content if there exist any widget of this note
+             * 便签关联了有效桌面组件时，通知监听器刷新显示。
              */
             if (mWidgetId != AppWidgetManager.INVALID_APPWIDGET_ID
                     && mWidgetType != Notes.TYPE_WIDGET_INVALIDE
@@ -212,10 +229,12 @@ public class WorkingNote {
         }
     }
 
+    // 根据 ID 判断是否已创建记录，不在此处重新查询数据库。
     public boolean existInDatabase() {
         return mNoteId > 0;
     }
 
+    // 跳过已删除、无正文的新便签，以及没有记录到变化的已有便签。
     private boolean isWorthSaving() {
         if (mIsDeleted || (!existInDatabase() && TextUtils.isEmpty(mContent))
                 || (existInDatabase() && !mNote.isLocalModified())) {
@@ -225,10 +244,12 @@ public class WorkingNote {
         }
     }
 
+    /** 注册状态变化监听器，由调用方更新界面和相关组件。 */
     public void setOnSettingStatusChangedListener(NoteSettingChangedListener l) {
         mNoteSettingStatusListener = l;
     }
 
+    // 时间发生变化才记录待保存值；无论是否变化，均向监听器传递提醒操作。
     public void setAlertDate(long date, boolean set) {
         if (date != mAlertDate) {
             mAlertDate = date;
@@ -239,6 +260,7 @@ public class WorkingNote {
         }
     }
 
+    // 这里只修改内存中的删除标记，不执行数据库删除；标记为删除后不再保存。
     public void markDeleted(boolean mark) {
         mIsDeleted = mark;
         if (mWidgetId != AppWidgetManager.INVALID_APPWIDGET_ID
@@ -247,6 +269,7 @@ public class WorkingNote {
         }
     }
 
+    // 背景变化时刷新界面，同时记录数据库属性的修改。
     public void setBgColorId(int id) {
         if (id != mBgColorId) {
             mBgColorId = id;
@@ -257,6 +280,7 @@ public class WorkingNote {
         }
     }
 
+    // 先通知界面按旧、新模式转换内容，再更新模式及待保存值。
     public void setCheckListMode(int mode) {
         if (mMode != mode) {
             if (mNoteSettingStatusListener != null) {
@@ -267,6 +291,7 @@ public class WorkingNote {
         }
     }
 
+    // 组件类型作为便签属性保存，仅记录发生变化的值。
     public void setWidgetType(int type) {
         if (type != mWidgetType) {
             mWidgetType = type;
@@ -274,6 +299,7 @@ public class WorkingNote {
         }
     }
 
+    // 关联组件 ID 发生变化时，加入本次待保存的属性。
     public void setWidgetId(int id) {
         if (id != mWidgetId) {
             mWidgetId = id;
@@ -281,6 +307,7 @@ public class WorkingNote {
         }
     }
 
+    // TextUtils.equals 可比较空值；正文变化时才记录写入，避免重复更新。
     public void setWorkingText(String text) {
         if (!TextUtils.equals(mContent, text)) {
             mContent = text;
@@ -288,12 +315,14 @@ public class WorkingNote {
         }
     }
 
+    // 记录通话时间、号码，并将所属目录设为通话便签目录，等待统一保存。
     public void convertToCallNote(String phoneNumber, long callDate) {
         mNote.setCallData(CallNote.CALL_DATE, String.valueOf(callDate));
         mNote.setCallData(CallNote.PHONE_NUMBER, phoneNumber);
         mNote.setNoteValue(NoteColumns.PARENT_ID, String.valueOf(Notes.ID_CALL_RECORD_FOLDER));
     }
 
+    /** 提醒时间大于 0 时视为已设置提醒。 */
     public boolean hasClockAlert() {
         return (mAlertDate > 0 ? true : false);
     }
@@ -310,6 +339,7 @@ public class WorkingNote {
         return mModifiedDate;
     }
 
+    // 将保存的背景编号转换为界面使用的背景资源 ID。
     public int getBgColorResId() {
         return NoteBgResources.getNoteBgResource(mBgColorId);
     }
@@ -318,6 +348,7 @@ public class WorkingNote {
         return mBgColorId;
     }
 
+    // 标题背景与正文背景使用同一颜色编号，但返回不同的资源。
     public int getTitleBgResId() {
         return NoteBgResources.getNoteTitleBgResource(mBgColorId);
     }
@@ -342,26 +373,27 @@ public class WorkingNote {
         return mWidgetType;
     }
 
+    /** 编辑状态变化的回调约定，具体界面和组件操作由实现方完成。 */
     public interface NoteSettingChangedListener {
         /**
-         * Called when the background color of current note has just changed
+         * 背景颜色变化时通知界面更新。
          */
         void onBackgroundColorChanged();
 
         /**
-         * Called when user set clock
+         * 设置或取消提醒时通知调用方处理。
          */
         void onClockAlertChanged(long date, boolean set);
 
         /**
-         * Call when user create note from widget
+         * 需要刷新便签对应的桌面组件时回调。
          */
         void onWidgetChanged();
 
         /**
-         * Call when switch between check list mode and normal mode
-         * @param oldMode is previous mode before change
-         * @param newMode is new mode
+         * 普通文本与清单模式切换时回调。
+         * @param oldMode 切换前的模式
+         * @param newMode 切换后的模式
          */
         void onCheckListModeChanged(int oldMode, int newMode);
     }

@@ -17,24 +17,31 @@
 package net.micode.notes.data;
 
 import android.net.Uri;
+/**
+ * 定义数据访问约定：Provider 标识、访问 URI、表字段和数据类型。
+ * 此处仅声明常量，实际建表和读写由数据库管理类及 NotesProvider 完成。
+ */
 public class Notes {
+    // 与清单中 NotesProvider 的 authorities 保持一致。
     public static final String AUTHORITY = "micode_notes";
     public static final String TAG = "Notes";
+    // note 表的记录类型，不能与桌面组件类型混用。
     public static final int TYPE_NOTE     = 0;
     public static final int TYPE_FOLDER   = 1;
     public static final int TYPE_SYSTEM   = 2;
 
     /**
-     * Following IDs are system folders' identifiers
-     * {@link Notes#ID_ROOT_FOLDER } is default folder
-     * {@link Notes#ID_TEMPARAY_FOLDER } is for notes belonging no folder
-     * {@link Notes#ID_CALL_RECORD_FOLDER} is to store call records
+     * 系统目录使用的固定 ID。
+     * {@link Notes#ID_ROOT_FOLDER} 表示默认根目录。
+     * {@link Notes#ID_TEMPARAY_FOLDER} 表示移动便签时使用的临时目录。
+     * {@link Notes#ID_CALL_RECORD_FOLDER} 存放通话便签。
      */
     public static final int ID_ROOT_FOLDER = 0;
     public static final int ID_TEMPARAY_FOLDER = -1;
     public static final int ID_CALL_RECORD_FOLDER = -2;
     public static final int ID_TRASH_FOLER = -3;
 
+    // 页面和组件通过 Intent 传递参数时共用的键名，不是数据库字段。
     public static final String INTENT_EXTRA_ALERT_DATE = "net.micode.notes.alert_date";
     public static final String INTENT_EXTRA_BACKGROUND_ID = "net.micode.notes.background_color_id";
     public static final String INTENT_EXTRA_WIDGET_ID = "net.micode.notes.widget_id";
@@ -42,209 +49,208 @@ public class Notes {
     public static final String INTENT_EXTRA_FOLDER_ID = "net.micode.notes.folder_id";
     public static final String INTENT_EXTRA_CALL_DATE = "net.micode.notes.call_date";
 
+    // 桌面组件类型：未关联、2×2 和 4×4。
     public static final int TYPE_WIDGET_INVALIDE      = -1;
     public static final int TYPE_WIDGET_2X            = 0;
     public static final int TYPE_WIDGET_4X            = 1;
 
+    /** data 表使用的记录类型，与具体数据类的单条记录 MIME 类型一致。 */
     public static class DataConstants {
         public static final String NOTE = TextNote.CONTENT_ITEM_TYPE;
         public static final String CALL_NOTE = CallNote.CONTENT_ITEM_TYPE;
     }
 
     /**
-     * Uri to query all notes and folders
+     * 便签和文件夹的统一访问地址。
      */
     public static final Uri CONTENT_NOTE_URI = Uri.parse("content://" + AUTHORITY + "/note");
 
     /**
-     * Uri to query data
+     * 正文及附加数据的统一访问地址。
      */
     public static final Uri CONTENT_DATA_URI = Uri.parse("content://" + AUTHORITY + "/data");
 
+    /** note 表字段；便签、文件夹和系统目录共用。 */
     public interface NoteColumns {
         /**
-         * The unique ID for a row
-         * <P> Type: INTEGER (long) </P>
+         * 本表记录的唯一 ID；note 表和 data 表的 ID 分别管理。
+         * <P> 类型：INTEGER（Java 中可用 long 读取） </P>
          */
         public static final String ID = "_id";
 
         /**
-         * The parent's id for note or folder
-         * <P> Type: INTEGER (long) </P>
+         * 所属父目录的 ID。
+         * <P> 类型：INTEGER（Java 中可用 long 读取） </P>
          */
         public static final String PARENT_ID = "parent_id";
 
         /**
-         * Created data for note or folder
-         * <P> Type: INTEGER (long) </P>
+         * 记录的创建时间，使用毫秒时间戳。
+         * <P> 类型：INTEGER（Java 中可用 long 读取） </P>
          */
         public static final String CREATED_DATE = "created_date";
 
         /**
-         * Latest modified date
-         * <P> Type: INTEGER (long) </P>
+         * 最近修改时间，使用毫秒时间戳。
+         * <P> 类型：INTEGER（Java 中可用 long 读取） </P>
          */
         public static final String MODIFIED_DATE = "modified_date";
 
 
         /**
-         * Alert date
-         * <P> Type: INTEGER (long) </P>
+         * 提醒时间，0 表示未设置提醒。
+         * <P> 类型：INTEGER（Java 中可用 long 读取） </P>
          */
         public static final String ALERTED_DATE = "alert_date";
 
         /**
-         * Folder's name or text content of note
-         * <P> Type: TEXT </P>
+         * 文件夹名称，或由触发器从正文同步的便签文本。
+         * <P> 类型：TEXT </P>
          */
         public static final String SNIPPET = "snippet";
 
         /**
-         * Note's widget id
-         * <P> Type: INTEGER (long) </P>
+         * 便签关联的桌面组件 ID。
+         * <P> 类型：INTEGER（Java 中可用 long 读取） </P>
          */
         public static final String WIDGET_ID = "widget_id";
 
         /**
-         * Note's widget type
-         * <P> Type: INTEGER (long) </P>
+         * 便签关联的桌面组件类型。
+         * <P> 类型：INTEGER（Java 中可用 long 读取） </P>
          */
         public static final String WIDGET_TYPE = "widget_type";
 
         /**
-         * Note's background color's id
-         * <P> Type: INTEGER (long) </P>
+         * 背景颜色编号，由资源映射取得实际颜色和图片。
+         * <P> 类型：INTEGER（Java 中可用 long 读取） </P>
          */
         public static final String BG_COLOR_ID = "bg_color_id";
 
         /**
-         * For text note, it doesn't has attachment, for multi-media
-         * note, it has at least one attachment
-         * <P> Type: INTEGER </P>
+         * 是否包含附件的标记。
+         * <P> 类型：INTEGER </P>
          */
         public static final String HAS_ATTACHMENT = "has_attachment";
 
         /**
-         * Folder's count of notes
-         * <P> Type: INTEGER (long) </P>
+         * 文件夹包含的条目数，由相关触发器维护。
+         * <P> 类型：INTEGER（Java 中可用 long 读取） </P>
          */
         public static final String NOTES_COUNT = "notes_count";
 
         /**
-         * The file type: folder or note
-         * <P> Type: INTEGER </P>
+         * 记录类型，对应便签、普通文件夹或系统目录。
+         * <P> 类型：INTEGER </P>
          */
         public static final String TYPE = "type";
 
         /**
-         * The last sync id
-         * <P> Type: INTEGER (long) </P>
+         * 上次同步使用的 ID。
+         * <P> 类型：INTEGER（Java 中可用 long 读取） </P>
          */
         public static final String SYNC_ID = "sync_id";
 
         /**
-         * Sign to indicate local modified or not
-         * <P> Type: INTEGER </P>
+         * 本地是否发生修改的标记。
+         * <P> 类型：INTEGER </P>
          */
         public static final String LOCAL_MODIFIED = "local_modified";
 
         /**
-         * Original parent id before moving into temporary folder
-         * <P> Type : INTEGER </P>
+         * 移入临时目录前的所属目录 ID。
+         * <P> 类型：INTEGER </P>
          */
         public static final String ORIGIN_PARENT_ID = "origin_parent_id";
 
         /**
-         * The gtask id
-         * <P> Type : TEXT </P>
+         * 关联的远端 Google 任务 ID。
+         * <P> 类型：TEXT </P>
          */
         public static final String GTASK_ID = "gtask_id";
 
         /**
-         * The version code
-         * <P> Type : INTEGER (long) </P>
+         * 单条便签的版本字段，与数据库结构版本及应用版本号不同。
+         * <P> 类型：INTEGER（Java 中可用 long 读取） </P>
          */
         public static final String VERSION = "version";
     }
 
+    /** data 表字段；note_id 指向所属便签，扩展字段按 MIME 类型解释。 */
     public interface DataColumns {
         /**
-         * The unique ID for a row
-         * <P> Type: INTEGER (long) </P>
+         * 本表记录的唯一 ID；note 表和 data 表的 ID 分别管理。
+         * <P> 类型：INTEGER（Java 中可用 long 读取） </P>
          */
         public static final String ID = "_id";
 
         /**
-         * The MIME type of the item represented by this row.
-         * <P> Type: Text </P>
+         * 数据记录的 MIME 类型，用于区分正文与通话附加数据。
+         * <P> 类型：TEXT </P>
          */
         public static final String MIME_TYPE = "mime_type";
 
         /**
-         * The reference id to note that this data belongs to
-         * <P> Type: INTEGER (long) </P>
+         * 所属便签的 note._id，通过该字段关联两张表。
+         * <P> 类型：INTEGER（Java 中可用 long 读取） </P>
          */
         public static final String NOTE_ID = "note_id";
 
         /**
-         * Created data for note or folder
-         * <P> Type: INTEGER (long) </P>
+         * 记录的创建时间，使用毫秒时间戳。
+         * <P> 类型：INTEGER（Java 中可用 long 读取） </P>
          */
         public static final String CREATED_DATE = "created_date";
 
         /**
-         * Latest modified date
-         * <P> Type: INTEGER (long) </P>
+         * 最近修改时间，使用毫秒时间戳。
+         * <P> 类型：INTEGER（Java 中可用 long 读取） </P>
          */
         public static final String MODIFIED_DATE = "modified_date";
 
         /**
-         * Data's content
-         * <P> Type: TEXT </P>
+         * 数据内容；普通文本记录在此保存正文。
+         * <P> 类型：TEXT </P>
          */
         public static final String CONTENT = "content";
 
 
         /**
-         * Generic data column, the meaning is {@link #MIMETYPE} specific, used for
-         * integer data type
-         * <P> Type: INTEGER </P>
+         * 整数扩展字段，含义由 {@link #MIME_TYPE} 对应的数据类型决定。
+         * <P> 类型：INTEGER </P>
          */
         public static final String DATA1 = "data1";
 
         /**
-         * Generic data column, the meaning is {@link #MIMETYPE} specific, used for
-         * integer data type
-         * <P> Type: INTEGER </P>
+         * 整数扩展字段，含义由 {@link #MIME_TYPE} 对应的数据类型决定。
+         * <P> 类型：INTEGER </P>
          */
         public static final String DATA2 = "data2";
 
         /**
-         * Generic data column, the meaning is {@link #MIMETYPE} specific, used for
-         * TEXT data type
-         * <P> Type: TEXT </P>
+         * 文本扩展字段，含义由 {@link #MIME_TYPE} 对应的数据类型决定。
+         * <P> 类型：TEXT </P>
          */
         public static final String DATA3 = "data3";
 
         /**
-         * Generic data column, the meaning is {@link #MIMETYPE} specific, used for
-         * TEXT data type
-         * <P> Type: TEXT </P>
+         * 文本扩展字段，含义由 {@link #MIME_TYPE} 对应的数据类型决定。
+         * <P> 类型：TEXT </P>
          */
         public static final String DATA4 = "data4";
 
         /**
-         * Generic data column, the meaning is {@link #MIMETYPE} specific, used for
-         * TEXT data type
-         * <P> Type: TEXT </P>
+         * 文本扩展字段，含义由 {@link #MIME_TYPE} 对应的数据类型决定。
+         * <P> 类型：TEXT </P>
          */
         public static final String DATA5 = "data5";
     }
 
+    /** 普通文本的数据约定，正文仍存放在 data 表中。 */
     public static final class TextNote implements DataColumns {
         /**
-         * Mode to indicate the text in check list mode or not
-         * <P> Type: Integer 1:check list mode 0: normal mode </P>
+         * 文本模式复用 data1 字段。
+         * <p>整数：1 为清单模式，0 为普通文本模式。</p>
          */
         public static final String MODE = DATA1;
 
@@ -257,16 +263,17 @@ public class Notes {
         public static final Uri CONTENT_URI = Uri.parse("content://" + AUTHORITY + "/text_note");
     }
 
+    /** 通话附加数据的字段映射，不表示单独创建了一张通话表。 */
     public static final class CallNote implements DataColumns {
         /**
-         * Call date for this record
-         * <P> Type: INTEGER (long) </P>
+         * 通话时间，复用 data1 字段，使用毫秒时间戳。
+         * <P> 类型：INTEGER（Java 中可用 long 读取） </P>
          */
         public static final String CALL_DATE = DATA1;
 
         /**
-         * Phone number for this record
-         * <P> Type: TEXT </P>
+         * 电话号码，复用 data3 字段。
+         * <P> 类型：TEXT </P>
          */
         public static final String PHONE_NUMBER = DATA3;
 
