@@ -5,7 +5,7 @@
 运行：设置 JAVA_HOME 为本机 JDK 21，然后在仓库执行 gradlew.bat :app:testDebugUnitTest :app:assembleDebug。首次需要下载依赖，缓存完整后可加 --offline。机器原 JAVA_HOME 指向不存在目录，本次仅在命令进程设置，不改全局配置。
 
 代码：app/src/test/java/net/micode/notes/tool/RichTextUtilsTest.java。  
-结果：app/build/test-results/testDebugUnitTest/TEST-net.micode.notes.tool.RichTextUtilsTest.xml；网页 ：app/build/reports/tests/testDebugUnitTest/index.html。  
+结果：app/build/test-results/testDebugUnitTest/TEST-net.micode.notes.tool.RichTextUtilsTest.xml；网页：app/build/reports/tests/testDebugUnitTest/index.html。  
 最后复测（`BUILD SUCCESSFUL in 55s`）XML：10 项、0 失败、0 错误、0 跳过，耗时 6.891s。以下每项对应一个 @Test，四格式循环不另算测试数。
 
 | 编号 | 输入/操作 | 预期 | 实际/通过 | 对应方法 |
@@ -27,13 +27,13 @@
 
 | 编号 | 操作 | 结果 | 证据 |
 | --- | --- | --- | --- |
-| D-01 | 新建便签后查看顶部工具栏 | 四按钮常驻、不抢焦点、布局正常 | 02-新建编辑页.png |
-| D-02 | 长按选中单词 "Text" 后点 Bold | 仅选中词变粗，其余不变，**选区保持** | 04-选中Text加粗.png |
-| D-03 | 再点 Italic | 粗+斜共存 | 05-粗斜叠加.png |
-| D-04 | 再点 Bold | 粗体取消，斜体保留 | 06-只取消粗体保留斜体.png |
-| D-05 | 点 Underline、Strike | 与斜体三者共存，画面可辨下划线与贯穿线 | 10-三格式共存渲染.png |
-| D-06 | 返回列表看摘要 | 摘要为纯文本「Hello Rich Text」，无 JSON/标记 | 11-冷启动列表摘要纯文本.png |
-| D-07 | `am force-stop` 强杀后重开该便签 | 三格式完整还原，正文未变 | 12-冷启动三格式还原.png |
+| D-01 | 新建便签后查看顶部工具栏 | 四按钮常驻、不抢焦点、布局正常 | `assets/02-新建编辑页.png` |
+| D-02 | 长按选中单词 "Text" 后点 Bold | 仅选中词变粗，其余不变，**选区保持** | `assets/04-选中Text加粗.png` |
+| D-03 | 再点 Italic | 粗+斜共存 | `assets/05-粗斜叠加.png` |
+| D-04 | 再点 Bold | 粗体取消，斜体保留 | `assets/06-只取消粗体保留斜体.png` |
+| D-05 | 点 Underline、Strike | 与斜体三者共存，画面可辨下划线与贯穿线 | `assets/07-斜体加下划线.png`、`assets/08-加下划线.png`、`assets/09-删除线.png`、`assets/10-三格式共存渲染.png` |
+| D-06 | 返回列表看摘要 | 摘要为纯文本「Hello Rich Text」，无 JSON/标记 | `assets/11-冷启动列表摘要纯文本.png` |
+| D-07 | `am force-stop` 强杀后重开该便签 | 三格式完整还原，正文未变 | `assets/12-冷启动三格式还原.png` |
 | D-08 | 导出数据库 | `content` 为纯文本；`data5` 为 `{"version":1,"ranges":[[20,24,1],[20,24,2],[20,24,3]]}` | 见下 |
 
 D-08 实测数据（note_id=2）：`content='\n\n\n\n\n\n\n\n\nHello Rich Text'`（纯文本），`data5='{"version":1,"ranges":[[20,24,1],[20,24,2],[20,24,3]]}'`，区间 20–24 正好对应 "Text"；`note.snippet` 同为纯文本，说明 A 关心的触发器复制不会被格式元数据污染。
@@ -48,4 +48,4 @@ D-08 实测数据（note_id=2）：`content='\n\n\n\n\n\n\n\n\nHello Rich Text'`
 
 构建结果：assembleDebug 成功，APK app/build/outputs/apk/debug/app-debug.apk。
 
-lint 已单独执行并留档：`gradlew :app:lintDebug` 共 5 errors / 156 warnings，任务因 error 中止；5 个 error 均为原版遗留（4 条中文缺翻译、1 条 targetSdk 28 过期），新增 `RichTextUtils.java` 零命中；lint 结论不与测试结论混算。
+lint 已单独执行：`gradlew :app:lintDebug` 共 5 errors / 156 warnings，任务因 error 中止；5 个 error 均为原版遗留（4 条中文缺翻译、1 条 targetSdk 28 过期），新增 `RichTextUtils.java` 零命中；lint 结论不与测试结论混算。
