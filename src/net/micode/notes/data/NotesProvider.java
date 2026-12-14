@@ -55,9 +55,14 @@ public class NotesProvider extends ContentProvider {
     private static final int URI_SEARCH          = 5;
     private static final int URI_SEARCH_SUGGEST  = 6;
 
+    private static final int URI_TAG = 7;
+    private static final int URI_TAG_ITEM = 8;
+
     // # 匹配数字 ID，* 匹配一段任意路径；不在此处执行数据库操作。
     static {
         mMatcher = new UriMatcher(UriMatcher.NO_MATCH);
+        mMatcher.addURI(Notes.AUTHORITY, "tag", URI_TAG);
+        mMatcher.addURI(Notes.AUTHORITY, "tag/#", URI_TAG_ITEM);
         mMatcher.addURI(Notes.AUTHORITY, "note", URI_NOTE);
         mMatcher.addURI(Notes.AUTHORITY, "note/#", URI_NOTE_ITEM);
         mMatcher.addURI(Notes.AUTHORITY, "data", URI_DATA);
@@ -120,6 +125,15 @@ public class NotesProvider extends ContentProvider {
                 c = db.query(TABLE.DATA, projection, DataColumns.ID + "=" + id
                         + parseSelection(selection), selectionArgs, null, null, sortOrder);
                 break;
+            case URI_TAG:
+                c = db.query(TABLE.TAG, projection, selection, selectionArgs, null, null,
+                        sortOrder == null ? Notes.TagColumns.ID + " ASC" : sortOrder);
+                break;
+            case URI_TAG_ITEM:
+                c = db.query(TABLE.TAG, projection, Notes.TagColumns.ID + "="
+                        + ContentUris.parseId(uri) + parseSelection(selection),
+                        selectionArgs, null, null, sortOrder);
+                break;
             case URI_SEARCH:
             case URI_SEARCH_SUGGEST:
                 if (sortOrder != null || projection != null) {
@@ -164,6 +178,20 @@ public class NotesProvider extends ContentProvider {
     @Override
     public Uri insert(Uri uri, ContentValues values) {
         SQLiteDatabase db = mHelper.getWritableDatabase();
+        if (mMatcher.match(uri) == URI_TAG) {
+            String name = values == null ? null : values.getAsString(Notes.TagColumns.NAME);
+            if (name == null || name.trim().length() == 0) {
+                throw new IllegalArgumentException("Tag name must not be empty");
+            }
+            ContentValues tag = new ContentValues();
+            tag.put(Notes.TagColumns.NAME, name.trim());
+            long tagId = db.insertOrThrow(TABLE.TAG, null, tag);
+            getContext().getContentResolver().notifyChange(Notes.CONTENT_TAG_URI, null);
+            return ContentUris.withAppendedId(Notes.CONTENT_TAG_URI, tagId);
+        }
+        if (mMatcher.match(uri) == URI_NOTE) {
+            validateTagId(db, values);
+        }
         long dataId = 0, noteId = 0, insertedId = 0;
         switch (mMatcher.match(uri)) {
             case URI_NOTE:
@@ -252,6 +280,9 @@ public class NotesProvider extends ContentProvider {
         String id = null;
         SQLiteDatabase db = mHelper.getWritableDatabase();
         boolean updateData = false;
+        if (mMatcher.match(uri) == URI_NOTE || mMatcher.match(uri) == URI_NOTE_ITEM) {
+            validateTagId(db, values);
+        }
         switch (mMatcher.match(uri)) {
             case URI_NOTE:
                 // 集合更新按筛选条件递增版本，之后再写入属性值。
@@ -286,6 +317,29 @@ public class NotesProvider extends ContentProvider {
             getContext().getContentResolver().notifyChange(uri, null);
         }
         return count;
+    }
+
+    /** 0 用于取消标签，其他编号必须对应已有标签。 */
+    private void validateTagId(SQLiteDatabase db, ContentValues values) {
+        if (values == null || !values.containsKey(NoteColumns.TAG_ID)) {
+            return;
+        }
+        Long id = values.getAsLong(NoteColumns.TAG_ID);
+        if (id == null || id < 0) {
+            throw new IllegalArgumentException("Invalid tag id");
+        }
+        if (id == Notes.TAG_NONE) {
+            return;
+        }
+        Cursor cursor = db.query(TABLE.TAG, new String[] {Notes.TagColumns.ID},
+                Notes.TagColumns.ID + "=?", new String[] {String.valueOf(id)}, null, null, null);
+        try {
+            if (!cursor.moveToFirst()) {
+                throw new IllegalArgumentException("Unknown tag id: " + id);
+            }
+        } finally {
+            cursor.close();
+        }
     }
 
     // 给附加条件加括号，避免其中的 OR 改变与记录 ID 条件的组合关系。
@@ -323,7 +377,13 @@ public class NotesProvider extends ContentProvider {
 
     @Override
     public String getType(Uri uri) {
-        // 尚未实现 URI 对应的 MIME 类型查询。
+        if (mMatcher.match(uri) == URI_TAG) {
+            return "vnd.android.cursor.dir/vnd.micode.tag";
+        }
+        if (mMatcher.match(uri) == URI_TAG_ITEM) {
+            return "vnd.android.cursor.item/vnd.micode.tag";
+        }
+        // 其他原始 URI 的 MIME 类型查询仍未实现。
         return null;
     }
 

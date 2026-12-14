@@ -80,6 +80,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.util.HashSet;
+import java.util.ArrayList;
 
 /** 管理文件夹导航、列表异步查询和便签操作。 */
 public class NotesListActivity extends Activity implements OnClickListener, OnItemLongClickListener {
@@ -119,6 +120,10 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
 
     private long mCurrentFolderId;
 
+    // -1 表示全部标签，0 表示无标签，正数对应 tag 表中的 ID。
+    private long mTagFilterId = -1;
+    private Button mTagFilter;
+
     private ContentResolver mContentResolver;
 
     private ModeCallback mModeCallBack;
@@ -157,6 +162,7 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
         setContentView(R.layout.note_list);
         initResources();
         if (savedInstanceState != null) {
+            mTagFilterId = savedInstanceState.getLong("tag_filter_id", -1);
             mCurrentFolderId = savedInstanceState.getLong("search.folder", Notes.ID_ROOT_FOLDER);
             mState = mCurrentFolderId == Notes.ID_ROOT_FOLDER ? ListEditState.NOTE_LIST
                     : mCurrentFolderId == Notes.ID_CALL_RECORD_FOLDER
@@ -236,6 +242,7 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
         super.onStart();
         mStarted = true;
         mContentResolver.registerContentObserver(Notes.CONTENT_NOTE_URI, true, mNotesObserver);
+        updateTagFilterLabel();
         startAsyncNotesListQuery();
     }
 
@@ -257,6 +264,7 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
 
     @Override
     protected void onSaveInstanceState(Bundle outState) {
+        outState.putLong("tag_filter_id", mTagFilterId);
         outState.putLong("search.folder", mCurrentFolderId);
         outState.putString("search.folderTitle", mTitleBar.getText().toString());
         outState.putString("search.keyword", mSearchInput.getText().toString());
@@ -297,6 +305,10 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
         mTitleBar = (TextView) findViewById(R.id.tv_title_bar);
         mState = ListEditState.NOTE_LIST;
         mModeCallBack = new ModeCallback();
+        mTagFilter = (Button) findViewById(R.id.tag_filter);
+        mTagFilter.setOnClickListener(new OnClickListener() {
+            public void onClick(View view) { showTagFilterDialog(); }
+        });
     }
 
     private class ModeCallback implements ListView.MultiChoiceModeListener, OnMenuItemClickListener {
@@ -484,6 +496,48 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
         }
 
     };
+
+    private void updateTagFilterLabel() {
+        String name = getString(R.string.tag_none);
+        if (mTagFilterId > 0) {
+            Cursor tags = mContentResolver.query(Notes.CONTENT_TAG_URI,
+                    new String[]{Notes.TagColumns.NAME}, Notes.TagColumns.ID + "=?",
+                    new String[]{String.valueOf(mTagFilterId)}, null);
+            try {
+                if (tags != null && tags.moveToFirst()) name = tags.getString(0);
+                else mTagFilterId = -1;
+            } finally { if (tags != null) tags.close(); }
+        }
+        mTagFilter.setText(mTagFilterId < 0 ? getString(R.string.tag_filter_all)
+                : getString(R.string.tag_filter_current, name));
+    }
+
+    private void showTagFilterDialog() {
+        final ArrayList<Long> ids = new ArrayList<Long>();
+        ArrayList<String> names = new ArrayList<String>();
+        ids.add(-1L); names.add(getString(R.string.tag_filter_all));
+        ids.add(Notes.TAG_NONE); names.add(getString(R.string.tag_none));
+        Cursor tags = mContentResolver.query(Notes.CONTENT_TAG_URI,
+                new String[]{Notes.TagColumns.ID, Notes.TagColumns.NAME}, null, null, null);
+        try {
+            if (tags != null) while (tags.moveToNext()) {
+                ids.add(tags.getLong(0)); names.add(tags.getString(1));
+            }
+        } finally { if (tags != null) tags.close(); }
+        new AlertDialog.Builder(this).setTitle(R.string.tag_filter_title)
+                .setSingleChoiceItems(names.toArray(new String[names.size()]),
+                        ids.indexOf(mTagFilterId), new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface dialog, int which) {
+                        // 切换结果集前退出多选，避免原有位置对应到另一条便签。
+                        if (mNotesListAdapter.isInChoiceMode()) mModeCallBack.finishActionMode();
+                        mTagFilterId = ids.get(which);
+                        updateTagFilterLabel();
+                        setTagFilter(mTagFilterId < 0 ? null : NoteColumns.TAG_ID + "=?",
+                                mTagFilterId < 0 ? null : new String[]{String.valueOf(mTagFilterId)});
+                        dialog.dismiss();
+                    }
+                }).setNegativeButton(android.R.string.cancel, null).show();
+    }
 
     /** 立即使旧查询结果失效，等待输入停顿 180 毫秒后再查询。 */
     private void scheduleSearch() {
@@ -1061,6 +1115,8 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
                 if (mNotesListView.startActionMode(mModeCallBack) != null) {
                     mModeCallBack.onItemCheckedStateChanged(null, position, id, true);
                     mNotesListView.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
+                    // 已完成长按选中，消费事件，避免抬手后触发点击取消勾选。
+                    return true;
                 } else {
                     Log.e(TAG, "startActionMode fails");
                 }

@@ -72,6 +72,15 @@
             android:visibility="gone"
             android:accessibilityLiveRegion="polite" />
 
+        <Button
+            android:id="@+id/tag_filter"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:singleLine="true"
+            android:ellipsize="end"
+            android:text="@string/tag_filter_all" />
+
         <ListView
             android:id="@+id/notes_list"
             android:layout_width="fill_parent"

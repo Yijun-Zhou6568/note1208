@@ -34,6 +34,7 @@ public class NotesListItem extends LinearLayout {
     private ImageView mAlert;
     private TextView mTitle;
     private TextView mTime;
+    private TextView mTag;
     private TextView mCallName;
     private NoteItemData mItemData;
     private CheckBox mCheckBox;
@@ -44,6 +45,7 @@ public class NotesListItem extends LinearLayout {
         mAlert = (ImageView) findViewById(R.id.iv_alert_icon);
         mTitle = (TextView) findViewById(R.id.tv_title);
         mTime = (TextView) findViewById(R.id.tv_time);
+        mTag = (TextView) findViewById(R.id.tv_tag);
         mCallName = (TextView) findViewById(R.id.tv_name);
         mCheckBox = (CheckBox) findViewById(android.R.id.checkbox);
     }
@@ -56,6 +58,11 @@ public class NotesListItem extends LinearLayout {
             mCheckBox.setVisibility(View.GONE);
         }
 
+        // 复用列表项时同时重置文字和可见性，防止文件夹显示上一条便签的标签。
+        boolean hasTag = data.getType() == Notes.TYPE_NOTE
+                && !android.text.TextUtils.isEmpty(data.getTagName());
+        mTag.setText(hasTag ? context.getString(R.string.tag_current, data.getTagName()) : "");
+        mTag.setVisibility(hasTag ? View.VISIBLE : View.GONE);
         mItemData = data;
         if (data.getId() == Notes.ID_CALL_RECORD_FOLDER) {
             mCallName.setVisibility(View.GONE);

@@ -23,6 +23,10 @@ import android.app.PendingIntent;
 import android.app.SearchManager;
 import android.appwidget.AppWidgetManager;
 import android.content.ContentUris;
+import android.content.ContentValues;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteConstraintException;
+import android.net.Uri;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
@@ -66,6 +70,7 @@ import net.micode.notes.ui.NoteEditText.OnTextViewChangeListener;
 import net.micode.notes.widget.NoteWidgetProvider_2x;
 import net.micode.notes.widget.NoteWidgetProvider_4x;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
@@ -312,6 +317,7 @@ public class NoteEditActivity extends Activity implements OnClickListener,
          * is not ready
          */
         showAlertHeader();
+        updateTagHeader();
     }
 
     /** 按是否设置提醒、提醒是否已过期，刷新页头提醒图标与时间显示 */
@@ -550,6 +556,9 @@ public class NoteEditActivity extends Activity implements OnClickListener,
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         switch (item.getItemId()) {
+            case R.id.menu_tag:
+                showTagPicker();
+                break;
             case R.id.menu_new_note:
                 createNewNote();
                 break;
@@ -603,6 +612,125 @@ public class NoteEditActivity extends Activity implements OnClickListener,
                 break;
         }
         return true;
+    }
+
+    /** 只显示标签状态，不重建编辑器，避免选择标签时覆盖未保存正文。 */
+    private void updateTagHeader() {
+        TextView label = (TextView) findViewById(R.id.note_tag);
+        String name = getString(R.string.tag_none);
+        if (mWorkingNote.getTagId() != Notes.TAG_NONE) {
+            Cursor cursor = getContentResolver().query(ContentUris.withAppendedId(
+                    Notes.CONTENT_TAG_URI, mWorkingNote.getTagId()),
+                    new String[] {Notes.TagColumns.NAME}, null, null, null);
+            if (cursor != null) {
+                try {
+                    if (cursor.moveToFirst()) {
+                        name = cursor.getString(0);
+                    }
+                } finally {
+                    cursor.close();
+                }
+            }
+        }
+        label.setText(getString(R.string.tag_current, name));
+        label.setOnClickListener(new OnClickListener() {
+            public void onClick(View view) {
+                showTagPicker();
+            }
+        });
+    }
+
+    private void showTagPicker() {
+        final ArrayList<Long> ids = new ArrayList<Long>();
+        final ArrayList<String> names = new ArrayList<String>();
+        ids.add(Notes.TAG_NONE);
+        names.add(getString(R.string.tag_none));
+        int checked = 0;
+        Cursor cursor = getContentResolver().query(Notes.CONTENT_TAG_URI,
+                new String[] {Notes.TagColumns.ID, Notes.TagColumns.NAME}, null, null, null);
+        if (cursor != null) {
+            try {
+                while (cursor.moveToNext()) {
+                    long id = cursor.getLong(0);
+                    ids.add(id);
+                    names.add(cursor.getString(1));
+                    if (id == mWorkingNote.getTagId()) {
+                        checked = ids.size() - 1;
+                    }
+                }
+            } finally {
+                cursor.close();
+            }
+        }
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.tag_choose)
+                .setSingleChoiceItems(names.toArray(new String[names.size()]), checked,
+                        new DialogInterface.OnClickListener() {
+                            public void onClick(DialogInterface dialog, int which) {
+                                applyTag(ids.get(which));
+                                dialog.dismiss();
+                            }
+                        })
+                .setPositiveButton(R.string.tag_new, new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface dialog, int which) {
+                        showNewTagDialog();
+                    }
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    private void applyTag(long id) {
+        mWorkingNote.setTagId(id);
+        // 保存前先从编辑器收集正文，空白新便签仍沿用原有的不保存规则。
+        saveNote();
+        updateTagHeader();
+        invalidateOptionsMenu();
+    }
+
+    private void showNewTagDialog() {
+        final EditText input = new EditText(this);
+        input.setSingleLine(true);
+        input.setHint(R.string.tag_name_hint);
+        input.setInputType(android.text.InputType.TYPE_CLASS_TEXT);
+        final AlertDialog dialog = new AlertDialog.Builder(this)
+                .setTitle(R.string.tag_new)
+                .setView(input)
+                .setPositiveButton(android.R.string.ok, null)
+                .setNegativeButton(android.R.string.cancel, null)
+                .create();
+        dialog.setOnShowListener(new DialogInterface.OnShowListener() {
+            public void onShow(DialogInterface ignored) {
+                // 校验失败时保留对话框和输入，便于直接修改名称。
+                dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(
+                        new OnClickListener() {
+                            public void onClick(View view) {
+                                String name = input.getText().toString().trim();
+                                if (name.length() == 0) {
+                                    input.setError(getString(R.string.tag_name_empty));
+                                    return;
+                                }
+                                ContentValues values = new ContentValues();
+                                values.put(Notes.TagColumns.NAME, name);
+                                Uri uri;
+                                try {
+                                    uri = getContentResolver().insert(Notes.CONTENT_TAG_URI, values);
+                                } catch (SQLiteConstraintException e) {
+                                    input.setError(getString(R.string.tag_name_duplicate));
+                                    return;
+                                }
+                                if (uri == null) {
+                                    Toast.makeText(NoteEditActivity.this, R.string.tag_create_failed,
+                                            Toast.LENGTH_SHORT).show();
+                                    return;
+                                }
+                                applyTag(ContentUris.parseId(uri));
+                                dialog.dismiss();
+                            }
+                        });
+            }
+        });
+        dialog.show();
     }
 
     /** 弹出日期时间选择对话框，确定后把选中时间交给 WorkingNote 设置提醒 */

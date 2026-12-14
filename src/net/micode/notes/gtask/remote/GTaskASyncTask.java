@@ -18,6 +18,8 @@
 package net.micode.notes.gtask.remote;
 
 import android.app.Notification;
+import android.app.NotificationChannel;
+import android.os.Build;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.Context;
@@ -68,12 +70,23 @@ public class GTaskASyncTask extends AsyncTask<Void, String, Integer> {
         if (tickerId != R.string.ticker_success) {
             pendingIntent = PendingIntent.getActivity(mContext, 0, new Intent(mContext,
                     NotesPreferenceActivity.class), 0);
+
         } else {
             pendingIntent = PendingIntent.getActivity(mContext, 0, new Intent(mContext,
                     NotesListActivity.class), 0);
         }
-        // 旧版 Notification.setLatestEventInfo 在新 SDK 中已被移除，改用 Builder 构建
-        Notification.Builder builder = new Notification.Builder(mContext)
+        // Android 8 及以上需要通知渠道，低版本使用不带渠道参数的构造方法。
+        String channelId = "notes_sync";
+        Notification.Builder builder;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            mNotifiManager.createNotificationChannel(new NotificationChannel(
+                    channelId, mContext.getString(R.string.app_name),
+                    NotificationManager.IMPORTANCE_LOW));
+            builder = new Notification.Builder(mContext, channelId);
+        } else {
+            builder = new Notification.Builder(mContext);
+        }
+        Notification notification = builder
                 .setSmallIcon(R.drawable.notification)
                 .setTicker(mContext.getString(tickerId))
                 .setWhen(System.currentTimeMillis())
@@ -81,8 +94,9 @@ public class GTaskASyncTask extends AsyncTask<Void, String, Integer> {
                 .setContentText(content)
                 .setContentIntent(pendingIntent)
                 .setDefaults(Notification.DEFAULT_LIGHTS)
-                .setAutoCancel(true);
-        mNotifiManager.notify(GTASK_SYNC_NOTIFICATION_ID, builder.getNotification());
+                .setAutoCancel(true)
+                .getNotification();
+        mNotifiManager.notify(GTASK_SYNC_NOTIFICATION_ID, notification);
     }
 
     @Override
