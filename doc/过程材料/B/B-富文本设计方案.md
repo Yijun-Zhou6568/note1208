@@ -1,6 +1,6 @@
 # B 富文本实现与数据接口
 
-2026-12-10，member-b-richtext，基线 28650ba。本地未提交、未推送。
+2026-12-10 初稿，基线 28650ba；2026-12-14 补入与 A 的数据层核对结论与设备实测结果。提交在 member-b-richtext（cb08190 代码、d1c271e 材料、b8ed901 缺陷修复与设备验证记录），develop 未合并。
 
 ## 实现
 普通模式正文上方常驻四按钮：加粗、斜体、下划线、删除线。按钮不抢输入焦点。无选区提示；整个选区已有格式则取消，否则补齐选区。取消保留两侧与其他格式，兼容粗斜组合 Span。Editable 随插删移动区间，保存时重新提取。
@@ -10,7 +10,17 @@
 
     {"version":1,"ranges":[[0,4,0],[1,3,2]]}
 
-每项为 [start,end,format]，UTF-16 半开区间；0/1/2/3 为粗/斜/下划线/删除线。无格式存空串。data5 原有类型为 TEXT NOT NULL DEFAULT ''，当前未发现占用，不改表结构与版本。此为 B 本地字段分配，尚未与 A 达成小组约定，合并前必须由 A 核对；有冲突则统一调整常量和投影。
+每项为 [start,end,format]，UTF-16 半开区间；0/1/2/3 为粗/斜/下划线/删除线。无格式存空串。data5 原有类型为 TEXT NOT NULL DEFAULT ''，不改表结构与版本。
+
+## 与 A 的数据层核对（依据 A 的 `数据存储阅读笔记.md`，2026-12-14 补）
+
+A 在 `origin/member-a-tags` 的笔记里，有三条直接决定本方案能否成立：
+
+1. **data5 无人占用**：A 的标签方案是 `note` 表加 `tag_id`（0 表示无标签）+ 新建 `tag` 表 + 数据库版本升到 5，全部落在 `note`/`tag` 表，不碰 `data` 表的额外列。因此 B 用 data5 存格式区间与 A 的标签改动互不冲突。
+2. **`note.snippet` 由数据库触发器直接复制 `data.content`，且不截断**：所以只要正文是纯文本，列表摘要与搜索都不会被格式元数据污染。这正是本方案「正文永远纯文本、样式只存区间」的主要理由。
+3. **A 明确要求编辑页的标签入口与 B 的富文本工具栏错开位置**：B 的工具栏固定在正文上方常驻一行（`rich_text_toolbar`），A 的标签入口放到标题栏/菜单一侧，两者不重叠。
+
+仍待 A 一句话确认的：data5 是否为小组最终约定（A 的笔记未反对，但也未写确认文字）。若合并时 A 决定把格式收回 data 的其他列，只需改 `Notes.TextNote.RICH_TEXT` 常量与 `WorkingNote` 的投影，不动序列化格式。
 
 WorkingNote.loadNoteData 读取元数据，setRichText 记录样式变化，纯样式变化也保存。NoteEditActivity.getWorkingText 同步正文和格式，restoreRichText 还原后叠加搜索高亮。只存四格式，不存链接、高亮、输入法标记。损坏 JSON、未知版本退回正文；越界区间忽略。
 
@@ -22,7 +32,7 @@ C 可继续搜索正文/摘要，无需剥离标记。用户输入 <b>、&、引
 ## 工程入口
 - tool/RichTextUtils：toggle、isApplied、serialize、restore。
 - ui/NoteEditActivity：按钮、还原、保存、模式确认、搜索高亮字面匹配。
-- model/WorkingNote、data/Notes：元数据读写，保存返回值检查，字段常量。
+- model/WorkingNote、data/Notes：元数据读写，字段常量；保存时不再据 `syncNote` 返回值判定失败（原版在首次插入 data 行时返回 null，误判会导致新便签首次保存被判失败）。
 - res/layout/note_edit.xml 和两份 rich_text.xml：布局、中英文文案。
 - app/src/test/java/net/micode/notes/tool/RichTextUtilsTest.java：10 项自动测试。
 
