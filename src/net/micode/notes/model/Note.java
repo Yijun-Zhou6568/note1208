@@ -34,13 +34,15 @@ import net.micode.notes.data.Notes.TextNote;
 import java.util.ArrayList;
 
 
+/**
+ * 单条便签的数据封装。分别记录 notes 表的元数据改动（diff）和 data 表的
+ * 文本/通话数据改动，保存时统一批量同步到 ContentProvider。
+ */
 public class Note {
     private ContentValues mNoteDiffValues;
     private NoteData mNoteData;
     private static final String TAG = "Note";
-    /**
-     * Create a new note id for adding a new note to databases
-     */
+    /** 在 notes 表插入一条新便签并返回其 id；插入失败返回 0 */
     public static synchronized long getNewNoteId(Context context, long folderId) {
         // Create a new note in the database
         ContentValues values = new ContentValues();
@@ -70,6 +72,7 @@ public class Note {
         mNoteData = new NoteData();
     }
 
+    /** 记录 notes 表元数据的改动，同时标记本地已修改并刷新修改时间 */
     public void setNoteValue(String key, String value) {
         mNoteDiffValues.put(key, value);
         mNoteDiffValues.put(NoteColumns.LOCAL_MODIFIED, 1);
@@ -96,10 +99,15 @@ public class Note {
         mNoteData.setCallData(key, value);
     }
 
+    /** 是否有尚未入库的本地改动（元数据或文本/通话数据任一被修改） */
     public boolean isLocalModified() {
         return mNoteDiffValues.size() > 0 || mNoteData.isLocalModified();
     }
 
+    /**
+     * 把本地改动批量写入数据库：先更新 notes 表元数据，再把文本/通话数据
+     * 按是否已有 id 执行插入或更新。无改动时直接返回 true。
+     */
     public boolean syncNote(Context context, long noteId) {
         if (noteId <= 0) {
             throw new IllegalArgumentException("Wrong note id:" + noteId);

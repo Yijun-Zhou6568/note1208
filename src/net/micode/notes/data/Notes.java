@@ -248,6 +248,9 @@ public class Notes {
          */
         public static final String MODE = DATA1;
 
+        /** B 富文本 JSON 区间；沿用已有 TEXT 列，无需数据库升级。合并时由 A 核对字段分配。 */
+        public static final String RICH_TEXT = DATA5;
+
         public static final int MODE_CHECK_LIST = 1;
 
         public static final String CONTENT_TYPE = "vnd.android.cursor.dir/text_note";

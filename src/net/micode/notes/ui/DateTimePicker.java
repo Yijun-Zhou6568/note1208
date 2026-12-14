@@ -28,6 +28,10 @@ import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.NumberPicker;
 
+/**
+ * 自定义日期时间滚轮控件，包含星期、时、分、上下午四个 NumberPicker，
+ * 供 {@link DateTimePickerDialog} 使用；数值变化时通过监听接口回调更新时间。
+ */
 public class DateTimePicker extends FrameLayout {
 
     private static final boolean DEFAULT_ENABLE_STATE = true;
