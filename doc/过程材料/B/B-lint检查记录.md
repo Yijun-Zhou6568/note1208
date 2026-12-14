@@ -1,6 +1,6 @@
 # B lint 检查记录
 
-日期：2026-12-10。仓库 `D:\project\MiNote\note1208`，分支 `member-b-richtext`，基线 28650ba，检查对象为**当前工作区（含全部未提交改动）**，不是 develop 干净基线的单独结果。
+日期：2026-12-10。仓库 note1208，分支 member-b-richtext，基线 28650ba。检查对象为当日工作区（含当时未提交的改动，这些改动已于 12-14 提交至该分支），非 develop 干净基线的单独结果。
 
 ## 1. 运行方式
 
@@ -9,7 +9,7 @@ set JAVA_HOME=D:\APP\Android Studio\jbr
 gradlew.bat :app:lintDebug --console=plain
 ```
 
-环境同测试：Gradle 9.2.1、AGP 9.0.0、compileSdk 36、JDK 21。
+环境同测试：Gradle 9.2.1、AGP 9.0.0、compileSdk 36、JDK 21.0.9（Android Studio 自带 JBR）。
 
 ## 2. 结果
 
@@ -49,8 +49,8 @@ gradlew.bat :app:lintDebug --console=plain
 - 新增 `src/net/micode/notes/tool/RichTextUtils.java`：lint 报告**零命中**。
 - 新增 `app/src/test/.../RichTextUtilsTest.java`：零命中。
 - 新增 `res/values/rich_text.xml`、`res/values-zh-rCN/rich_text.xml`：未被报 MissingTranslation（中英两套齐全）。
-- 改动文件 `NoteEditActivity.java` 命中项均可追溯到原版写法：`ApplySharedPref`（484 行，原版偏好写入）、`InflateParams`（800 行，原版弹窗布局）、`NonConstantResourceId`（553~599 行的菜单 switch，原版结构）。本次新增的富文本按钮回调沿用同一 switch 结构，所以数量含新增分支，但问题类型是原版遗留。
-- 改动文件 `GTaskASyncTask.java` 70、73 行 `UnspecifiedImmutableFlag`：本轮把通知改为 `Notification.Builder` 后，两处 `PendingIntent.getActivity(..., 0)` 仍沿用原 flags=0 写法，lint 提示未声明 `FLAG_IMMUTABLE`。属既有写法未改，不是新引入的缺陷，但确实落在本轮改动的代码里，已记录在此。
+- 改动文件 `NoteEditActivity.java` 命中项均可追溯到原版写法：`ApplySharedPref`（484 行，原版偏好写入）、`InflateParams`（800 行，原版弹窗布局）、`NonConstantResourceId`（552~599 行的菜单 switch，原版结构）。本次新增的富文本按钮回调沿用同一 switch 结构，所以数量含新增分支，但问题类型是原版遗留。
+- 改动文件 `GTaskASyncTask.java` 69、72 行 `UnspecifiedImmutableFlag`：本轮把通知改为 `Notification.Builder` 后，两处 `PendingIntent.getActivity(..., 0)` 仍沿用原 flags=0 写法，lint 提示未声明 `FLAG_IMMUTABLE`。属既有写法未改，不是新引入的缺陷，但确实落在本轮改动的代码里，已记录在此。
 
 ## 4. 结论与未做
 
@@ -61,5 +61,5 @@ gradlew.bat :app:lintDebug --console=plain
   - `app/build/reports/lint-results-debug.txt`
   - `app/build/reports/lint-results-debug.xml`
   - 中间文本报告：`app/build/intermediates/lint_intermediate_text_report/debug/lintReportDebug/lint-results-debug.txt`
-  `build/` 已被 .gitignore 覆盖，换机器需要重跑才能复现。
+- `build/` 已被 .gitignore 覆盖，换机器需重跑才能复现。
 - 若要在报告里写“lint 通过”，必须先处理上述 5 个 error 或建 baseline；当前只能写“lint 已执行，5 errors / 156 warnings，新增代码零命中”。

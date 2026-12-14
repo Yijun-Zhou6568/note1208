@@ -1,11 +1,9 @@
 ﻿8	0	app/build.gradle
-1	1	gradle.properties
 20	1	res/layout/note_edit.xml
-11	2	settings.gradle
 3	0	src/net/micode/notes/data/Notes.java
 11	8	src/net/micode/notes/gtask/remote/GTaskASyncTask.java
 11	3	src/net/micode/notes/model/Note.java
-41	1	src/net/micode/notes/model/WorkingNote.java
+43	1	src/net/micode/notes/model/WorkingNote.java
 4	0	src/net/micode/notes/ui/AlarmAlertActivity.java
 1	0	src/net/micode/notes/ui/AlarmReceiver.java
 4	0	src/net/micode/notes/ui/DateTimePicker.java
@@ -19,4 +17,6 @@ app/src/test/java/net/micode/notes/tool/RichTextUtilsTest.java: 102
 res/values/rich_text.xml: 9
 res/values-zh-rCN/rich_text.xml: 9
 
-统计时间：2026-12-10 15:16　基线：28650ba　分支：member-b-richtext
+合计：12 个已跟踪文件 +246/-34，4 个新增文件 269 行，全部 16 个文件 +515/-34。
+口径：git diff --numstat 28650ba HEAD -- src res app，不含 doc/ 与本机配置。
+统计日期：2026-12-14　分支：member-b-richtext

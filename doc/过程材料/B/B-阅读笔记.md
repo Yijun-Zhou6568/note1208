@@ -1,9 +1,9 @@
 # B 阅读笔记：便签编辑页、编辑控件与提醒/日期界面
 
 > 分工：B 负责富文本编辑。本笔记围绕编辑页面、编辑控件、提醒和日期界面相关代码梳理。
-> 分支：member-b-richtext　状态：本地阅读记录，未提交、未推送。
+> 分支：member-b-richtext；状态：已随过程材料提交。
 
-## 1. 我读了哪些包、哪些类
+## 1. 阅读范围：包与类
 
 ### ui 包（界面与交互，本次重点）
 | 文件 | 职责 |
@@ -125,16 +125,17 @@ WorkingNote ── NoteSettingChangedListener ──▶ Activity 刷新界面
 > 每条标注文件与位置；已逐条对照源码核实，仅 ANR 一项为代码路径推断、需真机验证。质量报告由 D 汇总，本节材料供 D 使用。
 
 ### 6.1 类与方法偏大、职责集中
-- `NoteEditActivity.java` 约 873 行，同时负责背景色、字号、清单模式、提醒、分享、桌面快捷方式、删除、搜索高亮等，职责过多。
+- `NoteEditActivity.java` 约 873 行（基线 `81a6602`；当前 HEAD 957 行，增加部分为注释与富文本逻辑），同时负责背景色、字号、清单模式、提醒、分享、桌面快捷方式、删除、搜索高亮等，职责过多。
 - `onClick(View v)` 用三组静态 Map 做 id 到功能/资源的映射，分支堆叠，新增样式类按钮时容易漏改 Map。
 - `initNoteScreen()`、`getListItem()`、`getWorkingText()` 都偏长，夹杂模式判断、UI 刷新和文本拼接。
 
 ### 6.2 命名与拼写（已对照源码核实）
-- `NoteEditActivity.java:432`（`updateWidget()`）：日志 `"Unspported widget type"`，应为 `Unsupported`。
-- `NoteEditActivity.java:703`（`onEditTextEnter()`）：日志 `"Index out of mEditTextList boundrary"`，应为 `boundary`。
+- `NoteEditActivity.java:416`（`updateWidget()`）：日志 `"Unspported widget type"`，应为 `Unsupported`。
+- `NoteEditActivity.java:680`（`onEditTextEnter()`）：日志 `"Index out of mEditTextList boundrary"`，应为 `boundary`。
 - 附带发现：`NotesListActivity.java:698` 同样有 `"Unspported widget type"`（属 C/D 范围，记录给对应负责人）。
-- `NoteEditActivity.java:449`：背景色选中态那行行首多了一个一元负号，写成 `- View.VISIBLE);`。`View.VISIBLE` 常量值为 0，`-0` 仍是 0，运行结果恰好等于 VISIBLE、可编译，但这是上游源码自带的笔误，应删去负号。
+- `NoteEditActivity.java:433`：背景色选中态那行行首多了一个一元负号，写成 `- View.VISIBLE);`。`View.VISIBLE` 常量值为 0，`-0` 仍是 0，运行结果恰好等于 VISIBLE、可编译，但这是上游源码自带的笔误，应删去负号。
 - 局部缩写较多（`sb`、`cb`、`iv`、`edit`），阅读时需结合上下文还原含义。
+- 上述拼写两处与负号一处已在本次分支修正：HEAD 中分别为 `Log.e(TAG, "Unsupported widget type")`、`"Index out of mEditTextList boundary, should not happen"`、`setVisibility(View.VISIBLE)`。
 
 ### 6.3 重复逻辑
 - 背景色选中态显隐：在 `onClick`、`onBackgroundColorChanged`、`initNoteScreen` 等处重复 `findViewById(...).setVisibility(...)`。
@@ -148,8 +149,8 @@ WorkingNote ── NoteSettingChangedListener ──▶ Activity 刷新界面
 
 ### 6.5 边界与异常（已对照源码核实，除注明外均为确定问题）
 - `WorkingNote.loadNote()` / `loadNoteData()`：游标为 null 时记日志后抛 `IllegalArgumentException`，上层 `WorkingNote.load` 未统一兜底，异常路径提示不友好。另注意：`cursor.moveToFirst()` 返回 false（空结果集）时不抛异常，字段保持默认值，与游标为 null 的处理路径不一致。
-- 清单前缀误解析（确认存在，属边界情况）：`getListItem()` 在 `NoteEditActivity.java:769/773` 用 `startsWith(√ U+221A / □ U+25A1)` 判断勾选状态，命中后 `substring` 截掉首字符。若普通正文本身以这两个字符开头，再切换到清单模式，开头字符会被误当勾选标记截掉；普通模式直接 `setText` 不解析前缀，只有进入清单模式才触发。
-- `DateTimePickerDialog.updateTitle()`（第 84 行）：三目两边都是 `DateUtils.FORMAT_24HOUR`，即 `mIs24HourView ? FORMAT_24HOUR : FORMAT_24HOUR`，非 24 小时分支没有区别对待；12 小时制设备上标题仍可能按 24 小时格式显示，属笔误。
+- 清单前缀误解析（确认存在，属边界情况）：`getListItem()` 在 `NoteEditActivity.java:743/747` 用 `startsWith(√ U+221A / □ U+25A1)` 判断勾选状态，命中后 `substring` 截掉首字符。若普通正文本身以这两个字符开头，再切换到清单模式，开头字符会被误当勾选标记截掉；普通模式直接 `setText` 不解析前缀，只有进入清单模式才触发。
+- `DateTimePickerDialog.updateTitle()`（第 80 行）：三目两边都是 `DateUtils.FORMAT_24HOUR`，即 `mIs24HourView ? FORMAT_24HOUR : FORMAT_24HOUR`，非 24 小时分支没有区别对待；12 小时制设备上标题仍可能按 24 小时格式显示，属笔误。此项已在本次分支修正，HEAD 第 84 行为 `mIs24HourView ? FORMAT_24HOUR : FORMAT_12HOUR`。
 - 空 catch：`AlarmAlertActivity.playAlarmSound()` 的 `IllegalArgumentException / SecurityException / IllegalStateException / IOException` 四个分支都只 `printStackTrace()`，未提示用户，铃声失败时无降级处理。
 - `saveNote()` 在 `onPause` 主线程同步走 Provider 写入（`update` / `applyBatch`），便签很长或数据量大时有 ANR 风险；是否真的卡顿需在真机/大数据量下验证，此处为代码路径推断。
 
@@ -171,16 +172,16 @@ WorkingNote ── NoteSettingChangedListener ──▶ Activity 刷新界面
   - `ui/DateTimePicker.java`
   - `ui/AlarmReceiver.java`
   - `ui/AlarmAlertActivity.java`
-- 统计：此前阅读阶段以注释为主；2026-12-10 已接入富文本、测试和修复；新增/替换注释约 110 行（以 `git diff` 为准，同一段注释只算一次）。
+- 统计：上述 8 个文件新增注释 120 行、51 块；全分支合计 135 行、60 块（另含新增 `RichTextUtils.java` 13 行/7 块，`data/Notes.java` 与 `gtask/remote/GTaskASyncTask.java` 各 1 行/1 块）。分文件明细见 `B-注释与改动统计.md`。
 - 说明：`NoteEditText` 回调接口原有英文 Javadoc 改为中文说明，方法签名和逻辑未动。
 
-## 8. 待办（进入功能开发前）
+## 8. 阅读阶段待办及完成情况
 
-- [ ] 在模拟器/真机跑通原版，走一遍新建、输入、保存、重开、删除（本地已有构建适配，设备待授权）。
-- [ ] 和 A 约好：富文本格式存哪里、旧纯文本便签如何兼容。
-- [ ] 和 C 约定：搜索继续取纯正文，无需剥离标记。
-- [ ] 补充代码注释时，保留原有版权头；不逐行翻译，只解释类职责、方法参数/返回值和复杂分支。
-
+- 已完成：在模拟器跑通原版，走完新建、输入、保存、重开、删除（2026-12-14，Pixel_2 / Android 12）。
+- 已完成：格式存储位置与旧纯文本兼容方式以文档形式向 A 提出，data5 方案待 A 书面确认。
+- 已确认：C 的搜索继续取纯正文，无需剥离标记（正文始终为纯文本，样式只存区间）。
+- 已完成：注释保留原有版权头，不逐行翻译，只解释类职责、方法参数/返回值和复杂分支。
 
 ## 2026-12-10 复核
-原始分析固定为 81a6602，旧行号仅供定位。实现现状见 B-当前进度与待办.md。约 110 行为旧估算，不用于最终报告；注释与解释代码行数须分别核对。第 6 节为原始现状，不代表富文本仍未实现。
+
+第 6 节行号已按原始基线 `81a6602` 重新逐条核对并修正。原 110 行为阅读阶段旧估算，最终以 `B-注释与改动统计.md` 的 135 行为准。第 6 节记录的是改造前的原始现状，不代表富文本仍未实现；实现现状见 `B-当前进度与待办.md`。
