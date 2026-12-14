@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tag_choose">选择标签</string>
+    <string name="tag_none">无标签</string>
+    <string name="tag_current">标签：%1$s</string>
+    <string name="tag_new">新建标签</string>
+    <string name="tag_name_hint">输入标签名称</string>
+    <string name="tag_name_empty">请输入标签名称</string>
+    <string name="tag_name_duplicate">标签已存在，请选择已有标签或更换名称</string>
+    <string name="tag_create_failed">标签创建失败，请重试</string>
+    <string name="tag_filter_title">按标签筛选</string>
+    <string name="tag_filter_all">全部标签</string>
+    <string name="tag_filter_current">筛选：%1$s</string>
+</resources>

@@ -1,0 +1,31 @@
+flowchart LR
+ UI["ui：修改<br/>新增 SwipeListView、DeleteNoteTask内部类"]
+ MODEL["model：修改<br/>WorkingNote、Note"]
+ DATA["data：修改<br/>Notes、NotesProvider、NotesDatabaseHelper"]
+ TOOL["tool：修改<br/>新增 RichTextUtils、NoteSearchQuery"]
+ WIDGET["widget：原有结构"]
+ GD["gtask.data：原有结构"]
+ GR["gtask.remote：兼容性修改"]
+ GE["gtask.exception：原有结构"]
+ UI -.-> MODEL
+ UI -.-> DATA
+ UI -.-> TOOL
+ UI -.-> GR
+ UI -.-> WIDGET
+ MODEL -.-> DATA
+ MODEL -.-> TOOL
+ TOOL -.-> DATA
+ TOOL -.-> UI
+ WIDGET -.-> DATA
+ WIDGET -.-> TOOL
+ WIDGET -.-> UI
+ GD -.-> DATA
+ GD -.-> TOOL
+ GD -.-> GE
+ GR -.-> GD
+ GR -.-> GE
+ GR -.-> DATA
+ GR -.-> TOOL
+ GR -.-> UI
+ classDef changed fill:#fff2cc,stroke:#9c6500,color:#222
+ class UI,MODEL,DATA,TOOL,GR changed

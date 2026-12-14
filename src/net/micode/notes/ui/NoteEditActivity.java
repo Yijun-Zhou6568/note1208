@@ -555,10 +555,11 @@ public class NoteEditActivity extends Activity implements OnClickListener,
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
+        if (item.getItemId() == R.id.menu_tag) {
+            showTagPicker();
+            return true;
+        }
         switch (item.getItemId()) {
-            case R.id.menu_tag:
-                showTagPicker();
-                break;
             case R.id.menu_new_note:
                 createNewNote();
                 break;

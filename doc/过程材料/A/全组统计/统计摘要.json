@@ -1,0 +1,111 @@
+{
+  "baseline": "81a66024fe48eaa2206b854430856fe3875ff3ba",
+  "local_head": "c3ca0e10667007e165a5ef0e53fb9f8bf5c387bf",
+  "remote_develop": "6c814cce63db0b129d10409056a42f00d1030b87",
+  "packages": {
+    "net.micode.notes.data": {
+      "files": 4,
+      "physical": 1221,
+      "code": 727,
+      "comments_added": 176,
+      "comments_removed": 99,
+      "scope": 599
+    },
+    "net.micode.notes.gtask.data": {
+      "files": 6,
+      "physical": 1640,
+      "code": 1143,
+      "comments_added": 51,
+      "comments_removed": 0,
+      "scope": 126
+    },
+    "net.micode.notes.gtask.exception": {
+      "files": 2,
+      "physical": 66,
+      "code": 26,
+      "comments_added": 0,
+      "comments_removed": 0,
+      "scope": 0
+    },
+    "net.micode.notes.gtask.remote": {
+      "files": 4,
+      "physical": 1751,
+      "code": 1280,
+      "comments_added": 73,
+      "comments_removed": 0,
+      "scope": 448
+    },
+    "net.micode.notes.model": {
+      "files": 2,
+      "physical": 725,
+      "code": 486,
+      "comments_added": 78,
+      "comments_removed": 20,
+      "scope": 293
+    },
+    "net.micode.notes.tool": {
+      "files": 6,
+      "physical": 1181,
+      "code": 866,
+      "comments_added": 33,
+      "comments_removed": 0,
+      "scope": 169
+    },
+    "net.micode.notes.ui": {
+      "files": 15,
+      "physical": 4726,
+      "code": 3571,
+      "comments_added": 181,
+      "comments_removed": 7,
+      "scope": 756
+    },
+    "net.micode.notes.widget": {
+      "files": 3,
+      "physical": 250,
+      "code": 145,
+      "comments_added": 17,
+      "comments_removed": 0,
+      "scope": 3
+    }
+  },
+  "totals": {
+    "业务Java": {
+      "files": 32,
+      "added": 1751,
+      "removed": 193,
+      "comment_add": 609,
+      "comment_remove": 126,
+      "code_add": 911,
+      "code_remove": 62
+    },
+    "界面资源": {
+      "files": 19,
+      "added": 209,
+      "removed": 6,
+      "comment_add": 0,
+      "comment_remove": 0,
+      "code_add": 0,
+      "code_remove": 0
+    },
+    "测试源码": {
+      "files": 3,
+      "added": 384,
+      "removed": 0,
+      "comment_add": 2,
+      "comment_remove": 0,
+      "code_add": 361,
+      "code_remove": 0
+    },
+    "构建配置": {
+      "files": 1,
+      "added": 34,
+      "removed": 0,
+      "comment_add": 0,
+      "comment_remove": 0,
+      "code_add": 0,
+      "code_remove": 0
+    }
+  },
+  "scope": 2394,
+  "business_files": 42
+}

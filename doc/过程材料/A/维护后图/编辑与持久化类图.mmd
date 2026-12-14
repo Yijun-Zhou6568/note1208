@@ -1,0 +1,40 @@
+classDiagram
+ class NoteEditActivity {
+  -showTagPicker()
+  -applyTag(long id)
+  -restoreRichText()
+ }
+ class WorkingNote {
+  +setTagId(long id)
+  +setRichText(String richText)
+  +saveNote() boolean
+ }
+ class Note {
+  +setNoteValue(String key, String value)
+  +setTextData(String key, String value)
+  +syncNote(Context context, long noteId) boolean
+ }
+ class NoteData
+ class NoteSettingChangedListener
+ class RichTextUtils {
+  +toggle(Spannable text, int start, int end, int format) boolean
+  +serialize(Spanned text) String
+  +restore(String content, String metadata) SpannableStringBuilder
+ }
+ class NotesProvider
+ class NotesDatabaseHelper
+ NoteEditActivity --> WorkingNote : 编辑状态
+ NoteEditActivity ..> RichTextUtils : 格式处理
+ WorkingNote *-- Note : 持有
+ Note *-- NoteData : 内部数据对象
+ NoteEditActivity ..|> NoteSettingChangedListener
+ WorkingNote --> NoteSettingChangedListener : 回调
+ WorkingNote ..> NotesProvider : 经ContentResolver加载
+ Note ..> NotesProvider : 经ContentResolver写入
+ NotesProvider --> NotesDatabaseHelper
+ style RichTextUtils fill:#d9ead3,stroke:#38761d
+ style NoteEditActivity fill:#fff2cc,stroke:#9c6500
+ style WorkingNote fill:#fff2cc,stroke:#9c6500
+ style Note fill:#fff2cc,stroke:#9c6500
+ style NotesProvider fill:#fff2cc,stroke:#9c6500
+ style NotesDatabaseHelper fill:#fff2cc,stroke:#9c6500

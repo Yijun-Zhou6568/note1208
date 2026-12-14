@@ -75,6 +75,7 @@ import net.micode.notes.ui.NotesListAdapter.AppWidgetAttribute;
 import net.micode.notes.widget.NoteWidgetProvider_2x;
 import net.micode.notes.widget.NoteWidgetProvider_4x;
 
+import java.lang.ref.WeakReference;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
@@ -402,29 +403,47 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
      * 删除完成后如果该便签绑定了桌面组件，通知组件刷新。
      */
     private void deleteNote(final NoteItemData item) {
-        final int widgetId = item.getWidgetId();
-        final int widgetType = item.getWidgetType();
-        new AsyncTask<Void, Void, Boolean>() {
-            protected Boolean doInBackground(Void... unused) {
-                HashSet<Long> ids = new HashSet<Long>();
-                ids.add(item.getId());
-                if (!isSyncMode()) {
-                    return DataUtils.batchDeleteNotes(mContentResolver, ids);
-                }
-                return DataUtils.batchMoveToFolder(mContentResolver, ids, Notes.ID_TRASH_FOLER);
-            }
+        new DeleteNoteTask(this, item).execute();
+    }
 
-            @Override
-            protected void onPostExecute(Boolean result) {
-                if (result == null || !result) {
-                    Log.e(TAG, "Delete note error, id=" + item.getId());
-                }
-                if (widgetId != AppWidgetManager.INVALID_APPWIDGET_ID
-                        && widgetType != Notes.TYPE_WIDGET_INVALIDE) {
-                    updateWidget(widgetId, widgetType);
-                }
+    /** 后台任务只持有页面的弱引用，删除使用点击时保存的便签 ID。 */
+    private static class DeleteNoteTask extends AsyncTask<Void, Void, Boolean> {
+        private final WeakReference<NotesListActivity> activity;
+        private final ContentResolver resolver;
+        private final long noteId;
+        private final int widgetId;
+        private final int widgetType;
+        private final boolean syncMode;
+
+        DeleteNoteTask(NotesListActivity owner, NoteItemData item) {
+            activity = new WeakReference<NotesListActivity>(owner);
+            resolver = owner.getApplicationContext().getContentResolver();
+            noteId = item.getId();
+            widgetId = item.getWidgetId();
+            widgetType = item.getWidgetType();
+            syncMode = owner.isSyncMode();
+        }
+
+        @Override
+        protected Boolean doInBackground(Void... unused) {
+            HashSet<Long> ids = new HashSet<Long>();
+            ids.add(noteId);
+            return syncMode
+                    ? DataUtils.batchMoveToFolder(resolver, ids, Notes.ID_TRASH_FOLER)
+                    : DataUtils.batchDeleteNotes(resolver, ids);
+        }
+
+        @Override
+        protected void onPostExecute(Boolean result) {
+            if (!Boolean.TRUE.equals(result)) {
+                Log.e(TAG, "Delete note error, id=" + noteId);
             }
-        }.execute();
+            NotesListActivity owner = activity.get();
+            if (owner != null && widgetId != AppWidgetManager.INVALID_APPWIDGET_ID
+                    && widgetType != Notes.TYPE_WIDGET_INVALIDE) {
+                owner.updateWidget(widgetId, widgetType);
+            }
+        }
     }
 
     private class ModeCallback implements ListView.MultiChoiceModeListener, OnMenuItemClickListener {

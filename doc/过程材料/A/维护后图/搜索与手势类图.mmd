@@ -1,0 +1,46 @@
+classDiagram
+ class NotesListActivity {
+  +setTagFilter(String selection, String[] args)
+  -onNoteSwiped(int position, boolean toLeft)
+  -deleteNote(NoteItemData item)
+ }
+ class SwipeListView {
+  +onTouchEvent(MotionEvent ev) boolean
+  +setOnItemSwipeListener(OnItemSwipeListener listener)
+ }
+ class OnItemSwipeListener
+ class DeleteNoteTask
+ class NoteSearchQuery {
+  +normalize(String keyword) String
+  +literalPattern(String keyword) String
+  +build(long folderId, String keyword, String tag, String[] args) NoteSearchQuery
+ }
+ class NotesListAdapter
+ class NoteItemData {
+  +isCompleted() boolean
+  +getTagName() String
+ }
+ class NotesListItem
+ class DataUtils {
+  +setNoteCompleted(ContentResolver resolver, long id, boolean completed) boolean
+ }
+ NotesListActivity --> SwipeListView
+ SwipeListView --> OnItemSwipeListener : 回调
+ NotesListActivity ..> NoteSearchQuery : 构造条件
+ NotesListActivity --> NotesListAdapter
+ NotesListAdapter ..> NoteItemData : 从Cursor构造
+ NotesListAdapter ..> NotesListItem : 绑定视图
+ NotesListItem --> NoteItemData
+ NotesListActivity ..> DeleteNoteTask : 创建
+ DeleteNoteTask --> NotesListActivity : WeakReference
+ DeleteNoteTask ..> DataUtils : 按ID删除或移动
+ NotesListActivity ..> DataUtils : 切换完成状态
+ style SwipeListView fill:#d9ead3,stroke:#38761d
+ style OnItemSwipeListener fill:#d9ead3,stroke:#38761d
+ style DeleteNoteTask fill:#d9ead3,stroke:#38761d
+ style NoteSearchQuery fill:#d9ead3,stroke:#38761d
+ style NotesListActivity fill:#fff2cc,stroke:#9c6500
+ style NotesListAdapter fill:#fff2cc,stroke:#9c6500
+ style NoteItemData fill:#fff2cc,stroke:#9c6500
+ style NotesListItem fill:#fff2cc,stroke:#9c6500
+ style DataUtils fill:#fff2cc,stroke:#9c6500

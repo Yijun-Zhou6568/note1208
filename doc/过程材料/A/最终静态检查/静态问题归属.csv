@@ -1,0 +1,162 @@
+﻿级别,规则,文件,行号,初步归属,说明
+Warning,ScrollViewSize,res/layout/note_edit.xml,120,维护改动附近（需人工核对）,"This LinearLayout should use `android:layout_height=""wrap_content""`"
+Warning,ApplySharedPref,src/net/micode/notes/ui/NoteEditActivity.java,490,原始代码相同行（需结合上下文）,"Consider using `apply()` instead; `commit` writes its data to persistent storage immediately, whereas `apply` will handle it in the background"
+Warning,ApplySharedPref,src/net/micode/notes/ui/NotesListActivity.java,244,原始代码相同行（需结合上下文）,"Consider using `apply()` instead; `commit` writes its data to persistent storage immediately, whereas `apply` will handle it in the background"
+Warning,ApplySharedPref,src/net/micode/notes/ui/NotesPreferenceActivity.java,300,原始代码相同行（需结合上下文）,"Consider using `apply()` instead; `commit` writes its data to persistent storage immediately, whereas `apply` will handle it in the background"
+Warning,ApplySharedPref,src/net/micode/notes/ui/NotesPreferenceActivity.java,330,原始代码相同行（需结合上下文）,"Consider using `apply()` instead; `commit` writes its data to persistent storage immediately, whereas `apply` will handle it in the background"
+Warning,ApplySharedPref,src/net/micode/notes/ui/NotesPreferenceActivity.java,354,原始代码相同行（需结合上下文）,"Consider using `apply()` instead; `commit` writes its data to persistent storage immediately, whereas `apply` will handle it in the background"
+Warning,DefaultLocale,src/net/micode/notes/gtask/remote/GTaskClient.java,153,原始代码相同行（需结合上下文）,"Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`."
+Warning,DefaultLocale,src/net/micode/notes/gtask/remote/GTaskClient.java,153,原始代码相同行（需结合上下文）,"Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`."
+Warning,UnusedAttribute,res/layout/note_list.xml,74,维护改动附近（需人工核对）,Attribute `accessibilityLiveRegion` is only used in API level 19 and higher (current min is 14)
+Warning,InflateParams,src/net/micode/notes/ui/NoteEditActivity.java,929,原始代码相同行（需结合上下文）,Avoid passing `null` as the view root (needed to resolve layout parameters on the inflated layout's root element)
+Warning,InflateParams,src/net/micode/notes/ui/NotesListActivity.java,293,原始代码相同行（需结合上下文）,Avoid passing `null` as the view root (needed to resolve layout parameters on the inflated layout's root element)
+Warning,InflateParams,src/net/micode/notes/ui/NotesListActivity.java,473,原始代码相同行（需结合上下文）,Avoid passing `null` as the view root (needed to resolve layout parameters on the inflated layout's root element)
+Warning,InflateParams,src/net/micode/notes/ui/NotesPreferenceActivity.java,87,原始代码相同行（需结合上下文）,Avoid passing `null` as the view root (needed to resolve layout parameters on the inflated layout's root element)
+Warning,InflateParams,src/net/micode/notes/ui/NotesPreferenceActivity.java,204,原始代码相同行（需结合上下文）,Avoid passing `null` as the view root (needed to resolve layout parameters on the inflated layout's root element)
+Warning,InflateParams,src/net/micode/notes/ui/NotesPreferenceActivity.java,260,原始代码相同行（需结合上下文）,Avoid passing `null` as the view root (needed to resolve layout parameters on the inflated layout's root element)
+Warning,NonConstantResourceId,src/net/micode/notes/ui/NoteEditActivity.java,563,原始代码相同行（需结合上下文）,"Resource IDs will be non-final by default in Android Gradle Plugin version 8.0, avoid using them in switch case statements"
+Warning,NonConstantResourceId,src/net/micode/notes/ui/NoteEditActivity.java,566,原始代码相同行（需结合上下文）,"Resource IDs will be non-final by default in Android Gradle Plugin version 8.0, avoid using them in switch case statements"
+Warning,NonConstantResourceId,src/net/micode/notes/ui/NoteEditActivity.java,581,原始代码相同行（需结合上下文）,"Resource IDs will be non-final by default in Android Gradle Plugin version 8.0, avoid using them in switch case statements"
+Warning,NonConstantResourceId,src/net/micode/notes/ui/NoteEditActivity.java,585,原始代码相同行（需结合上下文）,"Resource IDs will be non-final by default in Android Gradle Plugin version 8.0, avoid using them in switch case statements"
+Warning,NonConstantResourceId,src/net/micode/notes/ui/NoteEditActivity.java,599,原始代码相同行（需结合上下文）,"Resource IDs will be non-final by default in Android Gradle Plugin version 8.0, avoid using them in switch case statements"
+Warning,NonConstantResourceId,src/net/micode/notes/ui/NoteEditActivity.java,603,原始代码相同行（需结合上下文）,"Resource IDs will be non-final by default in Android Gradle Plugin version 8.0, avoid using them in switch case statements"
+Warning,NonConstantResourceId,src/net/micode/notes/ui/NoteEditActivity.java,606,原始代码相同行（需结合上下文）,"Resource IDs will be non-final by default in Android Gradle Plugin version 8.0, avoid using them in switch case statements"
+Warning,NonConstantResourceId,src/net/micode/notes/ui/NoteEditActivity.java,609,原始代码相同行（需结合上下文）,"Resource IDs will be non-final by default in Android Gradle Plugin version 8.0, avoid using them in switch case statements"
+Warning,NonConstantResourceId,src/net/micode/notes/ui/NotesListActivity.java,544,原始代码相同行（需结合上下文）,"Resource IDs will be non-final by default in Android Gradle Plugin version 8.0, avoid using them in switch case statements"
+Warning,NonConstantResourceId,src/net/micode/notes/ui/NotesListActivity.java,563,原始代码相同行（需结合上下文）,"Resource IDs will be non-final by default in Android Gradle Plugin version 8.0, avoid using them in switch case statements"
+Warning,NonConstantResourceId,src/net/micode/notes/ui/NotesListActivity.java,876,原始代码相同行（需结合上下文）,"Resource IDs will be non-final by default in Android Gradle Plugin version 8.0, avoid using them in switch case statements"
+Warning,NonConstantResourceId,src/net/micode/notes/ui/NotesListActivity.java,1098,原始代码相同行（需结合上下文）,"Resource IDs will be non-final by default in Android Gradle Plugin version 8.0, avoid using them in switch case statements"
+Warning,NonConstantResourceId,src/net/micode/notes/ui/NotesListActivity.java,1102,原始代码相同行（需结合上下文）,"Resource IDs will be non-final by default in Android Gradle Plugin version 8.0, avoid using them in switch case statements"
+Warning,NonConstantResourceId,src/net/micode/notes/ui/NotesListActivity.java,1106,原始代码相同行（需结合上下文）,"Resource IDs will be non-final by default in Android Gradle Plugin version 8.0, avoid using them in switch case statements"
+Warning,NonConstantResourceId,src/net/micode/notes/ui/NotesListActivity.java,1118,原始代码相同行（需结合上下文）,"Resource IDs will be non-final by default in Android Gradle Plugin version 8.0, avoid using them in switch case statements"
+Warning,NonConstantResourceId,src/net/micode/notes/ui/NotesListActivity.java,1122,原始代码相同行（需结合上下文）,"Resource IDs will be non-final by default in Android Gradle Plugin version 8.0, avoid using them in switch case statements"
+Warning,NonConstantResourceId,src/net/micode/notes/ui/NotesListActivity.java,1126,原始代码相同行（需结合上下文）,"Resource IDs will be non-final by default in Android Gradle Plugin version 8.0, avoid using them in switch case statements"
+Warning,RedundantLabel,AndroidManifest.xml,41,原始代码相同行（需结合上下文）,Redundant label can be removed
+Warning,RedundantLabel,AndroidManifest.xml,129,原始代码相同行（需结合上下文）,Redundant label can be removed
+Warning,UnspecifiedRegisterReceiverFlag,src/net/micode/notes/ui/NotesPreferenceActivity.java,84,原始代码相同行（需结合上下文）,`mReceiver` is missing `RECEIVER_EXPORTED` or `RECEIVER_NOT_EXPORTED` flag for unprotected broadcasts registered for net.micode.notes.gtask.remote.gtask_sync_service
+Warning,NewerVersionAvailable,app/build.gradle,33,新增文件,A newer version of org.robolectric:robolectric than 4.14.1 is available: 4.18.1
+Warning,PluralsCandidate,res/values/strings.xml,51,原始代码相同行（需结合上下文）,"Formatting %d followed by words (""selected""): This should probably be a plural rather than a string"
+Warning,PluralsCandidate,res/values/strings.xml,75,原始代码相同行（需结合上下文）,"Formatting %d followed by words (""notes""): This should probably be a plural rather than a string"
+Warning,PluralsCandidate,res/values/strings.xml,77,原始代码相同行（需结合上下文）,"Formatting %d followed by words (""notes""): This should probably be a plural rather than a string"
+Warning,UnsafeProtectedBroadcastReceiver,src/net/micode/notes/ui/AlarmInitReceiver.java,42,原始代码相同行（需结合上下文）,"This broadcast receiver declares an intent-filter for a protected broadcast action string, which can only be sent by the system, not third-party applications. However, the receiver's `onReceive` method does not appear to call `getAction` to ensure that the received Intent's action string matches the expected value, potentially making it possible for another actor to send a spoofed intent with no action string or a different action string and cause undesired behavior."
+Warning,ExportedContentProvider,AndroidManifest.xml,83,原始代码相同行（需结合上下文）,Exported content providers can provide access to potentially sensitive data
+Warning,IntentFilterExportedReceiver,AndroidManifest.xml,38,原始代码相同行（需结合上下文）,"As of Android 12, `android:exported` must be set; use `true` to make the activity available to other apps, and `false` otherwise. For launcher activities, this should be set to `true`."
+Warning,IntentFilterExportedReceiver,AndroidManifest.xml,53,原始代码相同行（需结合上下文）,"As of Android 12, `android:exported` must be set; use `true` to make the activity available to other apps, and `false` otherwise."
+Warning,IntentFilterExportedReceiver,AndroidManifest.xml,88,原始代码相同行（需结合上下文）,"As of Android 12, `android:exported` must be set; use `true` to make the activity available to other apps, and `false` otherwise."
+Warning,IntentFilterExportedReceiver,AndroidManifest.xml,101,原始代码相同行（需结合上下文）,"As of Android 12, `android:exported` must be set; use `true` to make the activity available to other apps, and `false` otherwise."
+Warning,IntentFilterExportedReceiver,AndroidManifest.xml,116,原始代码相同行（需结合上下文）,"As of Android 12, `android:exported` must be set; use `true` to make the activity available to other apps, and `false` otherwise."
+Warning,UnspecifiedImmutableFlag,src/net/micode/notes/ui/AlarmInitReceiver.java,56,原始代码相同行（需结合上下文）,Missing `PendingIntent` mutability flag
+Warning,UnspecifiedImmutableFlag,src/net/micode/notes/gtask/remote/GTaskASyncTask.java,86,原始代码相同行（需结合上下文）,Missing `PendingIntent` mutability flag
+Warning,UnspecifiedImmutableFlag,src/net/micode/notes/gtask/remote/GTaskASyncTask.java,90,原始代码相同行（需结合上下文）,Missing `PendingIntent` mutability flag
+Warning,UnspecifiedImmutableFlag,src/net/micode/notes/ui/NoteEditActivity.java,812,原始代码相同行（需结合上下文）,Missing `PendingIntent` mutability flag
+Fatal,ExpiredTargetSdkVersion,app/build.gradle,9,新增文件,Google Play requires that apps target API level 33 or higher.
+Warning,StaticFieldLeak,src/net/micode/notes/gtask/remote/GTaskASyncTask.java,49,原始代码相同行（需结合上下文）,This field leaks a context object
+Warning,StaticFieldLeak,src/net/micode/notes/gtask/remote/GTaskManager.java,80,原始代码相同行（需结合上下文）,Do not place Android context classes in static fields (static reference to `GTaskManager` which has field `mActivity` pointing to `Activity`); this is a memory leak
+Warning,StaticFieldLeak,src/net/micode/notes/gtask/remote/GTaskSyncService.java,50,原始代码相同行（需结合上下文）,Do not place Android context classes in static fields (static reference to `GTaskASyncTask` which has field `mContext` pointing to `Context`); this is a memory leak
+Warning,StaticFieldLeak,src/net/micode/notes/ui/NotesListActivity.java,791,原始代码相同行（需结合上下文）,This `AsyncTask` class should be static or leaks might occur (anonymous android.os.AsyncTask)
+Warning,StaticFieldLeak,src/net/micode/notes/ui/NotesListActivity.java,1145,原始代码相同行（需结合上下文）,This `AsyncTask` class should be static or leaks might occur (anonymous android.os.AsyncTask)
+Warning,UseCompoundDrawables,res/layout/note_edit.xml,287,原始代码相同行（需结合上下文）,This tag and its children can be replaced by one `<TextView/>` and a compound drawable
+Warning,UseCompoundDrawables,res/layout/note_edit.xml,325,原始代码相同行（需结合上下文）,This tag and its children can be replaced by one `<TextView/>` and a compound drawable
+Warning,UseCompoundDrawables,res/layout/note_edit.xml,363,原始代码相同行（需结合上下文）,This tag and its children can be replaced by one `<TextView/>` and a compound drawable
+Warning,UseCompoundDrawables,res/layout/note_edit.xml,401,原始代码相同行（需结合上下文）,This tag and its children can be replaced by one `<TextView/>` and a compound drawable
+Warning,HandlerLeak,src/net/micode/notes/ui/NotesListActivity.java,715,原始代码相同行（需结合上下文）,This `Handler` class should be static or leaks might occur (net.micode.notes.ui.NotesListActivity.BackgroundQueryHandler)
+Warning,UseValueOf,src/net/micode/notes/gtask/remote/GTaskManager.java,658,原始代码相同行（需结合上下文）,Use `Long.valueOf(Notes.ID_ROOT_FOLDER)` instead
+Warning,DisableBaselineAlignment,res/layout/note_edit.xml,159,原始代码相同行（需结合上下文）,"Set `android:baselineAligned=""false""` on this element for better performance"
+Warning,DisableBaselineAlignment,res/layout/note_edit.xml,273,原始代码相同行（需结合上下文）,"Set `android:baselineAligned=""false""` on this element for better performance"
+Warning,NestedWeights,res/layout/note_item.xml,40,原始代码相同行（需结合上下文）,Nested weights are bad for performance
+Warning,Overdraw,res/layout/note_edit.xml,21,原始代码相同行（需结合上下文）,Possible overdraw: Root element paints background `@drawable/list_background` with a theme that also paints a background (inferred theme is `@style/NoteTheme`)
+Warning,Overdraw,res/layout/note_list.xml,22,原始代码相同行（需结合上下文）,Possible overdraw: Root element paints background `@drawable/list_background` with a theme that also paints a background (inferred theme is `@style/NoteTheme`)
+Warning,UnusedResources,res/values/arrays.xml,27,原始代码相同行（需结合上下文）,The resource `R.array.menu_share_ways` appears to be unused
+Warning,UnusedResources,res/drawable-hdpi/delete.png,0,工程配置或待人工核对,The resource `R.drawable.delete` appears to be unused
+Warning,UnusedResources,res/values/strings.xml,27,原始代码相同行（需结合上下文）,The resource `R.string.delete_remind_time_message` appears to be unused
+Warning,UnusedResources,res/values/strings.xml,28,原始代码相同行（需结合上下文）,The resource `R.string.set_remind_time_message` appears to be unused
+Warning,UnusedResources,res/values/strings.xml,119,原始代码相同行（需结合上下文）,The resource `R.string.button_delete` appears to be unused
+Warning,UnusedResources,res/values/strings.xml,126,原始代码相同行（需结合上下文）,The resource `R.string.search` appears to be unused
+Warning,UnusedResources,res/values/strings.xml,129,原始代码相同行（需结合上下文）,The resource `R.plurals.search_results_title` appears to be unused
+Warning,UnusedResources,res/values/styles.xml,51,原始代码相同行（需结合上下文）,The resource `R.style.HighlightTextAppearancePrimary` appears to be unused
+Warning,UnusedResources,res/values/styles.xml,56,原始代码相同行（需结合上下文）,The resource `R.style.HighlightTextAppearanceSecondary` appears to be unused
+Warning,TypographyEllipsis,res/values-zh-rCN/strings.xml,25,原始代码相同行（需结合上下文）,"Replace ""..."" with ellipsis character (…, &#8230;) ?"
+Warning,TypographyEllipsis,res/values-zh-rTW/strings.xml,25,原始代码相同行（需结合上下文）,"Replace ""..."" with ellipsis character (…, &#8230;) ?"
+Warning,TypographyEllipsis,res/values/strings.xml,25,原始代码相同行（需结合上下文）,"Replace ""..."" with ellipsis character (…, &#8230;) ?"
+Warning,TypographyEllipsis,res/values-zh-rTW/strings.xml,83,原始代码相同行（需结合上下文）,"Replace ""..."" with ellipsis character (…, &#8230;) ?"
+Warning,TypographyEllipsis,res/values-zh-rCN/strings.xml,84,原始代码相同行（需结合上下文）,"Replace ""..."" with ellipsis character (…, &#8230;) ?"
+Warning,TypographyEllipsis,res/values/strings.xml,88,原始代码相同行（需结合上下文）,"Replace ""..."" with ellipsis character (…, &#8230;) ?"
+Warning,TypographyEllipsis,res/values-zh-rTW/strings.xml,91,原始代码相同行（需结合上下文）,"Replace ""..."" with ellipsis character (…, &#8230;) ?"
+Warning,TypographyEllipsis,res/values-zh-rCN/strings.xml,92,原始代码相同行（需结合上下文）,"Replace ""..."" with ellipsis character (…, &#8230;) ?"
+Warning,TypographyEllipsis,res/values-zh-rTW/strings.xml,92,原始代码相同行（需结合上下文）,"Replace ""..."" with ellipsis character (…, &#8230;) ?"
+Warning,TypographyEllipsis,res/values-zh-rCN/strings.xml,93,原始代码相同行（需结合上下文）,"Replace ""..."" with ellipsis character (…, &#8230;) ?"
+Warning,TypographyEllipsis,res/values-zh-rTW/strings.xml,93,原始代码相同行（需结合上下文）,"Replace ""..."" with ellipsis character (…, &#8230;) ?"
+Warning,TypographyEllipsis,res/values-zh-rCN/strings.xml,94,原始代码相同行（需结合上下文）,"Replace ""..."" with ellipsis character (…, &#8230;) ?"
+Warning,TypographyEllipsis,res/values/strings.xml,96,原始代码相同行（需结合上下文）,"Replace ""..."" with ellipsis character (…, &#8230;) ?"
+Warning,TypographyEllipsis,res/values/strings.xml,97,原始代码相同行（需结合上下文）,"Replace ""..."" with ellipsis character (…, &#8230;) ?"
+Warning,TypographyEllipsis,res/values/strings.xml,98,原始代码相同行（需结合上下文）,"Replace ""..."" with ellipsis character (…, &#8230;) ?"
+Warning,IconMissingDensityFolder,res,0,工程配置或待人工核对,"Missing density variation folders in `..\res`: drawable-mdpi, drawable-xhdpi, drawable-xxhdpi"
+Warning,TextFields,res/layout/dialog_edit_text.xml,18,原始代码相同行（需结合上下文）,This text field does not specify an `inputType`
+Warning,AlwaysShowAction,res/menu/note_list_options.xml,24,原始代码相同行（需结合上下文）,"Prefer ""`ifRoom`"" instead of ""`always`"""
+Warning,Autofill,res/layout/dialog_edit_text.xml,18,原始代码相同行（需结合上下文）,Missing `autofillHints` attribute
+Warning,Autofill,res/layout/note_list.xml,45,维护改动附近（需人工核对）,Missing `autofillHints` attribute
+Warning,ButtonCase,res/values/strings.xml,128,原始代码相同行（需结合上下文）,"The standard Android way to capitalize cancel is ""Cancel"" (tip: use `@android:string/cancel` instead)"
+Warning,ClickableViewAccessibility,src/net/micode/notes/ui/NoteEditText.java,119,原始代码相同行（需结合上下文）,Custom view `NoteEditText` overrides `onTouchEvent` but not `performClick`
+Warning,ClickableViewAccessibility,src/net/micode/notes/ui/NotesListActivity.java,321,原始代码相同行（需结合上下文）,Custom view ``Button`` has `setOnTouchListener` called on it but does not override `performClick`
+Warning,ClickableViewAccessibility,src/net/micode/notes/ui/NotesListActivity.java,583,原始代码相同行（需结合上下文）,`NewNoteOnTouchListener#onTouch` should call `View#performClick` when a click is detected
+Warning,ClickableViewAccessibility,src/net/micode/notes/ui/SwipeListView.java,92,新增文件,Custom view `SwipeListView` overrides `onTouchEvent` but not `performClick`
+Warning,ContentDescription,res/layout/note_edit.xml,43,原始代码相同行（需结合上下文）,Missing `contentDescription` attribute on image
+Warning,ContentDescription,res/layout/note_edit.xml,59,原始代码相同行（需结合上下文）,Missing `contentDescription` attribute on image
+Warning,ContentDescription,res/layout/note_edit.xml,86,原始代码相同行（需结合上下文）,Missing `contentDescription` attribute on image
+Warning,ContentDescription,res/layout/note_edit.xml,145,原始代码相同行（需结合上下文）,Missing `contentDescription` attribute on image
+Warning,ContentDescription,res/layout/note_edit.xml,152,原始代码相同行（需结合上下文）,Missing `contentDescription` attribute on image
+Warning,ContentDescription,res/layout/note_edit.xml,174,原始代码相同行（需结合上下文）,Missing `contentDescription` attribute on image
+Warning,ContentDescription,res/layout/note_edit.xml,179,原始代码相同行（需结合上下文）,Missing `contentDescription` attribute on image
+Warning,ContentDescription,res/layout/note_edit.xml,195,原始代码相同行（需结合上下文）,Missing `contentDescription` attribute on image
+Warning,ContentDescription,res/layout/note_edit.xml,200,原始代码相同行（需结合上下文）,Missing `contentDescription` attribute on image
+Warning,ContentDescription,res/layout/note_edit.xml,216,原始代码相同行（需结合上下文）,Missing `contentDescription` attribute on image
+Warning,ContentDescription,res/layout/note_edit.xml,221,原始代码相同行（需结合上下文）,Missing `contentDescription` attribute on image
+Warning,ContentDescription,res/layout/note_edit.xml,237,原始代码相同行（需结合上下文）,Missing `contentDescription` attribute on image
+Warning,ContentDescription,res/layout/note_edit.xml,242,原始代码相同行（需结合上下文）,Missing `contentDescription` attribute on image
+Warning,ContentDescription,res/layout/note_edit.xml,257,原始代码相同行（需结合上下文）,Missing `contentDescription` attribute on image
+Warning,ContentDescription,res/layout/note_edit.xml,262,原始代码相同行（需结合上下文）,Missing `contentDescription` attribute on image
+Warning,ContentDescription,res/layout/note_edit.xml,294,原始代码相同行（需结合上下文）,Missing `contentDescription` attribute on image
+Warning,ContentDescription,res/layout/note_edit.xml,307,原始代码相同行（需结合上下文）,Missing `contentDescription` attribute on image
+Warning,ContentDescription,res/layout/note_edit.xml,332,原始代码相同行（需结合上下文）,Missing `contentDescription` attribute on image
+Warning,ContentDescription,res/layout/note_edit.xml,345,原始代码相同行（需结合上下文）,Missing `contentDescription` attribute on image
+Warning,ContentDescription,res/layout/note_edit.xml,370,原始代码相同行（需结合上下文）,Missing `contentDescription` attribute on image
+Warning,ContentDescription,res/layout/note_edit.xml,383,原始代码相同行（需结合上下文）,Missing `contentDescription` attribute on image
+Warning,ContentDescription,res/layout/note_edit.xml,408,原始代码相同行（需结合上下文）,Missing `contentDescription` attribute on image
+Warning,ContentDescription,res/layout/note_edit.xml,421,原始代码相同行（需结合上下文）,Missing `contentDescription` attribute on image
+Warning,ContentDescription,res/layout/note_item.xml,92,原始代码相同行（需结合上下文）,Missing `contentDescription` attribute on image
+Warning,ContentDescription,res/layout/widget_2x.xml,22,原始代码相同行（需结合上下文）,Missing `contentDescription` attribute on image
+Warning,ContentDescription,res/layout/widget_4x.xml,23,原始代码相同行（需结合上下文）,Missing `contentDescription` attribute on image
+Warning,SetTextI18n,src/net/micode/notes/ui/NotesListItem.java,85,原始代码相同行（需结合上下文）,Do not concatenate text displayed with `setText`. Use resource string with placeholders.
+Warning,SetTextI18n,src/net/micode/notes/ui/NotesListItem.java,104,原始代码相同行（需结合上下文）,Do not concatenate text displayed with `setText`. Use resource string with placeholders.
+Warning,RtlHardcoded,res/layout/datetime_picker.xml,34,原始代码相同行（需结合上下文）,"Consider adding `android:layout_marginStart=""5dip""` to better support right-to-left layouts"
+Warning,RtlHardcoded,res/layout/datetime_picker.xml,43,原始代码相同行（需结合上下文）,"Consider adding `android:layout_marginStart=""5dip""` to better support right-to-left layouts"
+Warning,RtlHardcoded,res/layout/datetime_picker.xml,52,原始代码相同行（需结合上下文）,"Consider adding `android:layout_marginStart=""5dip""` to better support right-to-left layouts"
+Warning,RtlHardcoded,res/layout/note_edit.xml,39,原始代码相同行（需结合上下文）,"Use ""`start`"" instead of ""`left`"" to ensure correct behavior in right-to-left locales"
+Warning,RtlHardcoded,res/layout/note_edit.xml,40,原始代码相同行（需结合上下文）,"Consider adding `android:layout_marginEnd=""8dip""` to better support right-to-left layouts"
+Warning,RtlHardcoded,res/layout/note_edit.xml,55,原始代码相同行（需结合上下文）,"Consider adding `android:layout_marginStart=""2dip""` to better support right-to-left layouts"
+Warning,RtlHardcoded,res/layout/note_edit.xml,56,原始代码相同行（需结合上下文）,"Consider adding `android:layout_marginEnd=""8dip""` to better support right-to-left layouts"
+Warning,RtlHardcoded,res/layout/note_edit.xml,115,原始代码相同行（需结合上下文）,"Use ""`start`"" instead of ""`left`"" to ensure correct behavior in right-to-left locales"
+Warning,RtlHardcoded,res/layout/note_edit.xml,127,原始代码相同行（需结合上下文）,"Use ""`start`"" instead of ""`left`"" to ensure correct behavior in right-to-left locales"
+Warning,RtlHardcoded,res/layout/note_edit.xml,140,原始代码相同行（需结合上下文）,"Consider adding `android:layout_marginStart=""-10dip""` to better support right-to-left layouts"
+Warning,RtlHardcoded,res/layout/note_edit.xml,157,原始代码相同行（需结合上下文）,"Use ""`end`"" instead of ""`right`"" to ensure correct behavior in right-to-left locales"
+Warning,RtlHardcoded,res/layout/note_edit.xml,165,原始代码相同行（需结合上下文）,"Consider adding `android:layout_marginEnd=""8dip""` to better support right-to-left layouts"
+Warning,RtlHardcoded,res/layout/note_edit.xml,166,原始代码相同行（需结合上下文）,"Use ""`end`"" instead of ""`right`"" to ensure correct behavior in right-to-left locales"
+Warning,RtlHardcoded,res/layout/note_edit.xml,183,原始代码相同行（需结合上下文）,"Use ""`end`"" instead of ""`right`"" to ensure correct behavior in right-to-left locales"
+Warning,RtlHardcoded,res/layout/note_edit.xml,184,原始代码相同行（需结合上下文）,"Consider adding `android:layout_marginEnd=""5dip""` to better support right-to-left layouts"
+Warning,RtlHardcoded,res/layout/note_edit.xml,204,原始代码相同行（需结合上下文）,"Use ""`end`"" instead of ""`right`"" to ensure correct behavior in right-to-left locales"
+Warning,RtlHardcoded,res/layout/note_edit.xml,207,原始代码相同行（需结合上下文）,"Consider adding `android:layout_marginEnd=""3dip""` to better support right-to-left layouts"
+Warning,RtlHardcoded,res/layout/note_edit.xml,225,原始代码相同行（需结合上下文）,"Use ""`end`"" instead of ""`right`"" to ensure correct behavior in right-to-left locales"
+Warning,RtlHardcoded,res/layout/note_edit.xml,228,原始代码相同行（需结合上下文）,"Consider adding `android:layout_marginEnd=""2dip""` to better support right-to-left layouts"
+Warning,RtlHardcoded,res/layout/note_edit.xml,246,原始代码相同行（需结合上下文）,"Use ""`end`"" instead of ""`right`"" to ensure correct behavior in right-to-left locales"
+Warning,RtlHardcoded,res/layout/note_edit.xml,266,原始代码相同行（需结合上下文）,"Use ""`end`"" instead of ""`right`"" to ensure correct behavior in right-to-left locales"
+Warning,RtlHardcoded,res/layout/note_edit.xml,311,原始代码相同行（需结合上下文）,"Use ""`end`"" instead of ""`right`"" to ensure correct behavior in right-to-left locales"
+Warning,RtlHardcoded,res/layout/note_edit.xml,312,原始代码相同行（需结合上下文）,"Consider adding `android:layout_marginEnd=""6dip""` to better support right-to-left layouts"
+Warning,RtlHardcoded,res/layout/note_edit.xml,349,原始代码相同行（需结合上下文）,"Use ""`end`"" instead of ""`right`"" to ensure correct behavior in right-to-left locales"
+Warning,RtlHardcoded,res/layout/note_edit.xml,352,原始代码相同行（需结合上下文）,"Consider adding `android:layout_marginEnd=""6dip""` to better support right-to-left layouts"
+Warning,RtlHardcoded,res/layout/note_edit.xml,387,原始代码相同行（需结合上下文）,"Use ""`end`"" instead of ""`right`"" to ensure correct behavior in right-to-left locales"
+Warning,RtlHardcoded,res/layout/note_edit.xml,390,原始代码相同行（需结合上下文）,"Consider adding `android:layout_marginEnd=""6dip""` to better support right-to-left layouts"
+Warning,RtlHardcoded,res/layout/note_edit.xml,425,原始代码相同行（需结合上下文）,"Use ""`end`"" instead of ""`right`"" to ensure correct behavior in right-to-left locales"
+Warning,RtlHardcoded,res/layout/note_edit.xml,428,原始代码相同行（需结合上下文）,"Consider adding `android:layout_marginEnd=""6dip""` to better support right-to-left layouts"
+Warning,RtlHardcoded,res/layout/note_edit_list_item.xml,29,原始代码相同行（需结合上下文）,"Use ""`start`"" instead of ""`left`"" to ensure correct behavior in right-to-left locales"
+Warning,RtlHardcoded,res/layout/note_item.xml,96,原始代码相同行（需结合上下文）,"Use ""`end`"" instead of ""`right`"" to ensure correct behavior in right-to-left locales"
+Warning,RtlHardcoded,res/layout/note_list_dropdown_menu.xml,28,原始代码相同行（需结合上下文）,"Use ""`start`"" instead of ""`left`"" to ensure correct behavior in right-to-left locales"
