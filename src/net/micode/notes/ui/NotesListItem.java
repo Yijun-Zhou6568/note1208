@@ -30,8 +30,18 @@ import net.micode.notes.tool.DataUtils;
 import net.micode.notes.tool.ResourceParser.NoteItemBgResources;
 
 
+/**
+ * 便签列表中的一行视图。
+ * <p>
+ * 视图结构来自 {@code res/layout/note_item.xml}：标题、时间、提醒图标、多选框、
+ * 通话便签的联系人姓名。由 {@link NotesListAdapter#bindView} 在列表复用时调用
+ * {@link #bind} 重新填充内容，数据来自 {@link NoteItemData}（已把 Cursor 一行解析成对象）。
+ * <p>
+ * 注意：本类只负责显示，不处理点击和长按，交互由 {@code NotesListActivity} 统一处理。
+ */
 public class NotesListItem extends LinearLayout {
     private ImageView mAlert;
+    private ImageView mCompleted;
     private TextView mTitle;
     private TextView mTime;
     private TextView mCallName;
@@ -42,6 +52,7 @@ public class NotesListItem extends LinearLayout {
         super(context);
         inflate(context, R.layout.note_item, this);
         mAlert = (ImageView) findViewById(R.id.iv_alert_icon);
+        mCompleted = (ImageView) findViewById(R.id.iv_completed_icon);
         mTitle = (TextView) findViewById(R.id.tv_title);
         mTime = (TextView) findViewById(R.id.tv_time);
         mCallName = (TextView) findViewById(R.id.tv_name);
@@ -55,6 +66,9 @@ public class NotesListItem extends LinearLayout {
         } else {
             mCheckBox.setVisibility(View.GONE);
         }
+        // D：完成的便签在标题左侧显示绿色对勾，文件夹/系统目录不显示
+        boolean completed = data.getType() == Notes.TYPE_NOTE && data.isCompleted();
+        mCompleted.setVisibility(completed ? View.VISIBLE : View.GONE);
 
         mItemData = data;
         if (data.getId() == Notes.ID_CALL_RECORD_FOLDER) {
@@ -99,6 +113,11 @@ public class NotesListItem extends LinearLayout {
         setBackground(data);
     }
 
+    /**
+     * 根据便签在列表中的位置选择背景九宫格资源，保证圆角和分隔线在视觉上连续：
+     * 单条 / 最后一条 / 第一条 / 紧跟文件夹的第一条 / 中间普通条，各用不同 drawable；
+     * 文件夹另用一套背景。
+     */
     private void setBackground(NoteItemData data) {
         int id = data.getBgColorId();
         if (data.getType() == Notes.TYPE_NOTE) {

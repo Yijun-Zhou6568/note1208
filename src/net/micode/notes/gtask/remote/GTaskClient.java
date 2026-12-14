@@ -61,6 +61,19 @@ import java.util.zip.Inflater;
 import java.util.zip.InflaterInputStream;
 
 
+/**
+ * Google Tasks 远端接口的封装（单例）。
+ * <p>
+ * 这里没有公开 API，而是模拟网页版：先用 AccountManager 拿 authToken，
+ * 再请求 {@code https://mail.google.com/tasks/ig} 换取 cookie 和客户端版本号，
+ * 随后通过 GET 拉 JSON、POST 提交 JSON 操作。
+ * <p>
+ * 写操作不会立即发送，而是先放进 {@code mUpdateArray}，由
+ * {@link #commitUpdate()} 合成一次请求提交，减少网络往返。
+ * <p>
+ * 注意：该类依赖已废弃的 Apache HttpClient 与 Google Tasks 的私有接口，
+ * 该接口现已下线，同步功能实际上不可用，仅作为历史实现保留。
+ */
 public class GTaskClient {
     private static final String TAG = GTaskClient.class.getSimpleName();
 

@@ -24,6 +24,10 @@ import net.micode.notes.data.Notes;
 import net.micode.notes.tool.ResourceParser;
 
 
+/**
+ * 4x 尺寸的桌面便签组件：与 2x 的差别只有布局和背景资源，
+ * 刷新流程全部复用 {@link NoteWidgetProvider}。
+ */
 public class NoteWidgetProvider_4x extends NoteWidgetProvider {
     @Override
     public void onUpdate(Context context, AppWidgetManager appWidgetManager, int[] appWidgetIds) {

@@ -292,4 +292,31 @@ public class DataUtils {
         }
         return snippet;
     }
+
+    /**
+     * 设置便签的完成状态（D 的快捷手势功能）。
+     * <p>
+     * 只更新 is_completed 一列：
+     * 不修改 modified_date —— 否则列表按时间排序时，右滑会让便签跳到最前面；
+     * 不置 local_modified —— 该列是同步脏标记，置了会让同步任务把这条便签当成待推送更新。
+     *
+     * @param resolver  内容解析器
+     * @param noteId    便签 ID（只接受真实便签，忽略系统目录等负 id）
+     * @param completed true 已完成，false 未完成
+     * @return 是否真的更新了一行
+     */
+    public static boolean setNoteCompleted(ContentResolver resolver, long noteId, boolean completed) {
+        if (resolver == null || noteId <= 0) {
+            Log.e(TAG, "setNoteCompleted invalid args, noteId=" + noteId);
+            return false;
+        }
+        ContentValues values = new ContentValues();
+        values.put(NoteColumns.IS_COMPLETED, completed ? 1 : 0);
+        int rows = resolver.update(ContentUris.withAppendedId(Notes.CONTENT_NOTE_URI, noteId),
+                values, null, null);
+        if (rows <= 0) {
+            Log.w(TAG, "setNoteCompleted no row updated, noteId=" + noteId);
+        }
+        return rows > 0;
+    }
 }

@@ -48,6 +48,22 @@ import java.util.Iterator;
 import java.util.Map;
 
 
+/**
+ * 同步总调度器（单例）。
+ * <p>
+ * 一次同步分四步：登录远端 → {@link #initGTaskList()} 把远端列表/任务读进内存
+ * （gid 为键的哈希表）→ {@link #syncFolder()} 与 {@link #syncContent()} 做双向比对
+ * 并落库 → {@link #refreshLocalSyncId()} 回写 SYNC_ID。
+ * <p>
+ * 关键数据结构：
+ * <ul>
+ * <li>{@code mGTaskHashMap}：远端 gid → Node，用来判断"本地有/远端有"；</li>
+ * <li>{@code mMetaHashMap}：gid → MetaData，保存本地与远端的对应关系；</li>
+ * <li>{@code mGidToNid}/{@code mNidToGid}：两张方向相反的映射表，处理父子关系用；</li>
+ * <li>{@code mLocalDeleteIdMap}：本轮要真正从本地删除的 id，最后统一批删。</li>
+ * </ul>
+ * 全部状态在 finally 里清空，{@code mSyncing} 防止并发同步。
+ */
 public class GTaskManager {
     private static final String TAG = GTaskManager.class.getSimpleName();
 
@@ -111,6 +127,11 @@ public class GTaskManager {
         mActivity = activity;
     }
 
+    /**
+     * 一次完整同步的入口，同步执行（调用方在 AsyncTask 的后台线程里调）。
+     * 返回值是 STATE_* 常量；异常统一转换成网络错误/内部错误，
+     * 无论成功失败都会在 finally 里清空所有中间映射并复位 mSyncing。
+     */
     public int sync(Context context, GTaskASyncTask asyncTask) {
         if (mSyncing) {
             Log.d(TAG, "Sync is in progress");
@@ -168,6 +189,11 @@ public class GTaskManager {
         return mCancelled ? STATE_SYNC_CANCELLED : STATE_SUCCESS;
     }
 
+    /**
+     * 把远端所有列表和任务读进内存：先找/建隐藏的 meta 列表，再把名字带
+     * MIUI 前缀的列表当作文件夹，逐个拉取里面的 task 并建立 gid→Node 映射。
+     * 远端 JSON 解析失败统一转成 ActionFailureException。
+     */
     private void initGTaskList() throws NetworkFailureException {
         if (mCancelled)
             return;
@@ -247,6 +273,18 @@ public class GTaskManager {
         }
     }
 
+    /**
+     * 便签内容同步。处理顺序有讲究：
+     * <ol>
+     * <li>先处理回收站里的记录 —— 本地已删的，要同步删远端；</li>
+     * <li>再同步文件夹结构；</li>
+     * <li>然后逐条比对本地便签：远端没有 → 新增到远端；本地没有 gid → 新增到本地；
+     * 有 gid 但远端没有 → 远端已删，本地跟着删；否则按 {@code getSyncAction} 更新；</li>
+     * <li>最后剩下的 Node 都是"远端有、本地没有"，补到本地；</li>
+     * <li>统一批删本地待删的 id，提交远端操作，并回写 SYNC_ID。</li>
+     * </ol>
+     * 每一步前后都检查 {@code mCancelled}，允许中途取消。
+     */
     private void syncContent() throws NetworkFailureException {
         int syncType;
         Cursor c = null;
@@ -351,6 +389,10 @@ public class GTaskManager {
 
     }
 
+    /**
+     * 同步文件夹结构：依次处理根目录、通话记录文件夹、本地已有文件夹、以及
+     * "远端有但本地没有"的文件夹。系统目录只更新远端名称，不改本地。
+     */
     private void syncFolder() throws NetworkFailureException {
         Cursor c = null;
         String gid;
@@ -476,6 +518,12 @@ public class GTaskManager {
             GTaskClient.getInstance().commitUpdate();
     }
 
+    /**
+     * 根据同步动作类型分发到具体的本地/远端操作。
+     * <p>
+     * 已知缺陷：{@code SYNC_ACTION_UPDATE_CONFLICT} 直接按"本地覆盖远端"处理，
+     * 两端同时修改时会丢掉远端的改动（原注释也承认合并才是更好的做法）。
+     */
     private void doContentSync(int syncType, Node node, Cursor c) throws NetworkFailureException {
         if (mCancelled) {
             return;
@@ -746,6 +794,11 @@ public class GTaskManager {
         }
     }
 
+    /**
+     * 同步结束后重新拉一次远端列表，把每条本地便签的 SYNC_ID 更新成远端的
+     * 最后修改时间，作为下次判断"是否被远端改动过"的依据。
+     * 若有本地记录找不到对应 gid，说明同步过程有遗漏，直接抛异常。
+     */
     private void refreshLocalSyncId() throws NetworkFailureException {
         if (mCancelled) {
             return;

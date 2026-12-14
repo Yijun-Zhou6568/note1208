@@ -25,6 +25,13 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 
+/**
+ * 同步用的"旁路元数据"，本身也是一条 Task，但不属于任何用户可见的文件夹。
+ * <p>
+ * 它把远端 gid 与本地便签内容一起存进 notes 字段，用来在同名/重复数据的情况下
+ * 仍能找回"这条远端记录对应哪条本地便签"。所有同步逻辑都放在 {@code GTaskManager}，
+ * 所以这里的本地 JSON 转换方法被故意实现成抛异常，防止被误调用。
+ */
 public class MetaData extends Task {
     private final static String TAG = MetaData.class.getSimpleName();
 

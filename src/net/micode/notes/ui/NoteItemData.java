@@ -26,6 +26,15 @@ import net.micode.notes.data.Notes.NoteColumns;
 import net.micode.notes.tool.DataUtils;
 
 
+/**
+ * 便签列表一行的数据对象。
+ * <p>
+ * 在 {@link NotesListAdapter#bindView} 中由 Cursor 构造：一次性读出投影里的全部字段，
+ * 避免在渲染时反复按下标取值而出错。除了字段值，还记录本行在列表中的位置特征
+ * （是否第一条/最后一条/唯一一条/紧跟文件夹），供 {@link NotesListItem} 选择背景。
+ * <p>
+ * 通话记录文件夹下的便签会额外查询电话号码和联系人姓名。
+ */
 public class NoteItemData {
     static final String [] PROJECTION = new String [] {
         NoteColumns.ID,
@@ -40,6 +49,7 @@ public class NoteItemData {
         NoteColumns.TYPE,
         NoteColumns.WIDGET_ID,
         NoteColumns.WIDGET_TYPE,
+        NoteColumns.IS_COMPLETED,
     };
 
     private static final int ID_COLUMN                    = 0;
@@ -54,6 +64,7 @@ public class NoteItemData {
     private static final int TYPE_COLUMN                  = 9;
     private static final int WIDGET_ID_COLUMN             = 10;
     private static final int WIDGET_TYPE_COLUMN           = 11;
+    private static final int IS_COMPLETED_COLUMN          = 12;
 
     private long mId;
     private long mAlertDate;
@@ -67,6 +78,7 @@ public class NoteItemData {
     private int mType;
     private int mWidgetId;
     private int mWidgetType;
+    private int mCompleted;
     private String mName;
     private String mPhoneNumber;
 
@@ -91,6 +103,7 @@ public class NoteItemData {
         mType = cursor.getInt(TYPE_COLUMN);
         mWidgetId = cursor.getInt(WIDGET_ID_COLUMN);
         mWidgetType = cursor.getInt(WIDGET_TYPE_COLUMN);
+        mCompleted = cursor.getInt(IS_COMPLETED_COLUMN);
 
         mPhoneNumber = "";
         if (mParentId == Notes.ID_CALL_RECORD_FOLDER) {
@@ -109,6 +122,11 @@ public class NoteItemData {
         checkPostion(cursor);
     }
 
+    /**
+     * 判断本行在列表中的位置特征。为了看"上一行是不是文件夹"，这里会把**共享的**
+     * cursor 先移到前一行再移回来；如果调用方在遍历同一个 cursor，就会互相干扰。
+     * 移回失败时直接抛 IllegalStateException，没有附带任何上下文信息。
+     */
     private void checkPostion(Cursor cursor) {
         mIsLastItem = cursor.isLast() ? true : false;
         mIsFirstItem = cursor.isFirst() ? true : false;
@@ -212,6 +230,14 @@ public class NoteItemData {
 
     public boolean hasAlert() {
         return (mAlertDate > 0);
+    }
+
+    /**
+     * 便签是否已完成（D 的快捷手势功能）。
+     * 只有便签有该状态，文件夹/系统目录的值恒为 0。
+     */
+    public boolean isCompleted() {
+        return mCompleted != 0;
     }
 
     public boolean isCallRecord() {

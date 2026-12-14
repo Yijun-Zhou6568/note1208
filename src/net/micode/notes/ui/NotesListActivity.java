@@ -78,6 +78,18 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.util.HashSet;
 
+/**
+ * 便签列表主界面（应用入口）。
+ * <p>
+ * 负责：异步查询便签、列表渲染、点击进入文件夹或编辑页、长按进入多选、
+ * 批量删除/移动、导入导出备份、以及标题栏与"新建便签"按钮。
+ * <p>
+ * 列表数据通过 {@link BackgroundQueryHandler}（AsyncQueryHandler）查询，
+ * 查询结果交给 {@link NotesListAdapter}；单个列表项由 {@link NotesListItem} 渲染，
+ * 数据对象是 {@link NoteItemData}。
+ * <p>
+ * 本文只补充了触摸相关部分（点击、长按、新建按钮的透明区域转发）的注释。
+ */
 public class NotesListActivity extends Activity implements OnClickListener, OnItemLongClickListener {
     private static final int FOLDER_NOTE_LIST_QUERY_TOKEN = 0;
 
@@ -220,6 +232,14 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
         mNotesListView.setOnItemLongClickListener(this);
         mNotesListAdapter = new NotesListAdapter(this);
         mNotesListView.setAdapter(mNotesListAdapter);
+        // D：注册列表项左右滑动（详见 SwipeListView）
+        if (mNotesListView instanceof SwipeListView) {
+            ((SwipeListView) mNotesListView).setOnItemSwipeListener(new SwipeListView.OnItemSwipeListener() {
+                public void onItemSwiped(int position, boolean toLeft) {
+                    onNoteSwiped(position, toLeft);
+                }
+            });
+        }
         mAddNewNote = (Button) findViewById(R.id.btn_new_note);
         mAddNewNote.setOnClickListener(this);
         mAddNewNote.setOnTouchListener(new NewNoteOnTouchListener());
@@ -229,6 +249,103 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
         mTitleBar = (TextView) findViewById(R.id.tv_title_bar);
         mState = ListEditState.NOTE_LIST;
         mModeCallBack = new ModeCallback();
+    }
+
+    /**
+     * 处理列表项的左右滑动。
+     * <p>
+     * 关键：按便签 ID 定位操作对象，不使用"当前列表第几行"，
+     * 因此搜索结果、文件夹内的列表里滑动也能命中正确的那条便签。
+     * <p>
+     * 当前实现：左滑弹删除确认；右滑切换完成状态（is_completed）。
+     *
+     * @param position 列表位置（含 header 偏移）
+     * @param toLeft   true 向左滑，false 向右滑
+     */
+    private void onNoteSwiped(int position, boolean toLeft) {
+        if (mNotesListAdapter.isInChoiceMode()) {
+            return;
+        }
+        int adapterPosition = position - mNotesListView.getHeaderViewsCount();
+        if (adapterPosition < 0 || adapterPosition >= mNotesListAdapter.getCount()) {
+            return;
+        }
+        Cursor cursor = (Cursor) mNotesListAdapter.getItem(adapterPosition);
+        if (cursor == null) {
+            Log.e(TAG, "Invalid cursor when swiping");
+            return;
+        }
+        NoteItemData item = new NoteItemData(this, cursor);
+        // 只有便签响应手势，文件夹和系统目录忽略
+        if (item.getType() != Notes.TYPE_NOTE) {
+            return;
+        }
+        if (toLeft) {
+            showDeleteNoteDialog(item);
+        } else {
+            toggleNoteCompleted(item);
+        }
+    }
+
+    /**
+     * 右滑切换完成状态：已完成 → 未完成，未完成 → 已完成。
+     * 只更新数据库的 is_completed 一列，列表通过 ContentProvider 的
+     * notifyChange 自动重新查询并刷新；不修改 modified_date，所以列表顺序不变。
+     */
+    private void toggleNoteCompleted(final NoteItemData item) {
+        boolean target = !item.isCompleted();
+        if (!DataUtils.setNoteCompleted(mContentResolver, item.getId(), target)) {
+            Log.e(TAG, "Toggle note completed failed, id=" + item.getId());
+        }
+    }
+
+    /**
+     * 左滑后的删除确认框。取消不做任何修改，确认才真正删除。
+     * 标题/文案沿用已有字符串资源，不新增资源。
+     */
+    private void showDeleteNoteDialog(final NoteItemData item) {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle(R.string.alert_title_delete);
+        builder.setIcon(android.R.drawable.ic_dialog_alert);
+        builder.setMessage(R.string.alert_message_delete_note);
+        builder.setPositiveButton(android.R.string.ok, new DialogInterface.OnClickListener() {
+            public void onClick(DialogInterface dialog, int which) {
+                deleteNote(item);
+            }
+        });
+        builder.setNegativeButton(android.R.string.cancel, null);
+        builder.show();
+    }
+
+    /**
+     * 删除单条便签，行为与列表多选的批量删除保持一致：
+     * 非同步模式直接删除；同步模式移动到回收站（避免下次同步又拉回来）。
+     * 删除完成后如果该便签绑定了桌面组件，通知组件刷新。
+     */
+    private void deleteNote(final NoteItemData item) {
+        final int widgetId = item.getWidgetId();
+        final int widgetType = item.getWidgetType();
+        new AsyncTask<Void, Void, Boolean>() {
+            protected Boolean doInBackground(Void... unused) {
+                HashSet<Long> ids = new HashSet<Long>();
+                ids.add(item.getId());
+                if (!isSyncMode()) {
+                    return DataUtils.batchDeleteNotes(mContentResolver, ids);
+                }
+                return DataUtils.batchMoveToFolder(mContentResolver, ids, Notes.ID_TRASH_FOLER);
+            }
+
+            @Override
+            protected void onPostExecute(Boolean result) {
+                if (result == null || !result) {
+                    Log.e(TAG, "Delete note error, id=" + item.getId());
+                }
+                if (widgetId != AppWidgetManager.INVALID_APPWIDGET_ID
+                        && widgetType != Notes.TYPE_WIDGET_INVALIDE) {
+                    updateWidget(widgetId, widgetType);
+                }
+            }
+        }.execute();
     }
 
     private class ModeCallback implements ListView.MultiChoiceModeListener, OnMenuItemClickListener {
@@ -348,6 +465,14 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
 
     private class NewNoteOnTouchListener implements OnTouchListener {
 
+        /**
+         * "新建便签"按钮有一块透明区域盖在列表上，直接点会点到按钮而不是列表。
+         * 这里用几何判断（y &lt; -0.12x + 94，单位像素）把落在最后一行可见列表项上的
+         * 触摸事件转发给 ListView，让用户以为点的是列表。
+         * <p>
+         * 注意：公式是硬编码的，与当前按钮背景图强相关；换背景或换分辨率就可能失效，
+         * 原作者也标了 HACKME。
+         */
         public boolean onTouch(View v, MotionEvent event) {
             switch (event.getAction()) {
                 case MotionEvent.ACTION_DOWN: {
@@ -878,6 +1003,11 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
 
     private class OnListItemClickListener implements OnItemClickListener {
 
+        /**
+         * 列表项点击：
+         * 多选模式下切换选中状态（position 要减去 header 数量才对得上 adapter）；
+         * 普通模式下文件夹进下一级，便签进编辑页。
+         */
         public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
             if (view instanceof NotesListItem) {
                 NoteItemData item = ((NotesListItem) view).getItemData();
@@ -935,6 +1065,14 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
                 NoteColumns.MODIFIED_DATE + " DESC");
     }
 
+    /**
+     * 长按列表项：
+     * 便签 → 进入多选（ActionMode），并立刻选中当前项；
+     * 文件夹 → 挂上文件夹专用的上下文菜单（重命名/查看/删除）。
+     * <p>
+     * 注意：文件夹分支是在这里临时 setOnCreateContextMenuListener，并返回 false
+     * 让 ListView 继续处理长按；菜单是否真的弹出依赖后续分发，容易和多选互相干扰。
+     */
     public boolean onItemLongClick(AdapterView<?> parent, View view, int position, long id) {
         if (view instanceof NotesListItem) {
             mFocusNoteDataItem = ((NotesListItem) view).getItemData();
