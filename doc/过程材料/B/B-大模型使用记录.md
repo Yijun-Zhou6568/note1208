@@ -1,6 +1,6 @@
 # B 大模型使用记录
 
-> 分支：member-b-richtext，origin 已推送至 `90915d0`，后续整理提交留在本地。
+> 分支：member-b-richtext。
 >
 > 范围：按富文本功能的实现顺序排列；结论均以当前代码为准（`RichTextUtils.java`、`NoteEditActivity.java`、`Notes.java`、`WorkingNote.java` 等），运行效果以模拟器与单测结果为据。
 
@@ -38,8 +38,3 @@
 | 选区内有交集即视为“已应用”，点击整体清除 | 混合选区点一次会把没有格式的部分也“清”一遍，用户预期是补齐 |
 | 每次 `TextWatcher` 回调都写 `data5` | 输入过程中反复序列化与写库，且 `data5` 为空串时无意义，收益为零 |
 | 用 `SpannableString` 直接覆盖 `setText` | 会丢失光标位置与撤销栈，改用 `SpannableStringBuilder` 承载并逐区间 `setSpan` |
-
-## 4. 汇总时需核对
-
-- 本记录与主报告「大模型辅助开发」章节的口径一致（工具名称、条目数量、采纳与未采纳的分类）。
-- 第 12 条涉及公共文件，若 A 在 develop 另做实现，此处需改写归属。
