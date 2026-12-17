@@ -116,6 +116,11 @@ public class NoteEditText extends EditText {
      * 避免默认光标落点与手指位置有偏差。
      */
     @Override
+    public boolean performClick() {
+        return super.performClick();
+    }
+
+    @Override
     public boolean onTouchEvent(MotionEvent event) {
         switch (event.getAction()) {
             case MotionEvent.ACTION_DOWN:
@@ -135,7 +140,9 @@ public class NoteEditText extends EditText {
                 break;
         }
 
-        return super.onTouchEvent(event);
+        boolean handled = super.onTouchEvent(event);
+        if (!handled && event.getAction() == MotionEvent.ACTION_UP) return performClick();
+        return handled;
     }
 
     /**

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="net.micode.notes.tool.RichTextUtilsTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-17T12:51:51.937Z" hostname="DESKTOP-UAJQSRL" time="2.813">
+  <properties/>
+  <testcase name="mixedSelectionFillsAndThenRemoves" classname="net.micode.notes.tool.RichTextUtilsTest" time="2.433"/>
+  <testcase name="emptyOrInvalidSelectionDoesNothing" classname="net.micode.notes.tool.RichTextUtilsTest" time="0.063"/>
+  <testcase name="invalidRangesIgnoredWithoutDroppingValidOnes" classname="net.micode.notes.tool.RichTextUtilsTest" time="0.056"/>
+  <testcase name="partialRemovalKeepsBothSides" classname="net.micode.notes.tool.RichTextUtilsTest" time="0.041"/>
+  <testcase name="legacyAndMalformedMetadataKeepBody" classname="net.micode.notes.tool.RichTextUtilsTest" time="0.029"/>
+  <testcase name="fourFormatsToggleIndependently" classname="net.micode.notes.tool.RichTextUtilsTest" time="0.028"/>
+  <testcase name="insertAndDeleteUpdateSavedRanges" classname="net.micode.notes.tool.RichTextUtilsTest" time="0.044"/>
+  <testcase name="overlappingFormatsRoundTripWithoutChangingLiteralText" classname="net.micode.notes.tool.RichTextUtilsTest" time="0.04"/>
+  <testcase name="combinedStyleKeepsItalicWhenBoldRemoved" classname="net.micode.notes.tool.RichTextUtilsTest" time="0.047"/>
+  <testcase name="highlightIsNotPersisted" classname="net.micode.notes.tool.RichTextUtilsTest" time="0.031"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

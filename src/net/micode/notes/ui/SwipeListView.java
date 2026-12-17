@@ -80,6 +80,13 @@ public class SwipeListView extends ListView {
         mMinSwipeDistance = (int) (context.getResources().getDisplayMetrics().density * 48);
     }
 
+    public void performItemAction(android.view.View row, boolean delete) {
+        int position = getPositionForView(row);
+        if (position != INVALID_POSITION && mSwipeListener != null) {
+            mSwipeListener.onItemSwiped(position, delete);
+        }
+    }
+
     public void setOnItemSwipeListener(OnItemSwipeListener listener) {
         mSwipeListener = listener;
     }
@@ -88,6 +95,11 @@ public class SwipeListView extends ListView {
      * 手势状态机：DOWN 记录起点和命中项；MOVE 判定是否进入滑动；
      * UP 上报方向；CANCEL 复位。未进入滑动的事件一律交给父类。
      */
+    @Override
+    public boolean performClick() {
+        return super.performClick();
+    }
+
     @Override
     public boolean onTouchEvent(MotionEvent ev) {
         switch (ev.getActionMasked()) {
@@ -136,6 +148,8 @@ public class SwipeListView extends ListView {
             default:
                 break;
         }
-        return super.onTouchEvent(ev);
+        boolean handled = super.onTouchEvent(ev);
+        if (!handled && ev.getAction() == MotionEvent.ACTION_UP) return performClick();
+        return handled;
     }
 }

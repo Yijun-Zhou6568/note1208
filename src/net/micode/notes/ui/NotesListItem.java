@@ -78,12 +78,41 @@ public class NotesListItem extends LinearLayout {
         mTag.setText(hasTag ? context.getString(R.string.tag_current, data.getTagName()) : "");
         mTag.setVisibility(hasTag ? View.VISIBLE : View.GONE);
         mItemData = data;
+        if (android.os.Build.VERSION.SDK_INT >= 21) {
+            setAccessibilityDelegate(new View.AccessibilityDelegate() {
+                @Override
+                public void onInitializeAccessibilityNodeInfo(View host,
+                        android.view.accessibility.AccessibilityNodeInfo info) {
+                    super.onInitializeAccessibilityNodeInfo(host, info);
+                    if (mItemData.getType() == Notes.TYPE_NOTE && !choiceMode) {
+                        info.addAction(new android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction(
+                                R.id.accessibility_toggle_completed, context.getString(R.string.accessibility_toggle_completed)));
+                        info.addAction(new android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction(
+                                R.id.accessibility_delete_note, context.getString(R.string.menu_delete)));
+                    }
+                }
+
+                @Override
+                public boolean performAccessibilityAction(View host, int action, android.os.Bundle args) {
+                    if (mItemData.getType() == Notes.TYPE_NOTE && !choiceMode
+                            && (action == R.id.accessibility_toggle_completed || action == R.id.accessibility_delete_note)) {
+                        View parent = (View) getParent();
+                        if (parent instanceof SwipeListView) {
+                            ((SwipeListView) parent).performItemAction(NotesListItem.this,
+                                    action == R.id.accessibility_delete_note);
+                            return true;
+                        }
+                    }
+                    return super.performAccessibilityAction(host, action, args);
+                }
+            });
+        }
         if (data.getId() == Notes.ID_CALL_RECORD_FOLDER) {
             mCallName.setVisibility(View.GONE);
             mAlert.setVisibility(View.VISIBLE);
             mTitle.setTextAppearance(context, R.style.TextAppearancePrimaryItem);
-            mTitle.setText(context.getString(R.string.call_record_folder_name)
-                    + context.getString(R.string.format_folder_files_count, data.getNotesCount()));
+            mTitle.setText(context.getString(R.string.folder_title_with_count,
+                    context.getString(R.string.call_record_folder_name), data.getNotesCount()));
             mAlert.setImageResource(R.drawable.call_record);
         } else if (data.getParentId() == Notes.ID_CALL_RECORD_FOLDER) {
             mCallName.setVisibility(View.VISIBLE);
@@ -101,9 +130,8 @@ public class NotesListItem extends LinearLayout {
             mTitle.setTextAppearance(context, R.style.TextAppearancePrimaryItem);
 
             if (data.getType() == Notes.TYPE_FOLDER) {
-                mTitle.setText(data.getSnippet()
-                        + context.getString(R.string.format_folder_files_count,
-                                data.getNotesCount()));
+                mTitle.setText(context.getString(R.string.folder_title_with_count,
+                        data.getSnippet(), data.getNotesCount()));
                 mAlert.setVisibility(View.GONE);
             } else {
                 mTitle.setText(DataUtils.getFormattedSnippet(data.getSnippet()));

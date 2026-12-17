@@ -1,0 +1,45 @@
+PASS null keyword normalization
+PASS blank root preserves folders
+PASS case and cross-folder scope
+PASS Chinese body
+PASS no matches
+PASS literal percent
+PASS literal underscore
+PASS literal backslash
+PASS literal quote
+PASS SQL injection text
+PASS keyword AND tag
+PASS clear keyword keeps tag
+PASS tag predicate OR stays scoped
+PASS subfolder keyword
+PASS subfolder clear
+PASS subfolder tag AND keyword
+PASS checklist markers hidden
+PASS literal HTML not stripped
+PASS edited body refreshed
+PASS UI realtime input
+PASS UI ASCII case
+PASS UI literal percent
+PASS UI literal underscore
+PASS UI quote
+PASS UI no result count
+PASS UI empty message visible
+PASS UI rapid input latest wins
+PASS UI clear restores list
+PASS UI predicate AND keyword
+PASS UI cancel predicate preserves keyword
+PASS UI observer re-applies filter
+PASS UI filtered result stable ID
+PASS UI opens filtered note
+PASS UI edit save return refilters
+PASS UI edit persisted via trigger
+PASS UI activity recreation
+PASS UI keyword restored
+PASS UI restored result filtered
+PASS batch search returns the two intended notes
+PASS move after refresh preserves both original IDs and excludes the new match
+PASS delete search returns the two intended notes
+PASS cancel after refresh leaves all records intact
+PASS delete after refresh applies to the original IDs only
+Passed: 43
+

@@ -79,9 +79,9 @@ public class GTaskManager {
 
     private static GTaskManager mInstance = null;
 
-    private Activity mActivity;
+    private java.lang.ref.WeakReference<Activity> mActivity = new java.lang.ref.WeakReference<>(null);
 
-    private Context mContext;
+    private android.app.Application mApplication;
 
     private ContentResolver mContentResolver;
 
@@ -124,7 +124,7 @@ public class GTaskManager {
 
     public synchronized void setActivityContext(Activity activity) {
         // used for getting authtoken
-        mActivity = activity;
+        mActivity = new java.lang.ref.WeakReference<>(activity);
     }
 
     /**
@@ -137,8 +137,8 @@ public class GTaskManager {
             Log.d(TAG, "Sync is in progress");
             return STATE_SYNC_IN_PROGRESS;
         }
-        mContext = context;
-        mContentResolver = mContext.getContentResolver();
+        mApplication = (android.app.Application) context.getApplicationContext();
+        mContentResolver = mApplication.getContentResolver();
         mSyncing = true;
         mCancelled = false;
         mGTaskListHashMap.clear();
@@ -154,17 +154,18 @@ public class GTaskManager {
 
             // login google task
             if (!mCancelled) {
-                if (!client.login(mActivity)) {
+                Activity activity = mActivity.get();
+                if (activity == null || activity.isFinishing() || !client.login(activity)) {
                     throw new NetworkFailureException("login google task failed");
                 }
             }
 
             // get the task list from google
-            asyncTask.publishProgess(mContext.getString(R.string.sync_progress_init_list));
+            asyncTask.publishProgess(mApplication.getString(R.string.sync_progress_init_list));
             initGTaskList();
 
             // do content sync work
-            asyncTask.publishProgess(mContext.getString(R.string.sync_progress_syncing));
+            asyncTask.publishProgess(mApplication.getString(R.string.sync_progress_syncing));
             syncContent();
         } catch (NetworkFailureException e) {
             Log.e(TAG, e.toString());
@@ -579,17 +580,17 @@ public class GTaskManager {
         if (node instanceof TaskList) {
             if (node.getName().equals(
                     GTaskStringUtils.MIUI_FOLDER_PREFFIX + GTaskStringUtils.FOLDER_DEFAULT)) {
-                sqlNote = new SqlNote(mContext, Notes.ID_ROOT_FOLDER);
+                sqlNote = new SqlNote(mApplication, Notes.ID_ROOT_FOLDER);
             } else if (node.getName().equals(
                     GTaskStringUtils.MIUI_FOLDER_PREFFIX + GTaskStringUtils.FOLDER_CALL_NOTE)) {
-                sqlNote = new SqlNote(mContext, Notes.ID_CALL_RECORD_FOLDER);
+                sqlNote = new SqlNote(mApplication, Notes.ID_CALL_RECORD_FOLDER);
             } else {
-                sqlNote = new SqlNote(mContext);
+                sqlNote = new SqlNote(mApplication);
                 sqlNote.setContent(node.getLocalJSONFromContent());
                 sqlNote.setParentId(Notes.ID_ROOT_FOLDER);
             }
         } else {
-            sqlNote = new SqlNote(mContext);
+            sqlNote = new SqlNote(mApplication);
             JSONObject js = node.getLocalJSONFromContent();
             try {
                 if (js.has(GTaskStringUtils.META_HEAD_NOTE)) {
@@ -651,11 +652,11 @@ public class GTaskManager {
 
         SqlNote sqlNote;
         // update the note locally
-        sqlNote = new SqlNote(mContext, c);
+        sqlNote = new SqlNote(mApplication, c);
         sqlNote.setContent(node.getLocalJSONFromContent());
 
         Long parentId = (node instanceof Task) ? mGidToNid.get(((Task) node).getParent().getGid())
-                : new Long(Notes.ID_ROOT_FOLDER);
+                : Long.valueOf(Notes.ID_ROOT_FOLDER);
         if (parentId == null) {
             Log.e(TAG, "cannot find task's parent id locally");
             throw new ActionFailureException("cannot update local node");
@@ -672,7 +673,7 @@ public class GTaskManager {
             return;
         }
 
-        SqlNote sqlNote = new SqlNote(mContext, c);
+        SqlNote sqlNote = new SqlNote(mApplication, c);
         Node n;
 
         // update remotely
@@ -745,7 +746,7 @@ public class GTaskManager {
             return;
         }
 
-        SqlNote sqlNote = new SqlNote(mContext, c);
+        SqlNote sqlNote = new SqlNote(mApplication, c);
 
         // update remotely
         node.setContentByLocalJSON(sqlNote.getContent());

@@ -487,7 +487,7 @@ public class NoteEditActivity extends Activity implements OnClickListener,
         } else if (sFontSizeBtnsMap.containsKey(id)) {
             findViewById(sFontSelectorSelectionMap.get(mFontSizeId)).setVisibility(View.GONE);
             mFontSizeId = sFontSizeBtnsMap.get(id);
-            mSharedPrefs.edit().putInt(PREFERENCE_FONT_SIZE, mFontSizeId).commit();
+            mSharedPrefs.edit().putInt(PREFERENCE_FONT_SIZE, mFontSizeId).apply();
             findViewById(sFontSelectorSelectionMap.get(mFontSizeId)).setVisibility(View.VISIBLE);
             if (mWorkingNote.getCheckListMode() == TextNote.MODE_CHECK_LIST) {
                 getWorkingText();
@@ -559,11 +559,11 @@ public class NoteEditActivity extends Activity implements OnClickListener,
             showTagPicker();
             return true;
         }
-        switch (item.getItemId()) {
-            case R.id.menu_new_note:
+        if (item.getItemId() == R.id.menu_new_note) {
                 createNewNote();
-                break;
-            case R.id.menu_delete:
+
+        }
+        else if (item.getItemId() == R.id.menu_delete) {
                 AlertDialog.Builder builder = new AlertDialog.Builder(this);
                 builder.setTitle(getString(R.string.alert_title_delete));
                 builder.setIcon(android.R.drawable.ic_dialog_alert);
@@ -577,12 +577,14 @@ public class NoteEditActivity extends Activity implements OnClickListener,
                         });
                 builder.setNegativeButton(android.R.string.cancel, null);
                 builder.show();
-                break;
-            case R.id.menu_font_size:
+
+        }
+        else if (item.getItemId() == R.id.menu_font_size) {
                 mFontSizeSelector.setVisibility(View.VISIBLE);
                 findViewById(sFontSelectorSelectionMap.get(mFontSizeId)).setVisibility(View.VISIBLE);
-                break;
-            case R.id.menu_list_mode:
+
+        }
+        else if (item.getItemId() == R.id.menu_list_mode) {
                 if (mWorkingNote.getCheckListMode() == 0
                         && !TextUtils.isEmpty(RichTextUtils.serialize(mNoteEditor.getText()))) {
                     new AlertDialog.Builder(this).setMessage(R.string.format_clear_for_list)
@@ -591,26 +593,28 @@ public class NoteEditActivity extends Activity implements OnClickListener,
                                     mWorkingNote.setCheckListMode(TextNote.MODE_CHECK_LIST);
                                 }
                             }).setNegativeButton(android.R.string.cancel, null).show();
-                    break;
+                    return true;
                 }
                 mWorkingNote.setCheckListMode(mWorkingNote.getCheckListMode() == 0 ?
                         TextNote.MODE_CHECK_LIST : 0);
-                break;
-            case R.id.menu_share:
+
+        }
+        else if (item.getItemId() == R.id.menu_share) {
                 getWorkingText();
                 sendTo(this, mWorkingNote.getContent());
-                break;
-            case R.id.menu_send_to_desktop:
+
+        }
+        else if (item.getItemId() == R.id.menu_send_to_desktop) {
                 sendToDesktop();
-                break;
-            case R.id.menu_alert:
+
+        }
+        else if (item.getItemId() == R.id.menu_alert) {
                 setReminder();
-                break;
-            case R.id.menu_delete_remind:
+
+        }
+        else if (item.getItemId() == R.id.menu_delete_remind) {
                 mWorkingNote.setAlertDate(0, false);
-                break;
-            default:
-                break;
+
         }
         return true;
     }
@@ -809,7 +813,7 @@ public class NoteEditActivity extends Activity implements OnClickListener,
         if (mWorkingNote.getNoteId() > 0) {
             Intent intent = new Intent(this, AlarmReceiver.class);
             intent.setData(ContentUris.withAppendedId(Notes.CONTENT_NOTE_URI, mWorkingNote.getNoteId()));
-            PendingIntent pendingIntent = PendingIntent.getBroadcast(this, 0, intent, 0);
+            PendingIntent pendingIntent = PendingIntent.getBroadcast(this, 0, intent, android.os.Build.VERSION.SDK_INT >= 23 ? PendingIntent.FLAG_IMMUTABLE : 0);
             AlarmManager alarmManager = ((AlarmManager) getSystemService(ALARM_SERVICE));
             showAlertHeader();
             if(!set) {
@@ -926,7 +930,7 @@ public class NoteEditActivity extends Activity implements OnClickListener,
 
     /** 构建清单模式的单行视图：复选框 + 输入框，按 √/□ 前缀还原勾选状态并设置删除线 */
     private View getListItem(String item, int index) {
-        View view = LayoutInflater.from(this).inflate(R.layout.note_edit_list_item, null);
+        View view = LayoutInflater.from(this).inflate(R.layout.note_edit_list_item, mEditTextList, false);
         final NoteEditText edit = (NoteEditText) view.findViewById(R.id.et_edit_text);
         edit.setTextAppearance(this, TextAppearanceResources.getTexAppearanceResource(mFontSizeId));
         CheckBox cb = ((CheckBox) view.findViewById(R.id.cb_edit_item));
@@ -1049,6 +1053,18 @@ public class NoteEditActivity extends Activity implements OnClickListener,
             Intent shortcutIntent = new Intent(this, NoteEditActivity.class);
             shortcutIntent.setAction(Intent.ACTION_VIEW);
             shortcutIntent.putExtra(Intent.EXTRA_UID, mWorkingNote.getNoteId());
+            if (android.os.Build.VERSION.SDK_INT >= 26) {
+                android.content.pm.ShortcutManager manager = getSystemService(android.content.pm.ShortcutManager.class);
+                if (manager != null && manager.isRequestPinShortcutSupported()) {
+                    android.content.pm.ShortcutInfo shortcut = new android.content.pm.ShortcutInfo.Builder(
+                            this, "note-" + mWorkingNote.getNoteId())
+                            .setShortLabel(makeShortcutIconTitle(mWorkingNote.getContent()))
+                            .setIcon(android.graphics.drawable.Icon.createWithResource(this, R.drawable.icon_app))
+                            .setIntent(shortcutIntent).build();
+                    manager.requestPinShortcut(shortcut, null);
+                }
+                return;
+            }
             sender.putExtra(Intent.EXTRA_SHORTCUT_INTENT, shortcutIntent);
             sender.putExtra(Intent.EXTRA_SHORTCUT_NAME,
                     makeShortcutIconTitle(mWorkingNote.getContent()));

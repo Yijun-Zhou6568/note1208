@@ -45,7 +45,7 @@ public class Contact {
 
     /**
      * 返回号码匹配到的联系人姓名；未匹配或读取结果异常时返回 null。
-     * 查询依赖系统通讯录的读取权限，此方法不负责申请权限或处理权限异常。
+     * 未获通讯录权限时返回 null，由调用者退回显示号码。
      */
     public static String getContact(Context context, String phoneNumber) {
         if(sContactCache == null) {
@@ -57,33 +57,26 @@ public class Contact {
             return sContactCache.get(phoneNumber);
         }
 
-        // 号码完整值通过 selectionArgs 绑定，最小匹配值用于筛选候选记录。
+        if (android.os.Build.VERSION.SDK_INT >= 23
+                && context.checkSelfPermission(android.Manifest.permission.READ_CONTACTS)
+                != android.content.pm.PackageManager.PERMISSION_GRANTED) return null;
         String selection = CALLER_ID_SELECTION.replace("+",
                 PhoneNumberUtils.toCallerIDMinMatch(phoneNumber));
-        Cursor cursor = context.getContentResolver().query(
-                Data.CONTENT_URI,
-                new String [] { Phone.DISPLAY_NAME },
-                selection,
-                new String[] { phoneNumber },
-                null);
-
-        // 有多条匹配记录时仅使用第一条的显示名称。
-        if (cursor != null && cursor.moveToFirst()) {
-            try {
+        Cursor cursor = null;
+        try {
+            cursor = context.getContentResolver().query(Data.CONTENT_URI,
+                    new String[]{Phone.DISPLAY_NAME}, selection, new String[]{phoneNumber}, null);
+            if (cursor != null && cursor.moveToFirst()) {
                 String name = cursor.getString(0);
                 sContactCache.put(phoneNumber, name);
                 return name;
-            } catch (IndexOutOfBoundsException e) {
-                Log.e(TAG, " Cursor get string error " + e.toString());
-                return null;
-            // 成功读取和读取异常都会在这里关闭游标。
-            } finally {
-                cursor.close();
             }
-        // 若返回非空游标但没有记录，此分支未关闭游标，需作为质量问题检查。
-        } else {
-            Log.d(TAG, "No contact matched with number:" + phoneNumber);
             return null;
+        } catch (SecurityException | IndexOutOfBoundsException e) {
+            Log.w(TAG, "Contact lookup unavailable", e);
+            return null;
+        } finally {
+            if (cursor != null) cursor.close();
         }
     }
 }

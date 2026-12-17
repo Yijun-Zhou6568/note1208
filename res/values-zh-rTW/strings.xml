@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-
+<?xml version='1.0' encoding='utf-8'?>
 <!-- Copyright (c) 2010-2011, The MiCode Open Source Community (www.micode.net)
 
      Licensed under the Apache License, Version 2.0 (the "License");
@@ -13,19 +12,14 @@
      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
      See the License for the specific language governing permissions and
      limitations under the License.
--->
-
-<resources xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+--><resources xmlns:android="http://schemas.android.com/apk/res/android" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="app_name">便簽</string>
     <string name="app_widget2x2">便簽2x2</string>
     <string name="app_widget4x4">便簽4x4</string>
     <string name="widget_havenot_content">沒有關聯內容，點擊新建便簽。</string>
     <string name="widget_under_visit_mode">訪客模式下，便籤內容不可見</string>
-    <string name="notelist_string_info">...</string>
+    <string name="notelist_string_info">…</string>
     <string name="notelist_menu_new">新建便簽</string>
-    <string name="delete_remind_time_message">成功刪除提醒</string>
-    <string name="set_remind_time_message">創建提醒</string>
     <string name="note_alert_expired">已過期</string>
     <string name="format_date_ymd">yyyyMMdd</string>
     <string name="format_datetime_mdhm">MM月dd日 kk:mm</string>
@@ -35,8 +29,7 @@
     <string name="note_link_email">發送郵件</string>
     <string name="note_link_web">浏覽網頁</string>
     <string name="note_link_other">打開地圖</string>
-    <string name="format_move_notes_to_folder">已將所選 %1$d 便籤移到 %2$s 文件夾</string>
-    <!-- note list string -->
+    <plurals name="format_move_notes_to_folder"><item quantity="other">已將所選 %1$d 便籤移到 %2$s 文件夾</item></plurals><!-- note list string -->
     <string name="menu_create_folder">新建文件夾</string>
     <string name="menu_export_text">導出文本</string>
     <string name="menu_sync">同步</string>
@@ -45,8 +38,7 @@
     <string name="menu_search">搜尋</string>
     <string name="menu_delete">刪除</string>
     <string name="menu_move">移動到文件夾</string>
-    <string name="menu_select_title">選中了 %d 項</string>
-    <string name="menu_select_none">沒有選中項，操作無效</string>
+    <plurals name="menu_select_title"><item quantity="other">選中了 %d 項</item></plurals><string name="menu_select_none">沒有選中項，操作無效</string>
     <string name="menu_select_all">全選</string>
     <string name="menu_deselect_all">取消全選</string>
     <string name="menu_font_size">文字大小</string>
@@ -68,8 +60,7 @@
     <string name="menu_move_parent_folder">上一級文件夾</string>
     <string name="info_note_enter_desktop">已添加到桌面</string>
     <string name="alert_title_delete">刪除</string>
-    <string name="alert_message_delete_notes">确认要刪除所選的 %d 條便籤嗎?</string>
-    <string name="alert_message_delete_note">确认要删除該條便籤嗎?</string>
+    <plurals name="alert_message_delete_notes"><item quantity="other">确认要刪除所選的 %d 條便籤嗎?</item></plurals><string name="alert_message_delete_note">确认要删除該條便籤嗎?</string>
     <string name="alert_message_delete_folder">確認刪除檔夾及所包含的便簽嗎？</string>
     <string name="error_sdcard_unmounted">SD卡被佔用，不能操作</string>
     <string name="error_sdcard_export">導出TXT時發生錯誤，請檢查SD卡</string>
@@ -80,7 +71,7 @@
     <string name="failed_sdcard_export">導出失敗</string>
     <string name="format_exported_file_location">已將文本文件(%1$s)導出至SD(%2$s)目錄</string>
     <!-- Sync -->
-    <string name="ticker_syncing">同步便簽...</string>
+    <string name="ticker_syncing">同步便簽…</string>
     <string name="ticker_success">同步成功</string>
     <string name="ticker_fail">同步失敗</string>
     <string name="ticker_cancel">同步已取消</string>
@@ -88,9 +79,9 @@
     <string name="error_sync_network">同步失敗，請檢查網絡和帳號設置</string>
     <string name="error_sync_internal">同步失敗，發生內部錯誤</string>
     <string name="error_sync_cancelled">同步已取消</string>
-    <string name="sync_progress_login">登陸%1$s...</string>
-    <string name="sync_progress_init_list">正在獲取服務器便籤列表...</string>
-    <string name="sync_progress_syncing">正在同步本地便籤...</string>
+    <string name="sync_progress_login">登陸%1$s…</string>
+    <string name="sync_progress_init_list">正在獲取服務器便籤列表…</string>
+    <string name="sync_progress_syncing">正在同步本地便籤…</string>
     <!-- Preferences -->
     <string name="preferences_title">設置</string>
     <string name="preferences_account_title">同步賬號</string>
@@ -110,18 +101,12 @@
     <string name="preferences_toast_success_set_accout">同步帳號已設置為%1$s</string>
     <string name="preferences_bg_random_appear_title">新建便籤背景顏色隨機</string>
 
-    <string name="button_delete">刪除</string>
     <string name="call_record_folder_name">通話便籤</string>
     <string name="hint_foler_name">請輸入名稱</string>
 
     <string name="search_label">正在搜索便籤</string>
     <string name="search_hint">搜索便籤</string>
     <string name="search_setting_description">便籤中的文字</string>
-    <string name="search">便籤</string>
     <string name="datetime_dialog_ok">設置</string>
     <string name="datetime_dialog_cancel">取消</string>
-    <plurals name="search_results_title">
-        <item quantity="other"><xliff:g id="NUMBER">%1$s</xliff:g> 條符合”<xliff:g id="SEARCH">%2$s</xliff:g>“的搜尋結果</item>
-    </plurals>
-
-</resources>
+    <string name="accessibility_color_selector">选择便签颜色</string><string name="accessibility_yellow">黄色</string><string name="accessibility_blue">蓝色</string><string name="accessibility_white">白色</string><string name="accessibility_green">绿色</string><string name="accessibility_red">红色</string><string name="accessibility_list_help">便签列表，可在便签操作中切换完成状态或删除</string><string name="accessibility_toggle_completed">切换完成状态</string></resources>
