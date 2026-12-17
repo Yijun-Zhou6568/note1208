@@ -46,7 +46,8 @@ public class GTaskASyncTask extends AsyncTask<Void, String, Integer> {
         void onComplete();
     }
 
-    private Context mContext;
+    private final Context mContext;
+    private final java.lang.ref.WeakReference<GTaskSyncService> mService;
 
     private NotificationManager mNotifiManager;
 
@@ -55,7 +56,8 @@ public class GTaskASyncTask extends AsyncTask<Void, String, Integer> {
     private OnCompleteListener mOnCompleteListener;
 
     public GTaskASyncTask(Context context, OnCompleteListener listener) {
-        mContext = context;
+        mContext = context.getApplicationContext();
+        mService = new java.lang.ref.WeakReference<>(context instanceof GTaskSyncService ? (GTaskSyncService) context : null);
         mOnCompleteListener = listener;
         mNotifiManager = (NotificationManager) mContext
                 .getSystemService(Context.NOTIFICATION_SERVICE);
@@ -83,11 +85,11 @@ public class GTaskASyncTask extends AsyncTask<Void, String, Integer> {
         PendingIntent pendingIntent;
         if (tickerId != R.string.ticker_success) {
             pendingIntent = PendingIntent.getActivity(mContext, 0, new Intent(mContext,
-                    NotesPreferenceActivity.class), 0);
+                    NotesPreferenceActivity.class), Build.VERSION.SDK_INT >= 23 ? PendingIntent.FLAG_IMMUTABLE : 0);
 
         } else {
             pendingIntent = PendingIntent.getActivity(mContext, 0, new Intent(mContext,
-                    NotesListActivity.class), 0);
+                    NotesListActivity.class), Build.VERSION.SDK_INT >= 23 ? PendingIntent.FLAG_IMMUTABLE : 0);
         }
         // Android 8 及以上需要通知渠道，低版本使用不带渠道参数的构造方法。
         String channelId = "notes_sync";
@@ -123,8 +125,9 @@ public class GTaskASyncTask extends AsyncTask<Void, String, Integer> {
     @Override
     protected void onProgressUpdate(String... progress) {
         showNotification(R.string.ticker_syncing, progress[0]);
-        if (mContext instanceof GTaskSyncService) {
-            ((GTaskSyncService) mContext).sendBroadcast(progress[0]);
+        GTaskSyncService service = mService.get();
+        if (service != null) {
+            service.sendBroadcast(progress[0]);
         }
     }
 

@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-
+<?xml version='1.0' encoding='utf-8'?>
 <!-- Copyright (c) 2010-2011, The MiCode Open Source Community (www.micode.net)
 
      Licensed under the Apache License, Version 2.0 (the "License");
@@ -13,25 +12,7 @@
      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
      See the License for the specific language governing permissions and
      limitations under the License.
--->
-
-<FrameLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="146dip"
-    android:layout_height="146dip">
-    <ImageView
-        android:id="@+id/widget_bg_image"
-        android:layout_width="fill_parent"
-        android:layout_height="fill_parent" />
-    <TextView
-        android:id="@+id/widget_text"
-        android:layout_width="fill_parent"
-        android:layout_height="fill_parent"
-        android:paddingTop="20dip"
-        android:paddingLeft="15dip"
-        android:paddingRight="15dip"
-        android:textSize="14sp"
-        android:textColor="#FF663300"
-        android:maxLines="6"
-        android:lineSpacingMultiplier="1.2" />
+--><FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="146dip" android:layout_height="146dip">
+    <ImageView android:id="@+id/widget_bg_image" android:layout_width="fill_parent" android:layout_height="fill_parent" android:contentDescription="@null"/>
+    <TextView android:id="@+id/widget_text" android:layout_width="fill_parent" android:layout_height="fill_parent" android:paddingTop="20dip" android:paddingLeft="15dip" android:paddingRight="15dip" android:textSize="14sp" android:textColor="#FF663300" android:maxLines="6" android:lineSpacingMultiplier="1.2" android:paddingStart="15dip" android:paddingEnd="15dip"/>
 </FrameLayout>

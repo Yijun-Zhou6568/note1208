@@ -1,4 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
     <application android:label="C search tests" />
+    <instrumentation android:name="net.micode.notes.QualityInstrumentation" android:targetPackage="net.micode.notes" />
 </manifest>

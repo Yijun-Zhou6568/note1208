@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-
+<?xml version='1.0' encoding='utf-8'?>
 <!-- Copyright (c) 2010-2011, The MiCode Open Source Community (www.micode.net)
 
      Licensed under the Apache License, Version 2.0 (the "License");
@@ -13,91 +12,23 @@
      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
      See the License for the specific language governing permissions and
      limitations under the License.
--->
+--><FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="fill_parent" android:layout_height="fill_parent" android:background="@drawable/list_background">
 
-<FrameLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="fill_parent"
-    android:layout_height="fill_parent"
-    android:background="@drawable/list_background">
+    <LinearLayout android:layout_width="fill_parent" android:layout_height="fill_parent" android:orientation="vertical">
 
-    <LinearLayout
-        android:layout_width="fill_parent"
-        android:layout_height="fill_parent"
-        android:orientation="vertical">
+        <TextView android:id="@+id/tv_title_bar" android:layout_width="fill_parent" android:layout_height="wrap_content" android:background="@drawable/title_bar_bg" android:visibility="gone" android:gravity="center_vertical" android:singleLine="true" android:textColor="#FFEAD1AE" android:textSize="@dimen/text_font_size_medium"/>
 
-        <TextView
-            android:id="@+id/tv_title_bar"
-            android:layout_width="fill_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/title_bar_bg"
-            android:visibility="gone"
-            android:gravity="center_vertical"
-            android:singleLine="true"
-            android:textColor="#FFEAD1AE"
-            android:textSize="@dimen/text_font_size_medium" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:padding="8dp">
-            <EditText
-                android:id="@+id/search_input"
-                style="@style/SearchInputPrivacy"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:hint="@string/search_body_hint"
-                android:inputType="text"
-                android:imeOptions="actionSearch"
-                android:singleLine="true"
-                android:textColor="#333333"
-                android:textColorHint="#666666"
-                android:textSize="16sp" />
-            <Button
-                android:id="@+id/search_clear"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/search_clear" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:padding="8dp">
+            <EditText android:id="@+id/search_input" style="@style/SearchInputPrivacy" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="@string/search_body_hint" android:inputType="text" android:imeOptions="actionSearch" android:singleLine="true" android:textColor="#333333" android:textColorHint="#666666" android:textSize="16sp" android:importantForAutofill="no"/>
+            <Button android:id="@+id/search_clear" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/search_clear"/>
         </LinearLayout>
 
-        <TextView
-            android:id="@+id/search_empty"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:padding="24dp"
-            android:textColor="#555555"
-            android:textSize="16sp"
-            android:visibility="gone"
-            android:accessibilityLiveRegion="polite" />
+        <TextView android:id="@+id/search_empty" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:padding="24dp" android:textColor="#555555" android:textSize="16sp" android:visibility="gone"/>
 
-        <Button
-            android:id="@+id/tag_filter"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:minHeight="48dp"
-            android:singleLine="true"
-            android:ellipsize="end"
-            android:text="@string/tag_filter_all" />
+        <Button android:id="@+id/tag_filter" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:singleLine="true" android:ellipsize="end" android:text="@string/tag_filter_all"/>
 
-        <net.micode.notes.ui.SwipeListView
-            android:id="@+id/notes_list"
-            android:layout_width="fill_parent"
-            android:layout_height="0dip"
-            android:layout_weight="1"
-            android:cacheColorHint="@null"
-            android:listSelector="@android:color/transparent"
-            android:divider="@null"
-            android:fadingEdge="@null" />
+        <net.micode.notes.ui.SwipeListView android:id="@+id/notes_list" android:layout_width="fill_parent" android:layout_height="0dip" android:layout_weight="1" android:cacheColorHint="@null" android:listSelector="@android:color/transparent" android:divider="@null" android:fadingEdge="@null"/>
     </LinearLayout>
 
-    <Button
-        android:id="@+id/btn_new_note"
-        android:background="@drawable/new_note"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:focusable="false"
-        android:layout_gravity="bottom" />
+    <Button android:id="@+id/btn_new_note" android:background="@drawable/new_note" android:layout_width="match_parent" android:layout_height="wrap_content" android:focusable="false" android:layout_gravity="bottom"/>
 </FrameLayout>

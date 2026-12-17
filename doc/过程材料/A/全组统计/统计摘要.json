@@ -1,15 +1,15 @@
 {
   "baseline": "81a66024fe48eaa2206b854430856fe3875ff3ba",
-  "local_head": "c3ca0e10667007e165a5ef0e53fb9f8bf5c387bf",
-  "remote_develop": "6c814cce63db0b129d10409056a42f00d1030b87",
+  "local_head": "0bfa459890e8c88e44a5172f8dabf927f14abc6f",
+  "remote_develop": "96b692fa4ba861a3a9540f836b7c75ca60697f93",
   "packages": {
     "net.micode.notes.data": {
       "files": 4,
-      "physical": 1221,
-      "code": 727,
-      "comments_added": 176,
+      "physical": 1214,
+      "code": 725,
+      "comments_added": 172,
       "comments_removed": 99,
-      "scope": 599
+      "scope": 597
     },
     "net.micode.notes.gtask.data": {
       "files": 6,
@@ -29,11 +29,11 @@
     },
     "net.micode.notes.gtask.remote": {
       "files": 4,
-      "physical": 1751,
-      "code": 1280,
-      "comments_added": 73,
+      "physical": 1768,
+      "code": 1297,
+      "comments_added": 72,
       "comments_removed": 0,
-      "scope": 448
+      "scope": 452
     },
     "net.micode.notes.model": {
       "files": 2,
@@ -45,19 +45,19 @@
     },
     "net.micode.notes.tool": {
       "files": 6,
-      "physical": 1181,
-      "code": 866,
+      "physical": 1187,
+      "code": 872,
       "comments_added": 33,
       "comments_removed": 0,
       "scope": 169
     },
     "net.micode.notes.ui": {
       "files": 15,
-      "physical": 4726,
-      "code": 3571,
-      "comments_added": 181,
-      "comments_removed": 7,
-      "scope": 756
+      "physical": 4842,
+      "code": 3668,
+      "comments_added": 183,
+      "comments_removed": 10,
+      "scope": 700
     },
     "net.micode.notes.widget": {
       "files": 3,
@@ -70,35 +70,35 @@
   },
   "totals": {
     "业务Java": {
-      "files": 32,
-      "added": 1751,
-      "removed": 193,
-      "comment_add": 609,
-      "comment_remove": 126,
-      "code_add": 911,
-      "code_remove": 62
+      "files": 35,
+      "added": 2077,
+      "removed": 387,
+      "comment_add": 606,
+      "comment_remove": 129,
+      "code_add": 1186,
+      "code_remove": 219
     },
     "界面资源": {
-      "files": 19,
-      "added": 209,
-      "removed": 6,
+      "files": 40,
+      "added": 289,
+      "removed": 805,
       "comment_add": 0,
       "comment_remove": 0,
       "code_add": 0,
       "code_remove": 0
     },
     "测试源码": {
-      "files": 3,
-      "added": 384,
+      "files": 4,
+      "added": 468,
       "removed": 0,
-      "comment_add": 2,
+      "comment_add": 3,
       "comment_remove": 0,
-      "code_add": 361,
+      "code_add": 441,
       "code_remove": 0
     },
     "构建配置": {
       "files": 1,
-      "added": 34,
+      "added": 37,
       "removed": 0,
       "comment_add": 0,
       "comment_remove": 0,
@@ -106,6 +106,6 @@
       "code_remove": 0
     }
   },
-  "scope": 2394,
+  "scope": 2340,
   "business_files": 42
 }

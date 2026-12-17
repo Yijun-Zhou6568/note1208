@@ -47,12 +47,13 @@ public class GTaskSyncService extends Service {
 
     public final static String GTASK_SERVICE_BROADCAST_PROGRESS_MSG = "progressMsg";
 
-    private static GTaskASyncTask mSyncTask = null;
+    private GTaskASyncTask mSyncTask = null;
+    private static volatile boolean sSyncing;
 
     private static String mSyncProgress = "";
 
     /**
-     * 发起一次同步。用静态字段 mSyncTask 防止重复启动；
+     * 发起一次同步。用实例字段 mSyncTask 防止重复启动；
      * 完成回调里把 mSyncTask 置空、广播空进度并停止 Service。
      */
     private void startSync() {
@@ -60,11 +61,13 @@ public class GTaskSyncService extends Service {
             mSyncTask = new GTaskASyncTask(this, new GTaskASyncTask.OnCompleteListener() {
                 public void onComplete() {
                     mSyncTask = null;
+                    sSyncing = false;
                     sendBroadcast("");
                     stopSelf();
                 }
             });
             sendBroadcast("");
+            sSyncing = true;
             mSyncTask.execute();
         }
     }
@@ -77,16 +80,25 @@ public class GTaskSyncService extends Service {
 
     @Override
     public void onCreate() {
+        super.onCreate();
         mSyncTask = null;
+        sSyncing = false;
+    }
+
+    @Override
+    public void onDestroy() {
+        if (mSyncTask != null) mSyncTask.cancelSync();
+        sSyncing = false;
+        super.onDestroy();
     }
 
     /**
      * Service 每次被启动都会走到这里：解析 intent 里的动作。
-     * 注意：这里直接用 {@code intent.getExtras()}，没有判空；
-     * 如果系统重建 Service 时传入 null intent，会抛 NPE（当前只在应用内显式启动，暂未触发）。
+     * 系统重建时可能传入空 intent，此时不启动新的同步任务。
      */
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
+        if (intent == null) return START_NOT_STICKY;
         Bundle bundle = intent.getExtras();
         if (bundle != null && bundle.containsKey(ACTION_STRING_NAME)) {
             switch (bundle.getInt(ACTION_STRING_NAME, ACTION_INVALID)) {
@@ -118,9 +130,10 @@ public class GTaskSyncService extends Service {
     public void sendBroadcast(String msg) {
         mSyncProgress = msg;
         Intent intent = new Intent(GTASK_SERVICE_BROADCAST_NAME);
+        intent.setPackage(getPackageName());
         intent.putExtra(GTASK_SERVICE_BROADCAST_IS_SYNCING, mSyncTask != null);
         intent.putExtra(GTASK_SERVICE_BROADCAST_PROGRESS_MSG, msg);
-        sendBroadcast(intent);
+        sendBroadcast(intent, getPackageName() + ".permission.SYNC_STATUS");
     }
 
     public static void startSync(Activity activity) {
@@ -137,7 +150,7 @@ public class GTaskSyncService extends Service {
     }
 
     public static boolean isSyncing() {
-        return mSyncTask != null;
+        return sSyncing;
     }
 
     public static String getProgressString() {

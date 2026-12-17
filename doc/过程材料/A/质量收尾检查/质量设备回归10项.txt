@@ -1,0 +1,12 @@
+PASS provider is private
+PASS boot receiver ignores unrelated action
+PASS boot receiver ignores null intent
+PASS contact without permission falls back
+PASS singular plural resource
+PASS accessibility completion action accepted
+PASS accessibility completion changes target
+PASS text export succeeds
+PASS export file exists
+PASS export uses app documents
+Passed: 10
+

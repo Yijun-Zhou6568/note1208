@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-
+<?xml version='1.0' encoding='utf-8'?>
 <!-- Copyright (c) 2010-2011, The MiCode Open Source Community (www.micode.net)
 
      Licensed under the Apache License, Version 2.0 (the "License");
@@ -13,27 +12,9 @@
      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
      See the License for the specific language governing permissions and
      limitations under the License.
--->
+--><LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="fill_parent" android:layout_height="wrap_content">
 
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="fill_parent"
-    android:layout_height="wrap_content">
+    <CheckBox android:id="@+id/cb_edit_item" android:layout_width="wrap_content" android:layout_height="28dip" android:checked="false" android:focusable="false" android:layout_gravity="top|start"/>
 
-    <CheckBox
-        android:id="@+id/cb_edit_item"
-        android:layout_width="wrap_content"
-        android:layout_height="28dip"
-        android:checked="false"
-        android:focusable="false"
-        android:layout_gravity="top|left" />
-
-    <net.micode.notes.ui.NoteEditText
-        android:id="@+id/et_edit_text"
-        android:layout_width="fill_parent"
-        android:layout_height="wrap_content"
-        android:lineSpacingMultiplier="1.2"
-        android:layout_gravity="center_vertical"
-        android:textAppearance="@style/TextAppearancePrimaryItem"
-        android:background="@null" />
+    <net.micode.notes.ui.NoteEditText android:id="@+id/et_edit_text" android:layout_width="fill_parent" android:layout_height="wrap_content" android:lineSpacingMultiplier="1.2" android:layout_gravity="center_vertical" android:textAppearance="@style/TextAppearancePrimaryItem" android:background="@null"/>
 </LinearLayout>

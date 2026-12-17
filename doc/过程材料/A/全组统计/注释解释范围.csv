@@ -1,7 +1,7 @@
 ﻿文件,起始行,结束行,范围类型,非空代码行,声明
 src/net/micode/notes/data/Contact.java,34,34,字段,1,"private static HashMap<String, String> sContactCache;"
 src/net/micode/notes/data/Contact.java,39,44,字段,6,"private static final String CALLER_ID_SELECTION = ""PHONE_NUMBERS_EQUAL("" + Phone.NUMBER"
-src/net/micode/notes/data/Contact.java,50,88,方法,31,"public static String getContact(Context context, String phoneNumber) {"
+src/net/micode/notes/data/Contact.java,50,81,方法,29,"public static String getContact(Context context, String phoneNumber) {"
 src/net/micode/notes/data/Notes.java,26,26,字段,1,"public static final String AUTHORITY = ""micode_notes"";"
 src/net/micode/notes/data/Notes.java,29,29,字段,1,public static final int TYPE_NOTE     = 0;
 src/net/micode/notes/data/Notes.java,39,39,字段,1,public static final int ID_ROOT_FOLDER = 0;
@@ -91,15 +91,15 @@ src/net/micode/notes/gtask/data/Node.java,81,85,方法,4,public abstract int get
 src/net/micode/notes/gtask/data/SqlNote.java,143,162,方法,20,public SqlNote(Context context) {
 src/net/micode/notes/gtask/data/SqlNote.java,384,430,方法,43,public JSONObject getContent() {
 src/net/micode/notes/gtask/data/SqlNote.java,477,538,方法,56,public void commit(boolean validateVersion) {
-src/net/micode/notes/gtask/remote/GTaskASyncTask.java,82,114,方法,31,"private void showNotification(int tickerId, String content) {"
-src/net/micode/notes/gtask/remote/GTaskManager.java,135,190,方法,48,"public int sync(Context context, GTaskASyncTask asyncTask) {"
-src/net/micode/notes/gtask/remote/GTaskManager.java,197,274,方法,66,private void initGTaskList() throws NetworkFailureException {
-src/net/micode/notes/gtask/remote/GTaskManager.java,288,390,方法,82,private void syncContent() throws NetworkFailureException {
-src/net/micode/notes/gtask/remote/GTaskManager.java,396,519,方法,109,private void syncFolder() throws NetworkFailureException {
-src/net/micode/notes/gtask/remote/GTaskManager.java,527,571,方法,42,"private void doContentSync(int syncType, Node node, Cursor c) throws NetworkFailureException {"
-src/net/micode/notes/gtask/remote/GTaskManager.java,802,844,方法,40,private void refreshLocalSyncId() throws NetworkFailureException {
-src/net/micode/notes/gtask/remote/GTaskSyncService.java,58,70,方法,13,private void startSync() {
-src/net/micode/notes/gtask/remote/GTaskSyncService.java,89,105,方法,17,"public int onStartCommand(Intent intent, int flags, int startId) {"
+src/net/micode/notes/gtask/remote/GTaskASyncTask.java,84,116,方法,31,"private void showNotification(int tickerId, String content) {"
+src/net/micode/notes/gtask/remote/GTaskManager.java,135,191,方法,49,"public int sync(Context context, GTaskASyncTask asyncTask) {"
+src/net/micode/notes/gtask/remote/GTaskManager.java,198,275,方法,66,private void initGTaskList() throws NetworkFailureException {
+src/net/micode/notes/gtask/remote/GTaskManager.java,289,391,方法,82,private void syncContent() throws NetworkFailureException {
+src/net/micode/notes/gtask/remote/GTaskManager.java,397,520,方法,109,private void syncFolder() throws NetworkFailureException {
+src/net/micode/notes/gtask/remote/GTaskManager.java,528,572,方法,42,"private void doContentSync(int syncType, Node node, Cursor c) throws NetworkFailureException {"
+src/net/micode/notes/gtask/remote/GTaskManager.java,803,845,方法,40,private void refreshLocalSyncId() throws NetworkFailureException {
+src/net/micode/notes/gtask/remote/GTaskSyncService.java,59,73,方法,15,private void startSync() {
+src/net/micode/notes/gtask/remote/GTaskSyncService.java,100,117,方法,18,"public int onStartCommand(Intent intent, int flags, int startId) {"
 src/net/micode/notes/model/Note.java,43,43,字段,1,private ContentValues mNoteDiffValues;
 src/net/micode/notes/model/Note.java,47,69,方法,21,"public static synchronized long getNewNoteId(Context context, long folderId) {"
 src/net/micode/notes/model/Note.java,72,75,方法,4,public Note() {
@@ -156,48 +156,49 @@ src/net/micode/notes/ui/NoteEditActivity.java,290,321,方法,26,private void ini
 src/net/micode/notes/ui/NoteEditActivity.java,324,339,方法,16,private void showAlertHeader() {
 src/net/micode/notes/ui/NoteEditActivity.java,398,445,方法,42,private void initResources() {
 src/net/micode/notes/ui/NoteEditActivity.java,449,455,方法,7,protected void onPause() {
-src/net/micode/notes/ui/NoteEditActivity.java,619,642,方法,24,private void updateTagHeader() {
-src/net/micode/notes/ui/NoteEditActivity.java,738,746,方法,9,private void setReminder() {
-src/net/micode/notes/ui/NoteEditActivity.java,801,829,方法,20,"public void onClockAlertChanged(long date, boolean set) {"
-src/net/micode/notes/ui/NoteEditActivity.java,836,860,方法,23,"public void onEditTextDelete(int index, String text) {"
-src/net/micode/notes/ui/NoteEditActivity.java,863,880,方法,14,"public void onEditTextEnter(int index, String text) {"
-src/net/micode/notes/ui/NoteEditActivity.java,883,898,方法,15,private void switchToListMode(String text) {
-src/net/micode/notes/ui/NoteEditActivity.java,901,914,方法,14,"private Spannable getHighlightQueryResult(String fullText, String userQuery) {"
-src/net/micode/notes/ui/NoteEditActivity.java,928,957,方法,28,"private View getListItem(String item, int index) {"
-src/net/micode/notes/ui/NoteEditActivity.java,972,988,方法,16,"public void onCheckListModeChanged(int oldMode, int newMode) {"
-src/net/micode/notes/ui/NoteEditActivity.java,995,1017,方法,23,private boolean getWorkingText() {
-src/net/micode/notes/ui/NoteEditActivity.java,1020,1035,方法,9,private boolean saveNote() {
+src/net/micode/notes/ui/NoteEditActivity.java,623,646,方法,24,private void updateTagHeader() {
+src/net/micode/notes/ui/NoteEditActivity.java,742,750,方法,9,private void setReminder() {
+src/net/micode/notes/ui/NoteEditActivity.java,805,833,方法,20,"public void onClockAlertChanged(long date, boolean set) {"
+src/net/micode/notes/ui/NoteEditActivity.java,840,864,方法,23,"public void onEditTextDelete(int index, String text) {"
+src/net/micode/notes/ui/NoteEditActivity.java,867,884,方法,14,"public void onEditTextEnter(int index, String text) {"
+src/net/micode/notes/ui/NoteEditActivity.java,887,902,方法,15,private void switchToListMode(String text) {
+src/net/micode/notes/ui/NoteEditActivity.java,905,918,方法,14,"private Spannable getHighlightQueryResult(String fullText, String userQuery) {"
+src/net/micode/notes/ui/NoteEditActivity.java,932,961,方法,28,"private View getListItem(String item, int index) {"
+src/net/micode/notes/ui/NoteEditActivity.java,976,992,方法,16,"public void onCheckListModeChanged(int oldMode, int newMode) {"
+src/net/micode/notes/ui/NoteEditActivity.java,999,1021,方法,23,private boolean getWorkingText() {
+src/net/micode/notes/ui/NoteEditActivity.java,1024,1039,方法,9,private boolean saveNote() {
 src/net/micode/notes/ui/NoteEditText.java,49,49,字段,1,private int mIndex;
 src/net/micode/notes/ui/NoteEditText.java,51,51,字段,1,private int mSelectionStartBeforeDelete;
 src/net/micode/notes/ui/NoteEditText.java,73,92,方法,6,"void onEditTextDelete(int index, String text);"
 src/net/micode/notes/ui/NoteEditText.java,80,92,方法,5,"void onEditTextEnter(int index, String text);"
 src/net/micode/notes/ui/NoteEditText.java,87,92,方法,4,"void onTextChange(int index, boolean hasText);"
-src/net/micode/notes/ui/NoteEditText.java,119,139,方法,18,public boolean onTouchEvent(MotionEvent event) {
-src/net/micode/notes/ui/NoteEditText.java,146,160,方法,15,"public boolean onKeyDown(int keyCode, KeyEvent event) {"
-src/net/micode/notes/ui/NoteEditText.java,167,193,方法,27,"public boolean onKeyUp(int keyCode, KeyEvent event) {"
-src/net/micode/notes/ui/NoteEditText.java,199,208,方法,10,"protected void onFocusChanged(boolean focused, int direction, Rect previouslyFocusedRect) {"
-src/net/micode/notes/ui/NoteEditText.java,215,248,方法,29,protected void onCreateContextMenu(ContextMenu menu) {
+src/net/micode/notes/ui/NoteEditText.java,119,121,方法,3,public boolean performClick() {
+src/net/micode/notes/ui/NoteEditText.java,153,167,方法,15,"public boolean onKeyDown(int keyCode, KeyEvent event) {"
+src/net/micode/notes/ui/NoteEditText.java,174,200,方法,27,"public boolean onKeyUp(int keyCode, KeyEvent event) {"
+src/net/micode/notes/ui/NoteEditText.java,206,215,方法,10,"protected void onFocusChanged(boolean focused, int direction, Rect previouslyFocusedRect) {"
+src/net/micode/notes/ui/NoteEditText.java,222,255,方法,29,protected void onCreateContextMenu(ContextMenu menu) {
 src/net/micode/notes/ui/NoteItemData.java,137,160,方法,23,private void checkPostion(Cursor cursor) {
 src/net/micode/notes/ui/NoteItemData.java,246,248,方法,3,public boolean isCompleted() {
 src/net/micode/notes/ui/NotesListActivity.java,136,136,字段,1,private long mTagFilterId = -1;
 src/net/micode/notes/ui/NotesListActivity.java,161,164,字段,4,private final ContentObserver mNotesObserver = new ContentObserver(mSearchHandler) {
-src/net/micode/notes/ui/NotesListActivity.java,345,368,方法,23,"private void onNoteSwiped(int position, boolean toLeft) {"
-src/net/micode/notes/ui/NotesListActivity.java,375,380,方法,6,private void toggleNoteCompleted(final NoteItemData item) {
-src/net/micode/notes/ui/NotesListActivity.java,386,398,方法,13,private void showDeleteNoteDialog(final NoteItemData item) {
-src/net/micode/notes/ui/NotesListActivity.java,405,407,方法,3,private void deleteNote(final NoteItemData item) {
-src/net/micode/notes/ui/NotesListActivity.java,583,639,方法,45,"public boolean onTouch(View v, MotionEvent event) {"
-src/net/micode/notes/ui/NotesListActivity.java,686,691,方法,6,private void scheduleSearch() {
-src/net/micode/notes/ui/NotesListActivity.java,697,701,方法,5,"public void setTagFilter(String selection, String[] args) {"
-src/net/micode/notes/ui/NotesListActivity.java,704,713,方法,10,private void startAsyncNotesListQuery() {
-src/net/micode/notes/ui/NotesListActivity.java,1202,1237,方法,35,"public void onItemClick(AdapterView<?> parent, View view, int position, long id) {"
-src/net/micode/notes/ui/NotesListActivity.java,1267,1284,方法,17,"public boolean onItemLongClick(AdapterView<?> parent, View view, int position, long id) {"
+src/net/micode/notes/ui/NotesListActivity.java,361,384,方法,23,"private void onNoteSwiped(int position, boolean toLeft) {"
+src/net/micode/notes/ui/NotesListActivity.java,391,396,方法,6,private void toggleNoteCompleted(final NoteItemData item) {
+src/net/micode/notes/ui/NotesListActivity.java,402,414,方法,13,private void showDeleteNoteDialog(final NoteItemData item) {
+src/net/micode/notes/ui/NotesListActivity.java,421,423,方法,3,private void deleteNote(final NoteItemData item) {
+src/net/micode/notes/ui/NotesListActivity.java,592,594,方法,3,private void configureNewNoteTouch() {
+src/net/micode/notes/ui/NotesListActivity.java,608,664,方法,45,"public boolean onTouch(View v, MotionEvent event) {"
+src/net/micode/notes/ui/NotesListActivity.java,711,716,方法,6,private void scheduleSearch() {
+src/net/micode/notes/ui/NotesListActivity.java,722,726,方法,5,"public void setTagFilter(String selection, String[] args) {"
+src/net/micode/notes/ui/NotesListActivity.java,729,738,方法,10,private void startAsyncNotesListQuery() {
+src/net/micode/notes/ui/NotesListActivity.java,1247,1282,方法,35,"public void onItemClick(AdapterView<?> parent, View view, int position, long id) {"
+src/net/micode/notes/ui/NotesListActivity.java,1312,1329,方法,17,"public boolean onItemLongClick(AdapterView<?> parent, View view, int position, long id) {"
 src/net/micode/notes/ui/NotesListAdapter.java,95,109,方法,14,public HashSet<Long> getSelectedItemIds() {
 src/net/micode/notes/ui/NotesListAdapter.java,176,189,方法,14,private void calcNotesCount() {
-src/net/micode/notes/ui/NotesListItem.java,128,143,方法,16,private void setBackground(NoteItemData data) {
+src/net/micode/notes/ui/NotesListItem.java,156,171,方法,16,private void setBackground(NoteItemData data) {
 src/net/micode/notes/ui/SwipeListView.java,51,70,方法,9,"void onItemSwiped(int position, boolean toLeft);"
 src/net/micode/notes/ui/SwipeListView.java,57,57,字段,1,private int mMinSwipeDistance;
 src/net/micode/notes/ui/SwipeListView.java,60,60,字段,1,private float mDownX;
 src/net/micode/notes/ui/SwipeListView.java,65,65,字段,1,private int mTouchPosition = INVALID_POSITION;
 src/net/micode/notes/ui/SwipeListView.java,68,68,字段,1,private boolean mSwiping;
-src/net/micode/notes/ui/SwipeListView.java,92,140,方法,47,public boolean onTouchEvent(MotionEvent ev) {
+src/net/micode/notes/ui/SwipeListView.java,99,101,方法,3,public boolean performClick() {
 src/net/micode/notes/widget/NoteWidgetProvider.java,85,87,方法,3,"protected void update(Context context, AppWidgetManager appWidgetManager, int[] appWidgetIds) {"

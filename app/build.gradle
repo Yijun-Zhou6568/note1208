@@ -6,10 +6,12 @@ android {
     defaultConfig {
         applicationId 'net.micode.notes'
         minSdk 14
-        targetSdk 28
+        // 本次完成 API 33 迁移；升至最新目标版本需要另行验证后台提醒和旧同步服务。
+        //noinspection OldTargetApi
+        targetSdk 33
         versionCode 1
         versionName '0.1'
-        testInstrumentationRunner 'net.micode.notes.SearchInstrumentation'
+        testInstrumentationRunner providers.gradleProperty('testRunner').getOrElse('net.micode.notes.SearchInstrumentation')
     }
     sourceSets {
         main {
@@ -30,5 +32,6 @@ android {
 
 dependencies {
     testImplementation 'junit:junit:4.13.2'
+    //noinspection NewerVersionAvailable
     testImplementation 'org.robolectric:robolectric:4.14.1'
 }

@@ -66,7 +66,7 @@ public class BackupUtils {
     private TextExport mTextExport;
 
     private BackupUtils(Context context) {
-        mTextExport = new TextExport(context);
+        mTextExport = new TextExport(context.getApplicationContext());
     }
 
     private static boolean externalStorageAvailable() {
@@ -293,7 +293,7 @@ public class BackupUtils {
                 return null;
             }
             mFileName = file.getName();
-            mFileDirectory = mContext.getString(R.string.file_path);
+            mFileDirectory = file.getParent();
             PrintStream ps = null;
             try {
                 FileOutputStream fos = new FileOutputStream(file);
@@ -314,8 +314,14 @@ public class BackupUtils {
      */
     private static File generateFileMountedOnSDcard(Context context, int filePathResId, int fileNameFormatResId) {
         StringBuilder sb = new StringBuilder();
-        sb.append(Environment.getExternalStorageDirectory());
-        sb.append(context.getString(filePathResId));
+        if (android.os.Build.VERSION.SDK_INT >= 29) {
+            File documents = context.getExternalFilesDir(Environment.DIRECTORY_DOCUMENTS);
+            if (documents == null) return null;
+            sb.append(documents.getAbsolutePath()).append(File.separator);
+        } else {
+            sb.append(Environment.getExternalStorageDirectory());
+            sb.append(context.getString(filePathResId));
+        }
         File filedir = new File(sb.toString());
         sb.append(context.getString(
                 fileNameFormatResId,
@@ -325,7 +331,7 @@ public class BackupUtils {
 
         try {
             if (!filedir.exists()) {
-                filedir.mkdir();
+                if (!filedir.mkdirs() && !filedir.isDirectory()) return null;
             }
             if (!file.exists()) {
                 file.createNewFile();

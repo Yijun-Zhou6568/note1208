@@ -1,0 +1,222 @@
+[
+  {
+    "file": "src/net/micode/notes/data/Contact.java",
+    "sha256": "f0b2c49f764e26f490215def924c85b42a994990277837ee530f81695aeb81bb"
+  },
+  {
+    "file": "src/net/micode/notes/tool/BackupUtils.java",
+    "sha256": "9e56deb3c188982f42ab524515c0ae69ee0ccf4dd5c8618b517f058633eb6019"
+  },
+  {
+    "file": "src/net/micode/notes/ui/AlarmInitReceiver.java",
+    "sha256": "42f20757c4097a0da092b767d0c79a5acbcd2d287eb84cb2c6a71a5af529ce6f"
+  },
+  {
+    "file": "src/net/micode/notes/ui/NoteEditActivity.java",
+    "sha256": "6658b713b10c8e0e99179d99681379b9ee51689db383f2ca797b73b0df637f63"
+  },
+  {
+    "file": "src/net/micode/notes/ui/NoteEditText.java",
+    "sha256": "e4a239b7c5c1fc08c2945fa139ce5ef5a98356552676231c46e6e8e6c7d685d9"
+  },
+  {
+    "file": "src/net/micode/notes/ui/NotesListActivity.java",
+    "sha256": "0efe04dc8b6738c556ef0f45a7409d1890f8aa5ca2ea93ed9c842079a567a44a"
+  },
+  {
+    "file": "src/net/micode/notes/ui/NotesListItem.java",
+    "sha256": "683b37934eac287b8b1abdebf2135d81f77aa88b43f51115e0e42db11ebce0b2"
+  },
+  {
+    "file": "src/net/micode/notes/ui/NotesPreferenceActivity.java",
+    "sha256": "478b3224f78d578ae303c494613ca03b37441931fb6eb6a1649bcbac185b8e35"
+  },
+  {
+    "file": "src/net/micode/notes/ui/SwipeListView.java",
+    "sha256": "17f9e115d9c6255b68336744b7f4f6066f561ce0c9cfd255de3c30779318661a"
+  },
+  {
+    "file": "src/net/micode/notes/gtask/remote/GTaskASyncTask.java",
+    "sha256": "5639fb679e300ea26a1935bde68a7ef69278a78457dc51eca5070e5f65602237"
+  },
+  {
+    "file": "src/net/micode/notes/gtask/remote/GTaskClient.java",
+    "sha256": "385def73faa52dbb82bcf4436fb2c16da1889d270dc924b80ab046a6494e6c71"
+  },
+  {
+    "file": "src/net/micode/notes/gtask/remote/GTaskManager.java",
+    "sha256": "9d21952db6e9758383e66bf23e23f5ad5b35b3eae8f793853fed50ced7212bec"
+  },
+  {
+    "file": "src/net/micode/notes/gtask/remote/GTaskSyncService.java",
+    "sha256": "cefac7aa7425f77d7c4b9caa72eaba44edc9253b43ef211a379716c9ca9a8dc5"
+  },
+  {
+    "file": "res/layout/account_dialog_title.xml",
+    "sha256": "014832be3df195a69006c2163d12e1c14cb07ce0cd0fceac5c83561c67383da2"
+  },
+  {
+    "file": "res/layout/add_account_text.xml",
+    "sha256": "e433e561700af98949468738ee50c47fb7ba4959b9d45e67fd22f8af1ebace92"
+  },
+  {
+    "file": "res/layout/datetime_picker.xml",
+    "sha256": "afab5d1609b4e4761969bad7a598511deb3cfa1d253700cfd6591d0d3d5ba8a9"
+  },
+  {
+    "file": "res/layout/dialog_edit_text.xml",
+    "sha256": "9a4f581840da240e3ac8a2f30707be3ff7d667e028de61b8b51c7266035fd2cb"
+  },
+  {
+    "file": "res/layout/folder_list_item.xml",
+    "sha256": "a1c6c1892539001a1a892dfc84220b2aaae33e60e09309fa57b59ad8af7abab7"
+  },
+  {
+    "file": "res/layout/note_edit.xml",
+    "sha256": "a24bc207e87fe7dd171816968064a577d3f3aec48afc117877554a2bae6bc0d2"
+  },
+  {
+    "file": "res/layout/note_edit_list_item.xml",
+    "sha256": "274922cd15edaa5785d0825483620af1132ae427778ba3cff2f6f08a56ce4f47"
+  },
+  {
+    "file": "res/layout/note_item.xml",
+    "sha256": "56c16064e559e8334cba86358d4bf4b48a7aa889488d19a51303fa7116304435"
+  },
+  {
+    "file": "res/layout/note_list.xml",
+    "sha256": "e7e2e9dca64d64ad5b6cca82ef1d0b5ada57ad50cf72e9614cbbda2ec6145536"
+  },
+  {
+    "file": "res/layout/note_list_dropdown_menu.xml",
+    "sha256": "bd7fbefc7fbaab4b0880f79c223192174c713bb54f129f31726a9ab288881fca"
+  },
+  {
+    "file": "res/layout/note_list_footer.xml",
+    "sha256": "27e3732c6d8ffde23ceab7ea07a1a770afdbc358133f364468257cbaf3bfa747"
+  },
+  {
+    "file": "res/layout/settings_header.xml",
+    "sha256": "35af90a7b93b201ff90e2858723b479d46367426b65fa208f88c2753a4b0145a"
+  },
+  {
+    "file": "res/layout/widget_2x.xml",
+    "sha256": "d302956839d12ba722d5e54b2e5f3bc678378096391a39fa127342d242463b7f"
+  },
+  {
+    "file": "res/layout/widget_4x.xml",
+    "sha256": "483bcbaf5ce0c35651f9932f8907ff5bf58e93f82637d4a61570104203e1fbae"
+  },
+  {
+    "file": "res/menu/note_list_options.xml",
+    "sha256": "872c18639c26808d579d461f9bcf84f7d1333898da4c956dbd75dca692b24aa9"
+  },
+  {
+    "file": "res/values/accessibility_ids.xml",
+    "sha256": "8e35f9bdcc0db2386f9c4abcd426e36a19d5c124645d952be717a0a295cd0cff"
+  },
+  {
+    "file": "res/values/arrays.xml",
+    "sha256": "f06b2e825d00401b5c2929fc3b67724bd0e849808bdfd71c57cace8036deffab"
+  },
+  {
+    "file": "res/values/colors.xml",
+    "sha256": "2640236af2b21a1208a639dbb8936a5bd8a1690f3131174a133c4743d10ae3b6"
+  },
+  {
+    "file": "res/values/dimens.xml",
+    "sha256": "35bf5b4e57e36a76ef7f527f2303618bcbf0278ecb2b90759b7905ea6f40be55"
+  },
+  {
+    "file": "res/values/gesture_strings.xml",
+    "sha256": "994d209f374a2ce859e1bdf0c94af5cf5b53883368d430839bd681dbaa40cf77"
+  },
+  {
+    "file": "res/values/rich_text.xml",
+    "sha256": "caac9538b3b2f6d3bf594b2086a0ca2af29901d64ea75a715b8d8074d411f168"
+  },
+  {
+    "file": "res/values/search_strings.xml",
+    "sha256": "687f2934abbcbb3da304f973a58dc652a9284b0ab660f39dbb658626a261484e"
+  },
+  {
+    "file": "res/values/search_styles.xml",
+    "sha256": "008f76cfadf02e5af2aa83c647fdd9bcf9ac2604793c713b0e2a99e0f580d0f9"
+  },
+  {
+    "file": "res/values/strings.xml",
+    "sha256": "2ff1e411b3c9b86fa3f367d58f26063b2152176e8acfbb2c229bf86406261c30"
+  },
+  {
+    "file": "res/values/styles.xml",
+    "sha256": "5b26e87eb335fee8d1ed490b752dc877ec7834e92a488328bdd616fc433510b4"
+  },
+  {
+    "file": "res/values/tag_strings.xml",
+    "sha256": "2ecc876ce0dd7fe38e1a53957c2549efaf947a7faf8cdd436390ddba003f8023"
+  },
+  {
+    "file": "res/values-v26/search_styles.xml",
+    "sha256": "477ddf165c2cb55c99e8ac7d0eaed490e3acb5e2f7c62659236d0459b1d4a912"
+  },
+  {
+    "file": "res/values-zh-rCN/arrays.xml",
+    "sha256": "5277bbeb4138bc248af1c0518c70b366aa617dba1d932ba7687db228a78c1a20"
+  },
+  {
+    "file": "res/values-zh-rCN/gesture_strings.xml",
+    "sha256": "613df13d07e44190f0fe679d81c1eb97a881c2011a05ae3634b223905a33ea2a"
+  },
+  {
+    "file": "res/values-zh-rCN/rich_text.xml",
+    "sha256": "c267d1206c2e405ae03d5826c3b7c2d8aba10dd7806781bd577b8431fbd10dc4"
+  },
+  {
+    "file": "res/values-zh-rCN/search_strings.xml",
+    "sha256": "05bd168d94a2942c1f4b292366bf05d3691a25dba08153d3d5fbfd37d08866ea"
+  },
+  {
+    "file": "res/values-zh-rCN/strings.xml",
+    "sha256": "7fcf99a098a297ad213fef26f0d04bc7f2a4af1ab8b8e5d78e79cde5a0d026b4"
+  },
+  {
+    "file": "res/values-zh-rCN/tag_strings.xml",
+    "sha256": "2ecc876ce0dd7fe38e1a53957c2549efaf947a7faf8cdd436390ddba003f8023"
+  },
+  {
+    "file": "res/values-zh-rTW/arrays.xml",
+    "sha256": "5277bbeb4138bc248af1c0518c70b366aa617dba1d932ba7687db228a78c1a20"
+  },
+  {
+    "file": "res/values-zh-rTW/gesture_strings.xml",
+    "sha256": "613df13d07e44190f0fe679d81c1eb97a881c2011a05ae3634b223905a33ea2a"
+  },
+  {
+    "file": "res/values-zh-rTW/search_strings.xml",
+    "sha256": "35544e4e7c47325155cc925fd1f64d541fb0da41d59dca83da8625a0ac105585"
+  },
+  {
+    "file": "res/values-zh-rTW/strings.xml",
+    "sha256": "6a995bffa81c2ccb579b691a03cc7a70b361006c6f5bce5fa92b51c437561a01"
+  },
+  {
+    "file": "res/values-zh-rTW/tag_strings.xml",
+    "sha256": "2ecc876ce0dd7fe38e1a53957c2549efaf947a7faf8cdd436390ddba003f8023"
+  },
+  {
+    "file": "app/src/androidTest/AndroidManifest.xml",
+    "sha256": "dee51cbae4914b6367ee972af06ef94eb52bed6cc2849e6ae320f44b923e2fd7"
+  },
+  {
+    "file": "app/src/androidTest/java/net/micode/notes/QualityInstrumentation.java",
+    "sha256": "c90fb266d0912541ba67a058c49bec3d7f2a0b3c5bddd1abccf7292c5bb43236"
+  },
+  {
+    "file": "AndroidManifest.xml",
+    "sha256": "db29fa613b2d67c1bbcd109486367706fc51eb15b2d6baf7532a8d38583e1863"
+  },
+  {
+    "file": "app/build.gradle",
+    "sha256": "984208f476f706f9d2d2d49cc7f5d4473d38973358cde56b8b1ca071aefc450c"
+  }
+]
